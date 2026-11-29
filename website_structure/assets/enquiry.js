@@ -8,7 +8,8 @@
     photos: ["Share a photo link.", "Send the link to a photo you took, where it was taken, why you chose it and how you’d like to be credited."],
     speaking: ["Enquire about speaking.", "Tell me about your event, the audience, the date and the question you’d like me to address."],
     advisory: ["Discuss an advisory project.", "Tell me about the project, the decision in front of you and what would help you move it forward."],
-    sponsor: ["Sponsor Connecting Energy.", "Tell me about your organisation and who you’re looking to reach through the podcast or live events."],
+    sponsor: ["Sponsor Connecting Energy.", "Tell me about your organisation, who you’d like to reach and whether you’re interested in the podcast, Signal or a live discussion."],
+    community: ["Help shape the community.", "Tell me what you’d like to share, what you’d want to learn from others or what would make a forum worth coming back to."],
   };
   const query = new URLSearchParams(window.location.search);
   const type = query.get("enquiry");

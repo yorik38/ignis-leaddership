@@ -17,7 +17,7 @@ function htmlFiles(dir) {
 
 test("the footer links to Connecting Energy, Ignis and the legal pages", () => {
   assert.match(footer, /Published by Ignis Leadership/);
-  for (const route of ["/podcast", "/insights", "/events", "/map", "/resources", "/technologies", "/community", "/about", "/privacy", "/terms"]) {
+  for (const route of ["/podcast", "/insights", "/events", "/map", "/resources", "/technologies", "/community", "/about", "/sponsorship", "/work-with-me", "/privacy", "/terms"]) {
     assert.ok(footer.includes('href="' + route + '"'), route);
   }
   assert.match(footer, /data-cookie-settings/);
