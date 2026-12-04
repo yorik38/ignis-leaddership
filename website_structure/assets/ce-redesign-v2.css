@@ -314,3 +314,67 @@ a.ce-listen-logo:hover{border-color:var(--ce-ink);background:var(--ce-surface)}
 .ce-btn-light{background:#fff;border-color:#fff;color:var(--ce-ink)}
 .ce-btn-light:hover{background:#e9ebed;border-color:#e9ebed}
 @media (max-width:760px){.ce-offer-grid{grid-template-columns:1fr}.ce-close{grid-template-columns:1fr}}
+
+/* ---------- Round 3 (4 Dec 2026): brand-colour icons, stacked hero logo, smaller type, podcast two-column, one logo size, cleaner menu ---------- */
+
+/* 6. One horizontal lockup at one size: header (light and dark), menu overlay and footer */
+.ce-page .ce-wordmark-logo{height:30px}
+@media (max-width:520px){.ce-page .ce-wordmark-logo{height:25px}}
+.ce-page .ce-footer-logo{display:block;width:auto;height:30px}
+@media (max-width:520px){.ce-page .ce-footer-logo{height:25px}}
+
+/* 2 and 3. Hero: stacked logo on the right, smaller headline and supporting line */
+@media (min-width:961px){.ce-hero-grid{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr)}}
+.ce-hero h1{font-size:clamp(2.15rem,4vw,3.5rem)}
+.ce-hero .ce-lede{max-width:34rem;font-size:clamp(.98rem,1.15vw,1.1rem)}
+.ce-hero-brand img{width:min(100%,460px)}
+@media (max-width:960px){.ce-hero-brand{justify-content:center}.ce-hero-brand img{width:min(100%,380px)}}
+@media (max-width:520px){.ce-hero-brand img{width:min(100%,300px)}}
+
+/* 1. Hero platform icons in brand colour, no greyed-out state */
+.ce-listen-logo .ce-icon{width:24px;height:24px}
+.ce-listen-logo{width:46px;height:46px}
+.ce-listen-logo-spotify .ce-icon{fill:#1ED760}
+.ce-listen-logo-apple .ce-icon{fill:#9933CC}
+.ce-listen-logo-youtube .ce-icon{fill:#FF0000}
+a.ce-listen-logo:hover{transform:translateY(-1px);box-shadow:0 4px 12px rgba(16,22,30,.08)}
+
+/* 4. Follow strip: same pills, brand-colour icons */
+.ce-brand-substack .ce-icon{fill:#FF6719}
+.ce-brand-linkedin .ce-icon{fill:#0A66C2}
+.ce-brand-x .ce-icon{fill:#000}
+.ce-brand-youtube .ce-icon{fill:#FF0000}
+.ce-brand-instagram .ce-icon{fill:#D62976}
+
+/* 5. Homepage podcast section: smaller card on the left, text and listen links on the right */
+.ce-podcast-layout{display:grid;grid-template-columns:minmax(0,440px) minmax(0,1fr);gap:clamp(2rem,5vw,5rem);align-items:center}
+.ce-podcast-layout .ce-podcast-card{width:100%;max-width:440px;margin:0}
+.ce-podcast-card-compact{padding:clamp(1.5rem,3vw,2.25rem) clamp(1.25rem,3vw,2.25rem) clamp(1.75rem,3vw,2.5rem)}
+.ce-podcast-card-compact .ce-mic{width:58px}
+.ce-podcast-card-compact .ce-podcast-logo{width:min(230px,66%);margin-top:.6rem}
+.ce-podcast-card-compact .ce-podcast-photo{width:clamp(150px,17vw,200px);margin-top:clamp(1.25rem,2.5vw,1.75rem)}
+.ce-podcast-card-compact .ce-podcast-title{margin-top:1.5rem;font-size:clamp(1.35rem,2.2vw,1.8rem)}
+.ce-podcast-copy{max-width:36rem}
+.ce-podcast-about{margin:0 0 1rem;color:var(--ce-ink-2);font-size:clamp(1.05rem,1.45vw,1.25rem);line-height:1.6}
+.ce-podcast-copy .ce-listen-light{width:auto;margin:2rem 0 0;padding:0;align-items:flex-start;background:transparent;color:var(--ce-ink);text-align:left}
+.ce-listen-light .ce-listen-label{color:var(--ce-ink);font-weight:600}
+.ce-listen-light .ce-listen-list{justify-content:flex-start}
+.ce-listen-light .ce-listen-item{border-color:var(--ce-line);color:var(--ce-ink);background:#fff}
+.ce-listen-light a.ce-listen-item:hover{border-color:var(--ce-ink)}
+.ce-listen-light .ce-listen-item .ce-icon{fill:currentColor}
+.ce-listen-light .ce-listen-soon{color:var(--ce-muted);border-style:dashed}
+.ce-listen-light .ce-listen-soon .ce-icon{fill:var(--ce-muted)}
+@media (max-width:860px){
+  .ce-podcast-layout{grid-template-columns:1fr;gap:2.25rem;justify-items:center}
+  .ce-podcast-layout .ce-podcast-card{max-width:400px}
+  .ce-podcast-copy{max-width:34rem}
+}
+
+/* 7. Menu overlay: equal-weight items, Get in touch as a secondary button, active page highlighted */
+.ce-page .ce-overlay-nav{width:min(100%,560px);align-self:center;margin:2rem auto}
+.ce-page .ce-overlay-nav a:not(.ce-overlay-btn){font-size:clamp(1.6rem,3vw,2.25rem);font-weight:500;letter-spacing:-.025em;padding:clamp(.8rem,1.8vh,1.15rem) 0;border-bottom:1px solid rgba(255,255,255,.14);color:#fff}
+.ce-page .ce-overlay-nav a[aria-current="page"]{color:#fff}
+.ce-page .ce-overlay-nav a[aria-current="page"]::after{content:"";width:8px;height:8px;border-radius:50%;background:#14919B;margin-left:auto;align-self:center}
+.ce-page .ce-overlay-nav .ce-overlay-btn{display:inline-flex;align-items:center;justify-content:center;justify-self:start;margin-top:2rem;min-height:48px;padding:.75rem 1.5rem;border:1.5px solid rgba(255,255,255,.7);border-radius:999px;color:#fff;font-size:1rem;font-weight:600;letter-spacing:0;text-decoration:none;transition:background .2s,color .2s,border-color .2s}
+.ce-page .ce-overlay-nav .ce-overlay-btn:hover,.ce-page .ce-overlay-nav .ce-overlay-btn:focus-visible{background:#fff;border-color:#fff;color:#0b0f14}
+@media (max-width:520px){.ce-page .ce-overlay-nav a:not(.ce-overlay-btn){font-size:1.6rem}}
