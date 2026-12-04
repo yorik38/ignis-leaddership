@@ -15,7 +15,7 @@ test('Connecting Energy homepage runs hero, follow strip, podcast card, value bl
   const podcast = home.indexOf('id="podcast"');
   const values = home.indexOf('class="ce-section ce-values"');
   assert.ok(hero > 0 && follow > hero && podcast > follow && values > podcast, 'section order');
-  assert.match(home, /<h1 id="ce-hero-title">Making the transition<br>work faster, together\.<\/h1>/);
+  assert.match(home, /<h1 id="ce-hero-title">Making the transition work faster, together\.<\/h1>/);
   assert.match(home, /class="ce-card ce-podcast-card"/);
   assert.match(home, /yorik-green-portrait\.jpg/);
   assert.match(home, /class="ce-podcast-title">Making the transition work faster together</);
