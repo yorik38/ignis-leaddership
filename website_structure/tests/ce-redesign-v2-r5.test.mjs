@@ -1,0 +1,118 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { existsSync, readFileSync } from 'node:fs';
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const site = join(dirname(fileURLToPath(import.meta.url)), '..');
+const read = (name) => readFileSync(join(site, name), 'utf8');
+const pages = [
+  {file: 'index.html', path: '/'},
+  {file: 'podcast.html', path: '/podcast'},
+  {file: 'articles.html', path: '/articles'},
+  {file: 'vault.html', path: '/vault'},
+  {file: 'map.html', path: '/map'},
+  {file: 'work-with-me.html', path: '/work-with-me'},
+  {file: 'contact.html', path: '/contact'}
+];
+const origin = 'https://www.ignisleadership.com';
+const share = '/assets/img/ce-share-card-1200x630.png';
+
+function tag(html, attribute, key) {
+  const escaped = key.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  return html.match(new RegExp(`<meta ${attribute}="${escaped}" content="([^"]*)"`, 'i'))?.[1];
+}
+
+test('share card is a 1200 by 630 PNG under 300 KB', async () => {
+  const file = join(site, share.slice(1));
+  assert.ok(existsSync(file));
+  const buf = readFileSync(file);
+  assert.ok(buf.length < 300 * 1024, `share card is ${buf.length} bytes`);
+  assert.equal(buf[0], 0x89);
+  assert.equal(buf.toString('ascii', 1, 4), 'PNG');
+  const {default: sharp} = await import('sharp').catch(() => ({default: null}));
+  if (sharp) {
+    const info = await sharp(buf).metadata();
+    assert.equal(info.width, 1200);
+    assert.equal(info.height, 630);
+  } else {
+    const {execFileSync} = await import('node:child_process');
+    const out = execFileSync('python3', ['-c', "from PIL import Image; im=Image.open('" + file + "'); print(im.size[0], im.size[1])"], {encoding: 'utf8'}).trim();
+    assert.equal(out, '1200 630');
+  }
+});
+
+test('every redesign page has unique Connecting Energy metadata, the new share card, and is indexable', () => {
+  const sitemap = read('sitemap.xml');
+  const robots = read('robots.txt');
+  assert.match(robots, /Sitemap: https:\/\/www\.ignisleadership\.com\/sitemap\.xml/);
+  assert.doesNotMatch(robots, /Disallow: \/podcast|Disallow: \/vault|Disallow: \/map|Disallow: \/articles|Disallow: \/work-with-me|Disallow: \/contact/);
+  const titles = new Set();
+  for (const page of pages) {
+    const html = read(page.file);
+    const title = html.match(/<title>([^<]+)<\/title>/)?.[1];
+    const description = tag(html, 'name', 'description');
+    const canonical = html.match(/<link rel="canonical" href="([^"]+)"/)?.[1];
+    assert.ok(title && title.length <= 70, `${page.file} title length`);
+    assert.ok(description && description.length <= 160, `${page.file} description length ${description && description.length}`);
+    assert.equal(canonical, origin + (page.path === '/' ? '/' : page.path));
+    assert.ok(!titles.has(title), `duplicate title ${title}`);
+    titles.add(title);
+    assert.equal(tag(html, 'property', 'og:title'), title);
+    assert.equal(tag(html, 'property', 'og:description'), description);
+    assert.equal(tag(html, 'property', 'og:url'), canonical);
+    assert.equal(tag(html, 'property', 'og:type'), 'website');
+    assert.equal(tag(html, 'property', 'og:site_name'), 'Connecting Energy');
+    assert.equal(tag(html, 'property', 'og:image'), origin + share);
+    assert.equal(tag(html, 'property', 'og:image:width'), '1200');
+    assert.equal(tag(html, 'property', 'og:image:height'), '630');
+    assert.equal(tag(html, 'property', 'og:image:alt'), 'Connecting Energy logo');
+    assert.equal(tag(html, 'name', 'twitter:card'), 'summary_large_image');
+    assert.equal(tag(html, 'name', 'twitter:site'), '@TheEnergySignal');
+    assert.equal(tag(html, 'name', 'twitter:creator'), '@TheEnergySignal');
+    assert.equal(tag(html, 'name', 'twitter:image'), origin + share);
+    assert.match(tag(html, 'name', 'robots') ?? '', /index/);
+    assert.doesNotMatch(html, /noindex/i);
+    assert.match(html, /rel="apple-touch-icon" href="\/assets\/img\/apple-touch-icon\.png"/);
+    assert.match(html, /rel="icon" href="\/favicon\.ico"/);
+    assert.match(sitemap, new RegExp(`<loc>${canonical.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}<\\/loc>`));
+    assert.doesNotMatch(html, /[\u2013\u2014]|IPP|book a call|FORGE/i);
+  }
+});
+
+test('homepage JSON-LD describes Connecting Energy and Yorik Tisseau, podcast page has a PodcastSeries', () => {
+  const home = read('index.html');
+  const podcast = read('podcast.html');
+  const homeLd = JSON.parse(home.match(/<script type="application\/ld\+json">\s*([\s\S]*?)\s*<\/script>/)[1]);
+  const types = (homeLd['@graph'] || []).map((node) => node['@type']);
+  assert.ok(types.includes('Organization'));
+  assert.ok(types.includes('Person'));
+  assert.ok(types.includes('WebSite'));
+  const org = homeLd['@graph'].find((node) => node['@type'] === 'Organization');
+  assert.equal(org.name, 'Connecting Energy');
+  assert.deepEqual(org.sameAs, [
+    'https://connectingenergy.substack.com',
+    'https://www.linkedin.com/in/yorik-tisseau/',
+    'https://x.com/TheEnergySignal',
+    'https://www.youtube.com/@ConnectingEnergyPodcast'
+  ]);
+  const person = homeLd['@graph'].find((node) => node['@type'] === 'Person');
+  assert.equal(person.name, 'Yorik Tisseau');
+  const podcastLd = JSON.parse(podcast.match(/<script type="application\/ld\+json">\s*([\s\S]*?)\s*<\/script>/)[1]);
+  assert.equal(podcastLd['@type'], 'PodcastSeries');
+  assert.equal(podcastLd.name, 'Connecting Energy');
+  assert.equal(podcastLd.author.name, 'Yorik Tisseau');
+  assert.deepEqual(podcastLd.sameAs, ['https://www.youtube.com/@ConnectingEnergyPodcast']);
+  assert.doesNotMatch(JSON.stringify(podcastLd), /spotify\.com|podcasts\.apple\.com/);
+});
+
+test('approved welcome email copy is stored in the repo notes only', () => {
+  const note = read('CE_WELCOME_EMAIL.md');
+  assert.match(note, /Here's your card/);
+  assert.match(note, /You're on the list for the map launch/);
+  assert.match(note, /connectingenergy\.substack\.com/);
+  assert.match(note, /@ConnectingEnergyPodcast/);
+  assert.match(note, /Do not create or activate that workflow/);
+  assert.match(read('FORMS_SETUP.md'), /Connecting Energy welcome email/);
+  assert.doesNotMatch(note, /[\u2013\u2014]/);
+});
