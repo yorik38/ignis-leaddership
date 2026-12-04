@@ -31,7 +31,7 @@ test('follow links use only confirmed platform URLs and never show Facebook', ()
     assert.doesNotMatch(html, /facebook/i, `${page} mentions Facebook`);
     assert.match(html, /href="https:\/\/connectingenergy\.substack\.com(\/subscribe)?"/);
     assert.match(html, /href="https:\/\/www\.linkedin\.com\/in\/yorik-tisseau\/"/);
-    assert.match(html, /href="https:\/\/x\.com\/TheEnergySignal"/);
+    assert.match(html, /href="https:\/\/x\.com\/ConnectingEnrgy"/);
     assert.match(html, /href="https:\/\/www\.youtube\.com\/@ConnectingEnergyPodcast"/);
     assert.match(html, /<!-- TODO: add Yorik's Instagram profile URL once confirmed -->/);
     assert.doesNotMatch(html, /href="https:\/\/(www\.)?instagram\.com/);
