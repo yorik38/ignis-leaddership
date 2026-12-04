@@ -92,7 +92,7 @@ module.exports = async function guest(request, response) {
   if (!organisation) return send(response, 422, {ok: false, error: "Please add your organisation."});
   if (!role) return send(response, 422, {ok: false, error: "Please add your role."});
   if (topic.length < 10) return send(response, 422, {ok: false, error: "Tell me a little more about the topic."});
-  if (linkedin === null) return send(response, 422, {ok: false, error: "That doesn't look like a LinkedIn link."});
+  if (!linkedin) return send(response, 422, {ok: false, error: "Please add a valid LinkedIn profile URL."});
 
   const formId = guestFormId();
   if (!formId) {

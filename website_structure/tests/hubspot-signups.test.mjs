@@ -7,6 +7,7 @@ import {join} from "node:path";
 
 const require = createRequire(import.meta.url);
 const root = fileURLToPath(new URL("../", import.meta.url));
+const guest = require("../api/guest.js");
 const subscribe = require("../api/subscribe.js");
 const whitepaper = require("../api/whitepaper.js");
 const {WORK_EMAIL_ERROR, emailDomain, isPersonalEmail} = require("../api/_lib/work-email.js");
@@ -24,6 +25,31 @@ function assertVersionedPdf(actual, filePath) {
   assert.equal(String(actual).split("?")[0], filePath);
   assert.match(String(actual), /\?v=[0-9a-f]{8}$/);
 }
+
+test("podcast guest applications require a LinkedIn URL before reaching HubSpot", async (t) => {
+  const fetch = t.mock.method(globalThis, "fetch", async () => {
+    throw new Error("Incomplete application reached HubSpot");
+  });
+  for (const linkedin of [undefined, " ", "https://example.com/in/guest"]) {
+    const reply = response();
+    await guest({
+      method: "POST",
+      headers: {"x-forwarded-for": "203.0.113.212"},
+      body: {
+        name: "Test Guest",
+        email: "guest@example.com",
+        organisation: "Example Energy",
+        role: "Director",
+        topic: "Connecting the whole energy system",
+        form_started_at: Date.now() - 10000,
+        linkedin
+      }
+    }, reply);
+    assert.equal(reply.statusCode, 422);
+    assert.equal(reply.body.error, "Please add a valid LinkedIn profile URL.");
+  }
+  assert.equal(fetch.mock.callCount(), 0);
+});
 
 test("work-email policy blocks common personal providers and preserves company domains", () => {
   for (const email of [

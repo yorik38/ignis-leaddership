@@ -64,6 +64,8 @@ test('homepage and podcast guest forms post to the existing guest API', () => {
     for (const field of ['name', 'email', 'organisation', 'role', 'topic', 'linkedin', 'company_website']) {
       assert.match(html, new RegExp(`name="${field}"`), `${page} field ${field}`);
     }
+    assert.match(html, />LinkedIn profile<\/label><input [^>]+name="linkedin"[^>]+ required>/, page);
+    assert.match(html, /class="ce-consent"[^>]*>[^<]+<a href="\/privacy">privacy policy<\/a>/, page);
     assert.match(html, /\/assets\/ce-guest\.js\?v=\d/, `${page} guest script`);
   }
   assert.ok(existsSync(join(site, 'api/guest.js')));

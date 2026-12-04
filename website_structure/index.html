@@ -206,7 +206,7 @@
     <div class="ce-field"><label for="guest-home-organisation">Organisation</label><input id="guest-home-organisation" name="organisation" type="text" autocomplete="organization" maxlength="200" required></div>
     <div class="ce-field"><label for="guest-home-role">Role</label><input id="guest-home-role" name="role" type="text" autocomplete="organization-title" maxlength="160" required></div>
     <div class="ce-field ce-field-wide"><label for="guest-home-topic">Topic idea</label><textarea id="guest-home-topic" name="topic" maxlength="2000" minlength="10" required placeholder="What would you like to talk about, and why now?"></textarea></div>
-    <div class="ce-field ce-field-wide"><label for="guest-home-linkedin">LinkedIn profile <small>(optional)</small></label><input id="guest-home-linkedin" name="linkedin" type="url" inputmode="url" maxlength="300" placeholder="https://www.linkedin.com/in/your-name"></div>
+    <div class="ce-field ce-field-wide"><label for="guest-home-linkedin">LinkedIn profile</label><input id="guest-home-linkedin" name="linkedin" type="url" inputmode="url" maxlength="300" placeholder="https://www.linkedin.com/in/your-name" required></div>
   </div>
   <input type="hidden" name="page_url" value="">
   <input type="hidden" name="form_started_at" value="">
@@ -214,7 +214,7 @@
   <div class="ce-form-foot">
     <div class="turnstile-slot" data-turnstile></div>
     <button class="ce-btn" type="submit">Send</button>
-    <p class="ce-consent">I'll only use these details to reply about the podcast. See the <a class="ce-text-link" href="/privacy">privacy policy</a>.</p>
+    <p class="ce-consent">I'll only use these details to reply about the podcast. See the <a href="/privacy">privacy policy</a>.</p>
     <p class="ce-form-status" data-form-status role="status" aria-live="polite" tabindex="-1" hidden>Thanks. That's with me now, and I'll be in touch.</p>
     <p class="ce-form-error" data-form-error role="alert" hidden></p>
   </div>
