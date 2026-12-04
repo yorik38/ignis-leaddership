@@ -24,6 +24,21 @@
     a.appendChild(t); a.appendChild(el("span", "", item.title));
     li.appendChild(a); return li;
   }
+  function articleItem(item) {
+    var href = safeHref(item.url); if (!href || !item.title) return null;
+    var li = el("li", "ce-article"), a = el("a"), body = el("span");
+    a.href = href; a.rel = "noopener";
+    var t = el("time", "", fmt(item.date, false)); if (item.date) t.setAttribute("datetime", item.date);
+    body.appendChild(el("span", "ce-article-title", item.title));
+    if (item.summary) body.appendChild(el("span", "ce-article-summary", item.summary));
+    a.appendChild(t); a.appendChild(body);
+    var svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+    svg.setAttribute("class", "ce-arrow"); svg.setAttribute("viewBox", "0 0 24 24"); svg.setAttribute("aria-hidden", "true"); svg.setAttribute("focusable", "false");
+    var path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+    path.setAttribute("d", "M5 12h14M13 6l6 6-6 6"); path.setAttribute("fill", "none"); path.setAttribute("stroke", "currentColor"); path.setAttribute("stroke-width", "1.8"); path.setAttribute("stroke-linecap", "round"); path.setAttribute("stroke-linejoin", "round");
+    svg.appendChild(path); a.appendChild(svg);
+    li.appendChild(a); return li;
+  }
   var lists = document.querySelectorAll("[data-ce-feed]");
   if (!lists.length || !window.fetch) return;
   var cache = {};
@@ -32,11 +47,12 @@
     return cache[kind];
   }
   lists.forEach(function (list) {
-    var kind = list.getAttribute("data-ce-feed") === "all" ? "all" : "long";
+    var mode = list.getAttribute("data-ce-feed");
+    var kind = mode === "all" ? "all" : "long";
     var limit = Number(list.getAttribute("data-limit")) || 4;
     load(kind).then(function (data) {
       if (!data || !data.ok || !data.items || !data.items.length) return;
-      var make = kind === "all" ? newsItem : readItem;
+      var make = mode === "articles" ? articleItem : (kind === "all" ? newsItem : readItem);
       var nodes = data.items.map(make).filter(Boolean).slice(0, limit);
       if (!nodes.length) return;
       list.textContent = "";

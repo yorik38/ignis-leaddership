@@ -215,3 +215,102 @@ a.ce-listen-item:hover{border-color:#fff}
 @media (prefers-reduced-motion:reduce){
   .ce-btn,.ce-platform,.ce-social a{transition:none}
 }
+
+/* ---------- Round 2 (4 Dec 2026): header lockup, hero logo and listen logos, guest form, new pages ---------- */
+
+/* Header: Connecting Energy horizontal lockup instead of the Ignis wordmark (new pages only) */
+.ce-page .ce-wordmark{display:inline-flex;align-items:center}
+.ce-page .ce-wordmark-logo{display:block;width:auto;height:34px}
+.ce-page .ce-wordmark-white{display:none}
+.ce-page .site-header.is-scrolling .ce-wordmark-colour,.ce-page.menu-open .site-header .ce-wordmark-colour,.ce-page .menu-overlay .ce-wordmark-colour{display:none}
+.ce-page .site-header.is-scrolling .ce-wordmark-white,.ce-page.menu-open .site-header .ce-wordmark-white,.ce-page .menu-overlay .ce-wordmark-white{display:block}
+@media (max-width:520px){.ce-page .ce-wordmark-logo{height:27px}}
+
+/* Menu overlay: simplified list, Get in touch kept quiet at the end */
+.ce-page .ce-overlay-nav{gap:0}
+.ce-page .ce-overlay-nav .ce-overlay-contact{margin-top:1.25rem;font-size:1.05rem;color:#9aa0a6}
+.ce-page .ce-overlay-nav .ce-overlay-contact:hover{color:#fff}
+
+/* Hero: copy left, logo right on desktop; logo under the copy on mobile */
+.ce-hero-grid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);gap:clamp(2rem,5vw,5rem);align-items:center}
+.ce-hero h1{margin-top:0;font-size:clamp(2.6rem,5.2vw,4.6rem)}
+.ce-hero-brand{display:flex;justify-content:center}
+.ce-hero-brand img{display:block;width:min(100%,440px);height:auto}
+.ce-hero-listen{display:flex;align-items:center;flex-wrap:wrap;gap:.6rem 1rem;margin-top:2.25rem}
+.ce-hero-listen-label{color:var(--ce-ink);font-size:.95rem;font-weight:500}
+.ce-listen-logos{display:flex;align-items:center;gap:.5rem;margin:0;padding:0;list-style:none}
+.ce-listen-logo{display:inline-flex;align-items:center;justify-content:center;width:42px;height:42px;border:1px solid var(--ce-line);border-radius:50%;background:#fff;color:var(--ce-ink);text-decoration:none;transition:border-color .2s,background .2s}
+a.ce-listen-logo:hover{border-color:var(--ce-ink);background:var(--ce-surface)}
+.ce-listen-logo .ce-icon{width:19px;height:19px;fill:currentColor}
+.ce-listen-logo-soon{color:var(--ce-faint);border-style:dashed}
+.ce-hero-listen-note{flex-basis:100%;color:var(--ce-muted);font-size:.8rem}
+@media (min-width:961px){.ce-hero-listen-note{flex-basis:auto}}
+@media (max-width:960px){
+  .ce-hero-grid{grid-template-columns:1fr;gap:2.75rem}
+  .ce-hero-brand{justify-content:flex-start}
+  .ce-hero-brand img{width:min(100%,360px)}
+}
+@media (max-width:520px){.ce-hero-brand img{width:min(100%,300px)}}
+
+/* Guest form card */
+.ce-guest-card{padding:clamp(1.5rem,2.6vw,2.1rem)}
+.ce-guest-form{position:relative;display:flex;flex-direction:column;gap:1.1rem}
+.ce-guest-head .ce-guest-title{margin:.55rem 0 0;font-size:clamp(1.3rem,1.9vw,1.6rem);line-height:1.15;letter-spacing:-.03em}
+.ce-guest-intro{margin:.6rem 0 0;color:var(--ce-ink-2);font-size:.95rem;line-height:1.5}
+.ce-guest-fields{display:grid;grid-template-columns:1fr 1fr;gap:.9rem 1rem}
+.ce-field{display:flex;flex-direction:column;gap:.35rem;min-width:0}
+.ce-field-wide{grid-column:1 / -1}
+.ce-field label{font-size:.85rem;font-weight:600;color:var(--ce-ink)}
+.ce-field label small{font-weight:400;color:var(--ce-muted)}
+.ce-field input,.ce-field textarea{width:100%;min-height:44px;padding:.65rem .85rem;border:1px solid var(--ce-line-2);border-radius:10px;background:#fff;color:var(--ce-ink);font:inherit;font-size:16px;line-height:1.4}
+.ce-field textarea{min-height:110px;resize:vertical}
+.ce-field input:focus,.ce-field textarea:focus{outline:2px solid var(--ce-ink);outline-offset:1px;border-color:var(--ce-ink)}
+.ce-form-foot{display:flex;flex-direction:column;align-items:flex-start;gap:.75rem}
+.ce-form-foot .ce-btn{cursor:pointer;font-family:inherit}
+.ce-form-foot .ce-btn[disabled]{opacity:.6;cursor:default}
+.ce-consent{margin:0;color:var(--ce-muted);font-size:.8rem;line-height:1.45}
+.ce-consent a{color:inherit}
+.ce-form-status{margin:0;font-weight:600;color:var(--ce-ink)}
+.ce-form-error{margin:0;color:var(--ce-ink-2);font-size:.9rem;line-height:1.45}
+.ce-form-error a{color:var(--ce-ink)}
+.ce-form-status[hidden],.ce-form-error[hidden]{display:none}
+@media (max-width:520px){.ce-guest-fields{grid-template-columns:1fr}}
+
+/* Work with me card in the right column */
+.ce-work-card{grid-template-columns:minmax(0,1fr)}
+
+/* Page heads on the new pages */
+.ce-page-head .ce-page-actions{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:2rem}
+
+/* Podcast page: launch card and guest form side by side */
+.ce-pod-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,420px);gap:clamp(1.5rem,3vw,2.5rem);align-items:start}
+.ce-pod-layout .ce-podcast-card{max-width:none;margin:0}
+.ce-pod-layout .ce-guest-card{position:sticky;top:120px}
+@media (max-width:960px){.ce-pod-layout{grid-template-columns:1fr}.ce-pod-layout .ce-guest-card{position:static}}
+
+/* Articles page */
+.ce-article-list{margin:0;padding:0;list-style:none}
+.ce-article{border-bottom:1px solid var(--ce-line)}
+.ce-article:first-child{border-top:1px solid var(--ce-line)}
+.ce-article a{display:grid;grid-template-columns:130px minmax(0,1fr) auto;gap:1.5rem;align-items:start;padding:1.6rem 0;color:inherit;text-decoration:none}
+.ce-article time{color:var(--ce-muted);font-size:.88rem;font-weight:500;padding-top:.25rem}
+.ce-article-title{display:block;font-size:clamp(1.15rem,1.7vw,1.45rem);font-weight:600;letter-spacing:-.025em;line-height:1.25}
+.ce-article-summary{display:block;margin-top:.5rem;color:var(--ce-ink-2);font-size:.98rem;line-height:1.5;max-width:60ch}
+.ce-article a:hover .ce-article-title{text-decoration:underline;text-underline-offset:.18em}
+.ce-article .ce-arrow{margin-top:.3rem;color:var(--ce-muted)}
+@media (max-width:700px){.ce-article a{grid-template-columns:1fr auto;gap:.5rem 1rem}.ce-article time{grid-column:1 / -1}}
+
+/* Work with me page */
+.ce-offer-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(1rem,2vw,1.5rem)}
+.ce-offer{padding:clamp(1.5rem,2.6vw,2.1rem)}
+.ce-offer h2{margin:.6rem 0 0;font-size:clamp(1.3rem,1.9vw,1.6rem);line-height:1.15}
+.ce-offer p{margin:.75rem 0 0;color:var(--ce-ink-2);font-size:1rem;line-height:1.55}
+.ce-offer-wide{grid-column:1 / -1}
+.ce-offer-tags{display:flex;flex-wrap:wrap;gap:.5rem;margin:1rem 0 0;padding:0;list-style:none}
+.ce-offer-tags li{padding:.35rem .8rem;border:1px solid var(--ce-line-2);border-radius:999px;font-size:.85rem;font-weight:500;color:var(--ce-ink)}
+.ce-close{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2rem;align-items:center;padding:clamp(2rem,4vw,3rem);border-radius:var(--ce-radius);background:var(--ce-ink);color:#fff}
+.ce-close h2{margin:0;color:#fff;font-size:clamp(1.6rem,2.8vw,2.3rem);line-height:1.1}
+.ce-close p{margin:.75rem 0 0;color:#c9d1d8;max-width:36rem}
+.ce-btn-light{background:#fff;border-color:#fff;color:var(--ce-ink)}
+.ce-btn-light:hover{background:#e9ebed;border-color:#e9ebed}
+@media (max-width:760px){.ce-offer-grid{grid-template-columns:1fr}.ce-close{grid-template-columns:1fr}}
