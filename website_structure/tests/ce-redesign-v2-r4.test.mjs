@@ -57,7 +57,7 @@ test('contact enquiry and all Get in touch paths use the new form', () => {
   }
 });
 
-test('signup modal is a shared component, opened by download or the map button, never on vault load', () => {
+test('signup modal gates Vault downloads without opening on page load', () => {
   const client = read('assets/ce-signup.js');
   assert.match(client, /window\.ceSignup = api|root\.ceSignup = api/);
   assert.match(client, /watchForEngagement/);
@@ -69,10 +69,6 @@ test('signup modal is a shared component, opened by download or the map button, 
   const vault = read('vault.html');
   assert.match(vault, /ce-signup\.js\?v=1/);
   assert.doesNotMatch(vault, /watchForEngagement/);
-  const map = read('map.html');
-  assert.match(map, /ce-signup\.js\?v=1/);
-  assert.match(map, /data-ce-signup="map_launch"/);
-  assert.doesNotMatch(map, /watchForEngagement/);
 });
 
 test('signup localStorage skips the gate after one successful signup', () => {
