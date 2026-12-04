@@ -33,9 +33,9 @@ test('follow links use only confirmed platform URLs and never show Facebook', ()
     assert.match(html, /href="https:\/\/www\.linkedin\.com\/in\/yorik-tisseau\/"/);
     assert.match(html, /href="https:\/\/x\.com\/ConnectingEnrgy"/);
     assert.match(html, /href="https:\/\/www\.youtube\.com\/@ConnectingEnergyPodcast"/);
-    assert.match(html, /<!-- TODO: add Yorik's Instagram profile URL once confirmed -->/);
-    assert.doesNotMatch(html, /href="https:\/\/(www\.)?instagram\.com/);
+    assert.match(html, /<a class="ce-brand-instagram" href="https:\/\/www\.instagram\.com\/connectingenergy_\/"/);
   }
+  assert.match(read('index.html'), /<a class="ce-platform ce-brand-instagram" href="https:\/\/www\.instagram\.com\/connectingenergy_\/"/);
 });
 
 test('podcast listen buttons link only where a show exists, others say launching soon', () => {

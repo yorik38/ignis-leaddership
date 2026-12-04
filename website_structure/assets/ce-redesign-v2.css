@@ -58,7 +58,6 @@ body.ce-page{background:var(--ce-white);color:var(--ce-ink)}
 a.ce-platform:hover{border-color:var(--ce-ink)}
 .ce-platform .ce-icon{width:18px;height:18px;fill:currentColor}
 .ce-platform small{color:var(--ce-muted);font-size:.74rem;font-weight:500;letter-spacing:.02em}
-.ce-platform-todo{color:var(--ce-muted);border-style:dashed;cursor:default}
 
 /* Sections */
 .ce-section{padding:clamp(4rem,8vw,7rem) 0}
@@ -225,11 +224,21 @@ a.ce-listen-item:hover{border-color:#fff}
 .ce-footer-links{display:flex;flex-direction:column;gap:.7rem;margin:0;padding:0;list-style:none}
 .ce-footer-links a{color:var(--ce-ink-2);text-decoration:none;font-size:.95rem}
 .ce-footer-links a:hover{color:var(--ce-ink);text-decoration:underline;text-underline-offset:.2em}
+@media (min-width: 761px) {
+  .ce-footer-links {
+    display: block;
+    columns: 2;
+    column-gap: clamp(1.25rem, 2vw, 2rem);
+  }
+  .ce-footer-links li {
+    break-inside: avoid;
+    padding-bottom: .7rem;
+  }
+}
 .ce-social{display:flex;flex-wrap:wrap;gap:.6rem;margin:0;padding:0;list-style:none}
-.ce-social a,.ce-social .ce-social-todo{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border:1px solid var(--ce-line);border-radius:50%;color:var(--ce-ink);text-decoration:none;transition:border-color .2s,background .2s}
+.ce-social a{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border:1px solid var(--ce-line);border-radius:50%;color:var(--ce-ink);text-decoration:none;transition:border-color .2s,background .2s}
 .ce-social a:hover{border-color:var(--ce-ink);background:var(--ce-surface)}
 .ce-social .ce-icon{width:19px;height:19px;fill:currentColor}
-.ce-social .ce-social-todo{color:var(--ce-faint);border-style:dashed}
 .ce-footer-note{margin:.9rem 0 0;font-size:.8rem;color:var(--ce-muted)}
 .ce-footer-bottom{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem 2rem;margin-top:clamp(2.5rem,4vw,3.5rem);padding-top:1.25rem;border-top:1px solid var(--ce-line);font-size:.8rem;color:var(--ce-muted)}
 .ce-footer-legal{display:flex;flex-wrap:wrap;gap:1.5rem}
