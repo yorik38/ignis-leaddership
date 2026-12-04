@@ -68,8 +68,8 @@ test('every redesign page has unique Connecting Energy metadata, the new share c
     assert.equal(tag(html, 'property', 'og:image:height'), '630');
     assert.equal(tag(html, 'property', 'og:image:alt'), 'Connecting Energy logo');
     assert.equal(tag(html, 'name', 'twitter:card'), 'summary_large_image');
-    assert.equal(tag(html, 'name', 'twitter:site'), '@TheEnergySignal');
-    assert.equal(tag(html, 'name', 'twitter:creator'), '@TheEnergySignal');
+    assert.equal(tag(html, 'name', 'twitter:site'), '@ConnectingEnrgy');
+    assert.equal(tag(html, 'name', 'twitter:creator'), '@ConnectingEnrgy');
     assert.equal(tag(html, 'name', 'twitter:image'), origin + share);
     assert.match(tag(html, 'name', 'robots') ?? '', /index/);
     assert.doesNotMatch(html, /noindex/i);
@@ -93,7 +93,7 @@ test('homepage JSON-LD describes Connecting Energy and Yorik Tisseau, podcast pa
   assert.deepEqual(org.sameAs, [
     'https://connectingenergy.substack.com',
     'https://www.linkedin.com/in/yorik-tisseau/',
-    'https://x.com/TheEnergySignal',
+    'https://x.com/ConnectingEnrgy',
     'https://www.youtube.com/@ConnectingEnergyPodcast'
   ]);
   const person = homeLd['@graph'].find((node) => node['@type'] === 'Person');
