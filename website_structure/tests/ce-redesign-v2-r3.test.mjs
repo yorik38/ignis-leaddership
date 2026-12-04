@@ -9,17 +9,14 @@ const read = (name) => readFileSync(join(site, name), 'utf8');
 const pages = ['index.html', 'podcast.html', 'articles.html', 'vault.html', 'map.html', 'work-with-me.html', 'contact.html'];
 const css = read('assets/ce-redesign-v2.css');
 
-test('hero listen icons are brand symbols in brand colour, all clickable, no coming-soon note', () => {
+test('hero shows the brand icons with YouTube active and Spotify and Apple Podcasts coming soon', () => {
   const home = read('index.html');
   const listen = home.slice(home.indexOf('<ul class="ce-listen-logos">'), home.indexOf('</ul>', home.indexOf('<ul class="ce-listen-logos">')));
-  assert.match(listen, /ce-listen-logo-spotify" href="\/podcast"/);
-  assert.match(listen, /ce-listen-logo-apple" href="\/podcast"/);
+  assert.match(listen, /<span class="ce-listen-logo ce-listen-logo-soon ce-listen-logo-spotify"/);
+  assert.match(listen, /<span class="ce-listen-logo ce-listen-logo-soon ce-listen-logo-apple"/);
   assert.match(listen, /ce-listen-logo-youtube" href="https:\/\/www\.youtube\.com\/@ConnectingEnergyPodcast"/);
-  assert.match(listen, /TODO: add the Connecting Energy Spotify show URL/);
-  assert.match(listen, /TODO: add the Connecting Energy Apple Podcasts show URL/);
   assert.match(listen, /<path d="M5\.34 0A5\.328 5\.328 0 000 5\.34v13\.32/, 'Apple Podcasts symbol');
-  assert.doesNotMatch(home, /Spotify and Apple Podcasts coming soon/);
-  assert.doesNotMatch(listen, /ce-listen-logo-soon/);
+  assert.match(home, /Spotify and Apple Podcasts coming soon/);
   assert.match(css, /\.ce-listen-logo-spotify \.ce-icon\{fill:#1ED760\}/);
   assert.match(css, /\.ce-listen-logo-apple \.ce-icon\{fill:#9933CC\}/);
   assert.match(css, /\.ce-listen-logo-youtube \.ce-icon\{fill:#FF0000\}/);

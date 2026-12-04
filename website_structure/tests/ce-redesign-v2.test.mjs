@@ -39,14 +39,16 @@ test('follow links use only confirmed platform URLs and never show Facebook', ()
 });
 
 test('podcast listen buttons link only where a show exists, others say launching soon', () => {
-  const home = read('index.html');
-  const listen = home.slice(home.indexOf('class="ce-listen ce-listen-light"'));
-  const block = listen.slice(0, listen.indexOf('</div>'));
-  assert.match(block, /<a class="ce-listen-item" href="https:\/\/www\.youtube\.com\/@ConnectingEnergyPodcast"/);
-  assert.match(block, /<a class="ce-listen-item" href="https:\/\/connectingenergy\.substack\.com"/);
-  assert.doesNotMatch(block, /ce-listen-soon/, 'no launching-soon listen buttons');
-  assert.equal((block.match(/<a class="ce-listen-item" href="\/podcast"/g) || []).length, 2, 'Spotify and Apple link to /podcast');
-  assert.doesNotMatch(block, /spotify\.com|podcasts\.apple\.com/);
+  for (const file of ['index.html', 'podcast.html']) {
+    const html = read(file);
+    const listen = html.slice(html.indexOf('<ul class="ce-listen-list">'));
+    const block = listen.slice(0, listen.indexOf('</ul>'));
+    assert.match(block, /<a class="ce-listen-item" href="https:\/\/www\.youtube\.com\/@ConnectingEnergyPodcast"/);
+    assert.match(block, /<a class="ce-listen-item" href="https:\/\/connectingenergy\.substack\.com"/);
+    assert.match(block, /<span>Spotify<\/span><small>Coming soon<\/small>/);
+    assert.match(block, /<span>Apple Podcasts<\/span><small>Coming soon<\/small>/);
+    assert.equal((block.match(/<a class="ce-listen-item"/g) || []).length, 2, 'Only YouTube and Substack are linked');
+  }
 });
 
 test('vault page offers 17 cards, including one MP4, with downloads on disk', () => {

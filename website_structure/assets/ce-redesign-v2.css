@@ -91,7 +91,6 @@ a.ce-platform:hover{border-color:var(--ce-ink)}
 .ce-listen-label{font-size:.92rem;font-weight:600;color:#c9d1d8}
 .ce-listen-list{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:.6rem;margin:0;padding:0;list-style:none}
 .ce-listen-item{white-space:nowrap}
-@media (min-width:601px){.ce-listen-list{flex-wrap:nowrap}}
 .ce-listen-item{display:inline-flex;align-items:center;gap:.55rem;min-height:40px;padding:.45rem .9rem;border:1px solid rgba(255,255,255,.18);border-radius:999px;color:#fff;font-size:.9rem;font-weight:500;text-decoration:none}
 a.ce-listen-item:hover{border-color:#fff}
 .ce-listen-item .ce-icon{width:18px;height:18px;fill:#fff}
@@ -438,6 +437,7 @@ a.ce-listen-logo:hover{transform:translateY(-1px);box-shadow:0 4px 12px rgba(16,
 .ce-listen-light .ce-listen-item .ce-icon{fill:currentColor}
 .ce-listen-light .ce-listen-soon{color:var(--ce-muted);border-style:dashed}
 .ce-listen-light .ce-listen-soon .ce-icon{fill:var(--ce-muted)}
+.ce-listen-light .ce-listen-soon small{color:var(--ce-muted)}
 @media (max-width:860px){
   .ce-podcast-layout{grid-template-columns:1fr;gap:2.25rem}
   .ce-podcast-layout .ce-podcast-card{max-width:34rem}

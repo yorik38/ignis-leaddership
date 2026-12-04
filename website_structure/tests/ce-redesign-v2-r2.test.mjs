@@ -51,8 +51,8 @@ test('hero drops the eyebrow, shows the logo beside the copy and lists where to 
   const listen = hero.slice(hero.indexOf('ce-hero-listen'));
   assert.match(listen, /Listen to the podcast on/);
   assert.match(listen, /<a class="ce-listen-logo[^"]*" href="https:\/\/www\.youtube\.com\/@ConnectingEnergyPodcast"/);
-  assert.doesNotMatch(listen, /ce-listen-logo-soon|coming soon<\/span>/, 'no greyed-out or coming-soon note');
-  assert.equal((listen.match(/<a class="ce-listen-logo ce-listen-logo-(spotify|apple)" href="\/podcast"/g) || []).length, 2, 'Spotify and Apple link to /podcast');
+  assert.match(listen, /Spotify and Apple Podcasts coming soon/);
+  assert.equal((listen.match(/<a class="ce-listen-logo /g) || []).length, 1, 'YouTube is the active link');
   assert.doesNotMatch(listen, /spotify\.com|podcasts\.apple\.com/);
 });
 
