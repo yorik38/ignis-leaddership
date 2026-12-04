@@ -11,8 +11,6 @@
   --ce-surface:#f6f7f7;
   --ce-white:#fff;
   --ce-accent:#14919b;
-  --ce-brand-navy:#002154;
-  --ce-brand-green:#00876b;
   --ce-radius:20px;
 }
 html{scroll-padding-top:110px}
@@ -105,8 +103,12 @@ a.ce-listen-item:hover{border-color:#fff}
 
 /* Latest long reads, guest form and related resources */
 .ce-values{background:var(--ce-surface);border-top:1px solid var(--ce-line);border-bottom:1px solid var(--ce-line)}
-.ce-title-brand { white-space: nowrap; color: var(--ce-brand-navy); }
-.ce-title-brand span + span { color: var(--ce-brand-green); }
+.ce-title-brand {
+  display: inline-block;
+  width: min(9.5em, 100%);
+  height: auto;
+  vertical-align: -.2em;
+}
 .ce-value-grid {
   display: grid;
   grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
