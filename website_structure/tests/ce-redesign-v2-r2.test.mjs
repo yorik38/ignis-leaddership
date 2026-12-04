@@ -28,7 +28,7 @@ test('header and menu use the horizontal Connecting Energy logo', () => {
   }
 });
 
-test('menu is Podcast, Articles, Vault, UK energy map, Work with me, plus a quiet Get in touch', () => {
+test('menu is Podcast, Articles, Vault, UK energy map, Work with me, plus Get in touch as a secondary button', () => {
   for (const page of pages) {
     const nav = overlayNav(read(page));
     const hrefs = [...nav.matchAll(/href="([^"]+)"/g)].map((m) => m[1]);
@@ -38,7 +38,7 @@ test('menu is Podcast, Articles, Vault, UK energy map, Work with me, plus a quie
     assert.match(nav, />Vault</);
     assert.match(nav, />UK energy map</);
     assert.match(nav, />Work with me</);
-    assert.match(nav, /class="ce-overlay-contact" href="\/contact">Get in touch</);
+    assert.match(nav, /class="ce-overlay-contact ce-overlay-btn" href="\/contact">Get in touch</);
   }
 });
 
@@ -47,11 +47,12 @@ test('hero drops the eyebrow, shows the logo beside the copy and lists where to 
   const hero = home.slice(home.indexOf('class="ce-hero'), home.indexOf('class="ce-follow"'));
   assert.doesNotMatch(hero, /A podcast and Substack by Yorik Tisseau/);
   assert.match(hero, /class="ce-hero-brand"/);
-  assert.match(hero, /connecting-energy-logo-horizontal\.svg/);
+  assert.match(hero, /class="ce-hero-brand"[\s\S]*?src="\/assets\/img\/connecting-energy-logo\.svg"/, 'hero uses the stacked logo');
   const listen = hero.slice(hero.indexOf('ce-hero-listen'));
   assert.match(listen, /Listen to the podcast on/);
   assert.match(listen, /<a class="ce-listen-logo[^"]*" href="https:\/\/www\.youtube\.com\/@ConnectingEnergyPodcast"/);
-  assert.equal((listen.match(/ce-listen-logo-soon/g) || []).length, 2);
+  assert.doesNotMatch(listen, /ce-listen-logo-soon|coming soon<\/span>/, 'no greyed-out or coming-soon note');
+  assert.equal((listen.match(/<a class="ce-listen-logo ce-listen-logo-(spotify|apple)" href="\/podcast"/g) || []).length, 2, 'Spotify and Apple link to /podcast');
   assert.doesNotMatch(listen, /spotify\.com|podcasts\.apple\.com/);
 });
 

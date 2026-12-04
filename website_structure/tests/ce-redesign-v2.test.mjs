@@ -16,9 +16,9 @@ test('Connecting Energy homepage runs hero, follow strip, podcast card, value bl
   const values = home.indexOf('class="ce-section ce-values"');
   assert.ok(hero > 0 && follow > hero && podcast > follow && values > podcast, 'section order');
   assert.match(home, /<h1 id="ce-hero-title">Making the transition work faster, together\.<\/h1>/);
-  assert.match(home, /class="ce-card ce-podcast-card"/);
+  assert.match(home, /class="ce-card ce-podcast-card[ "]/);
   assert.match(home, /yorik-green-portrait\.jpg/);
-  assert.match(home, /class="ce-podcast-title">Making the transition work faster together</);
+  assert.match(home, /class="ce-podcast-title">Making the transition work faster, together!</);
   assert.match(home, /class="ce-value-grid"/);
   for (const label of ['Latest long reads', 'UK energy map', 'The vault', 'Latest news']) assert.ok(home.includes(label), label);
   assert.match(home, /href="\/map"/);
@@ -40,11 +40,12 @@ test('follow links use only confirmed platform URLs and never show Facebook', ()
 
 test('podcast listen buttons link only where a show exists, others say launching soon', () => {
   const home = read('index.html');
-  const listen = home.slice(home.indexOf('class="ce-listen"'));
+  const listen = home.slice(home.indexOf('class="ce-listen ce-listen-light"'));
   const block = listen.slice(0, listen.indexOf('</div>'));
   assert.match(block, /<a class="ce-listen-item" href="https:\/\/www\.youtube\.com\/@ConnectingEnergyPodcast"/);
   assert.match(block, /<a class="ce-listen-item" href="https:\/\/connectingenergy\.substack\.com"/);
-  assert.equal((block.match(/ce-listen-soon/g) || []).length, 2);
+  assert.doesNotMatch(block, /ce-listen-soon/, 'no launching-soon listen buttons');
+  assert.equal((block.match(/<a class="ce-listen-item" href="\/podcast"/g) || []).length, 2, 'Spotify and Apple link to /podcast');
   assert.doesNotMatch(block, /spotify\.com|podcasts\.apple\.com/);
 });
 
