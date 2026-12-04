@@ -73,10 +73,12 @@ test('Signal signups still post to HubSpot, then open Substack in the same tab',
 
 test('white paper and contact enquiry forms are not sent to Substack', () => {
   assert.doesNotMatch(whitepaper, /connectingenergy\.substack\.com|substackSubscribeUrl|proceedToSubstack/);
-  assert.doesNotMatch(contact, /connectingenergy\.substack\.com/);
-  assert.match(contact, /js-eu1\.hsforms\.net\/forms\/embed\/v2\.js/);
-  const contactForm = contact.slice(contact.indexOf('id="hubspot-contact-form"'), contact.indexOf('class="signal-signup-form"'));
-  assert.doesNotMatch(contactForm, /api\/subscribe|signal-signup-form/);
+  assert.match(contact, /data-enquiry-form/);
+  assert.match(contact, /action="\/api\/enquiry"/);
+  const formStart = contact.indexOf('data-enquiry-form');
+  const form = contact.slice(formStart, contact.indexOf('</form>', formStart));
+  assert.doesNotMatch(form, /api\/subscribe|signal-signup-form|connectingenergy\.substack\.com/);
+  assert.doesNotMatch(contact, /js-eu1\.hsforms\.net|hbspt\.forms\.create|id="hubspot-contact-form"/);
 });
 
 test('pages that load capability.js request the bumped file, and no CSP blocks Substack', () => {

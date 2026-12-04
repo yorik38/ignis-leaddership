@@ -1,0 +1,406 @@
+#enquire,.ce-enquiry-thanks{scroll-margin-top:96px}
+/* Connecting Energy redesign v2: homepage, vault and UK energy map.
+   Black, white and grey, Inter, generous whitespace. Teal only as a small accent. */
+:root{
+  --ce-ink:#0f1419;
+  --ce-ink-2:#3d4650;
+  --ce-muted:#66707a;
+  --ce-faint:#8a949c;
+  --ce-line:#e6e8ea;
+  --ce-line-2:#d5d9dc;
+  --ce-surface:#f6f7f7;
+  --ce-white:#fff;
+  --ce-accent:#14919b;
+  --ce-radius:20px;
+}
+html{scroll-padding-top:110px}
+body.ce-page{background:var(--ce-white);color:var(--ce-ink)}
+.ce-wrap{width:min(100%,calc(1200px + 2 * clamp(1.25rem,4vw,3rem)));margin:0 auto;padding-inline:clamp(1.25rem,4vw,3rem)}
+.ce-page h1,.ce-page h2,.ce-page h3{color:var(--ce-ink);letter-spacing:-.035em;font-weight:600;text-wrap:balance}
+.ce-lede{margin:1.25rem 0 0;max-width:38rem;color:var(--ce-ink-2);font-size:clamp(1.05rem,1.4vw,1.25rem);line-height:1.55}
+
+/* Header on the new pages: the current light header, unchanged in structure. */
+
+/* Hero */
+.ce-hero{padding:calc(96px + clamp(3.5rem,8vw,7rem)) 0 clamp(3rem,6vw,5rem)}
+.ce-hero h1{margin:1.25rem 0 0;font-size:clamp(2.6rem,6.4vw,5.25rem);line-height:1.02;letter-spacing:-.045em}
+.ce-hero-actions{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:2.25rem}
+.ce-btn{display:inline-flex;align-items:center;gap:.6rem;min-height:48px;padding:.8rem 1.4rem;border:1px solid var(--ce-ink);border-radius:999px;background:var(--ce-ink);color:#fff;font-size:.98rem;font-weight:500;line-height:1;text-decoration:none;transition:background .2s,color .2s,border-color .2s}
+.ce-btn:hover{background:#2a323b;border-color:#2a323b}
+.ce-btn-ghost{background:transparent;color:var(--ce-ink);border-color:var(--ce-line-2)}
+.ce-btn-ghost:hover{background:var(--ce-surface);border-color:var(--ce-ink);color:var(--ce-ink)}
+.ce-btn .ce-icon{width:18px;height:18px;fill:currentColor}
+.ce-arrow{width:18px;height:18px;flex:none}
+.ce-page a:focus-visible,.ce-page button:focus-visible,.ce-page summary:focus-visible{outline:2px solid var(--ce-ink);outline-offset:3px}
+
+/* Follow strip */
+.ce-follow{border-top:1px solid var(--ce-line);border-bottom:1px solid var(--ce-line)}
+.ce-follow-inner{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem 2rem;padding-block:1.35rem}
+.ce-follow-label{margin:0;color:var(--ce-ink);font-size:1rem;font-weight:500}
+.ce-follow-label span{color:var(--ce-muted);font-weight:400}
+.ce-platforms{display:flex;flex-wrap:wrap;gap:.5rem;margin:0;padding:0;list-style:none}
+.ce-platform{display:inline-flex;align-items:center;gap:.55rem;min-height:42px;padding:.55rem 1rem .55rem .85rem;border:1px solid var(--ce-line);border-radius:999px;color:var(--ce-ink);font-size:.92rem;font-weight:500;text-decoration:none;background:#fff;transition:border-color .2s,background .2s}
+a.ce-platform:hover{border-color:var(--ce-ink)}
+.ce-platform .ce-icon{width:18px;height:18px;fill:currentColor}
+.ce-platform small{color:var(--ce-muted);font-size:.74rem;font-weight:500;letter-spacing:.02em}
+.ce-platform-todo{color:var(--ce-muted);border-style:dashed;cursor:default}
+
+/* Sections */
+.ce-section{padding:clamp(4rem,8vw,7rem) 0}
+.ce-section-head{display:flex;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;gap:1rem 2rem;margin-bottom:clamp(1.75rem,3vw,2.5rem)}
+.ce-section-head h2{margin:.6rem 0 0;font-size:clamp(1.9rem,3.4vw,2.9rem);line-height:1.08}
+.ce-text-link{display:inline-flex;align-items:center;gap:.45rem;color:var(--ce-ink);font-size:.95rem;font-weight:500;text-decoration:none;border-bottom:1px solid var(--ce-line-2);padding-bottom:.15rem}
+.ce-text-link:hover{border-color:var(--ce-ink)}
+
+/* White cards */
+.ce-card{position:relative;display:flex;flex-direction:column;background:#fff;border:1px solid var(--ce-line);border-radius:var(--ce-radius);overflow:hidden;box-shadow:0 1px 2px rgba(15,20,25,.04),0 18px 40px -28px rgba(15,20,25,.18)}
+
+/* Podcast launch card (after the Pod white episode card) */
+.ce-podcast{padding-top:0}
+.ce-podcast-card{max-width:760px;margin:0 auto;align-items:center;text-align:center;padding:clamp(2.25rem,5vw,3.75rem) clamp(1.25rem,5vw,4rem) 0}
+.ce-podcast-card .ce-mic{width:76px;height:auto}
+.ce-podcast-logo{display:block;width:min(300px,70%);height:auto;margin-top:.9rem}
+.ce-podcast-show{margin:.9rem 0 0;font-size:.8rem;font-weight:700;letter-spacing:.32em;text-transform:uppercase;color:var(--ce-ink);padding-left:.32em}
+.ce-podcast-photo{position:relative;margin-top:clamp(2rem,4vw,2.75rem);width:clamp(200px,26vw,280px);aspect-ratio:1;border-radius:50%;padding:5px;background:linear-gradient(135deg,#d9dde0,#f1f3f4 55%,#c9ced2)}
+.ce-podcast-photo img{display:block;width:100%;height:100%;border-radius:50%;object-fit:cover;border:5px solid #fff}
+.ce-pill{position:relative;margin-top:-16px;display:inline-flex;align-items:center;gap:.5rem;padding:.5rem 1rem;border-radius:999px;background:var(--ce-ink);color:#fff;font-size:.72rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
+.ce-pill i{display:block;width:7px;height:7px;border-radius:50%;background:var(--ce-accent)}
+.ce-podcast-host{margin:1.4rem 0 0;font-size:clamp(1.35rem,2.4vw,1.8rem);font-weight:700;letter-spacing:-.025em;line-height:1}
+.ce-podcast-role{margin:.6rem 0 0;color:var(--ce-muted);font-size:clamp(.95rem,1.3vw,1.1rem);font-weight:500}
+.ce-podcast-title{margin:clamp(1.5rem,3vw,2.25rem) 0 0;font-size:clamp(1.6rem,3.4vw,2.6rem);font-weight:700;letter-spacing:-.035em;line-height:1.14;max-width:22ch}
+.ce-listen{width:calc(100% + 2 * clamp(1.25rem,5vw,4rem));margin:clamp(2.25rem,4vw,3rem) calc(-1 * clamp(1.25rem,5vw,4rem)) 0;display:flex;flex-direction:column;align-items:center;gap:.9rem;padding:1.4rem clamp(1.25rem,4vw,2.5rem) 1.5rem;background:var(--ce-ink);color:#c9d1d8;text-align:center}
+.ce-listen-label{font-size:.92rem;font-weight:600;color:#c9d1d8}
+.ce-listen-list{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:.6rem;margin:0;padding:0;list-style:none}
+.ce-listen-item{white-space:nowrap}
+@media (min-width:601px){.ce-listen-list{flex-wrap:nowrap}}
+.ce-listen-item{display:inline-flex;align-items:center;gap:.55rem;min-height:40px;padding:.45rem .9rem;border:1px solid rgba(255,255,255,.18);border-radius:999px;color:#fff;font-size:.9rem;font-weight:500;text-decoration:none}
+a.ce-listen-item:hover{border-color:#fff}
+.ce-listen-item .ce-icon{width:18px;height:18px;fill:#fff}
+.ce-listen-item small{font-size:.7rem;font-weight:500;color:#9aa4ad;letter-spacing:.02em}
+.ce-listen-soon{color:#c9d1d8;border-style:dashed}
+.ce-listen-soon .ce-icon{fill:#c9d1d8}
+.ce-listen-host{font-size:.95rem;font-weight:700;color:#fff}
+
+/* Value links: two columns */
+.ce-values{background:var(--ce-surface);border-top:1px solid var(--ce-line);border-bottom:1px solid var(--ce-line)}
+.ce-value-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(1.25rem,2.5vw,2rem);align-items:stretch}
+.ce-value-grid>.ce-card{padding:clamp(1.5rem,3vw,2.25rem)}
+.ce-side{display:grid;grid-template-rows:auto auto auto;gap:clamp(1.25rem,2.5vw,2rem)}
+.ce-card-head{display:flex;align-items:baseline;justify-content:space-between;gap:1rem;padding-bottom:1.1rem;border-bottom:1px solid var(--ce-line)}
+.ce-card-head h3{margin:0;font-size:1.3rem;letter-spacing:-.025em}
+
+/* Long reads */
+.ce-reads{margin:0;padding:0;list-style:none}
+.ce-read{border-bottom:1px solid var(--ce-line)}
+.ce-read:last-child{border-bottom:0}
+.ce-read a{display:block;padding:1.25rem 0;color:inherit;text-decoration:none}
+.ce-read:first-child a{padding-top:1.4rem}
+.ce-read:first-child .ce-read-title{font-size:clamp(1.3rem,2vw,1.7rem);line-height:1.2}
+.ce-read-date{display:block;color:var(--ce-muted);font-size:.8rem;font-weight:500}
+.ce-read-title{display:block;margin-top:.4rem;font-size:clamp(1.02rem,1.3vw,1.18rem);font-weight:600;letter-spacing:-.02em;line-height:1.3}
+.ce-read a:hover .ce-read-title{text-decoration:underline;text-underline-offset:.18em}
+.ce-card-foot{margin-top:auto;padding-top:1.25rem}
+
+/* Side cards: map, vault, news */
+.ce-side-card{padding:clamp(1.35rem,2.5vw,1.9rem)}
+.ce-link-card{display:grid;grid-template-columns:minmax(0,1fr) 160px;gap:1.25rem;align-items:center;color:inherit;text-decoration:none}
+.ce-link-card h3{margin:.55rem 0 0;font-size:clamp(1.25rem,1.8vw,1.5rem);line-height:1.15}
+.ce-link-card p{margin:.6rem 0 0;color:var(--ce-ink-2);font-size:.95rem;line-height:1.5}
+.ce-link-card .ce-go{display:inline-flex;align-items:center;gap:.4rem;margin-top:1rem;font-size:.92rem;font-weight:600;color:var(--ce-ink)}
+.ce-map-thumb{display:block;width:132px;aspect-ratio:4/5;border-radius:12px;overflow:hidden;background:var(--ce-surface);border:1px solid var(--ce-line)}
+.ce-map-thumb img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 40%}
+.ce-vault-stack{position:relative;display:block;width:160px;height:178px}
+.ce-page .ce-vault-stack img{position:absolute;width:102px;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:8px;border:1px solid var(--ce-line);background:#fff;box-shadow:0 8px 20px -12px rgba(15,20,25,.35)}
+.ce-page .ce-vault-stack img:nth-child(1){left:2px;top:18px;transform:rotate(-6deg)}
+.ce-page .ce-vault-stack img:nth-child(2){left:29px;top:4px;transform:rotate(0deg);z-index:2}
+.ce-page .ce-vault-stack img:nth-child(3){left:56px;top:18px;transform:rotate(6deg);z-index:1}
+.ce-news-list{margin:0;padding:0;list-style:none}
+.ce-news-item{border-bottom:1px solid var(--ce-line)}
+.ce-news-item:last-child{border-bottom:0}
+.ce-news-item a{display:grid;grid-template-columns:64px minmax(0,1fr);gap:1rem;padding:.85rem 0;color:inherit;text-decoration:none}
+.ce-news-item time{color:var(--ce-muted);font-size:.8rem;font-weight:500;padding-top:.15rem}
+.ce-news-item span{font-size:.98rem;font-weight:500;line-height:1.35;letter-spacing:-.01em}
+.ce-news-item a:hover span{text-decoration:underline;text-underline-offset:.18em}
+
+/* Work with me */
+.ce-work{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2rem;align-items:center;padding:clamp(2rem,4vw,3rem);border:1px solid var(--ce-line);border-radius:var(--ce-radius)}
+.ce-work h2{margin:.6rem 0 0;font-size:clamp(1.6rem,2.8vw,2.3rem);line-height:1.1}
+.ce-work p{margin:.8rem 0 0;color:var(--ce-ink-2);max-width:36rem}
+
+/* Signup (existing form, restyled to the card look) */
+.ce-page .wp-signup{padding:0 0 clamp(4rem,8vw,7rem);background:#fff}
+.ce-page .wp-signup-card{min-height:0;position:relative;display:grid;grid-template-columns:1fr;overflow:hidden;border-radius:var(--ce-radius);background:var(--ce-ink);color:#fff}
+.ce-page .wp-signup-media{display:none}
+.ce-page .wp-signup-copy{position:relative;inset:auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:clamp(2rem,5vw,4rem);align-items:center;align-content:center;padding:clamp(2rem,5vw,3.5rem);background:transparent;text-align:left}
+.ce-page .wp-signup-copy h2{max-width:none;margin:0}
+.ce-page .wp-signup-copy>p{margin-left:0;text-align:left}
+.ce-page .wp-signup-copy>div{grid-column:2;grid-row:1/span 3;align-self:center;width:100%}
+@media(max-width:820px){.ce-page .wp-signup-copy{grid-template-columns:1fr}.ce-page .wp-signup-copy>div{grid-column:1;grid-row:auto;margin-top:1.25rem}}
+.ce-page .wp-signup-copy h2,.ce-page .wp-signup-copy .signal-card-title{color:#fff}
+.ce-page .wp-signup-copy p{color:#c9d1d8}
+.ce-page .signal-signup-consent{font-size:.82rem;color:#9aa4ad}
+
+/* Footer (new pages only) */
+.ce-footer{padding:clamp(3rem,5vw,4.5rem) 0 1.5rem;border-top:1px solid var(--ce-line);background:#fff;color:var(--ce-ink-2)}
+.ce-footer-main{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr) minmax(0,1fr);gap:clamp(2rem,5vw,4rem);align-items:start}
+.ce-footer-logo{display:block;width:190px;height:auto}
+.ce-footer-identity p{margin:1.25rem 0 0;max-width:22rem;font-size:.95rem;line-height:1.5}
+.ce-footer h2{margin:0 0 .9rem;font-size:.78rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--ce-ink)}
+.ce-footer-links{display:flex;flex-direction:column;gap:.7rem;margin:0;padding:0;list-style:none}
+.ce-footer-links a{color:var(--ce-ink-2);text-decoration:none;font-size:.95rem}
+.ce-footer-links a:hover{color:var(--ce-ink);text-decoration:underline;text-underline-offset:.2em}
+.ce-social{display:flex;flex-wrap:wrap;gap:.6rem;margin:0;padding:0;list-style:none}
+.ce-social a,.ce-social .ce-social-todo{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border:1px solid var(--ce-line);border-radius:50%;color:var(--ce-ink);text-decoration:none;transition:border-color .2s,background .2s}
+.ce-social a:hover{border-color:var(--ce-ink);background:var(--ce-surface)}
+.ce-social .ce-icon{width:19px;height:19px;fill:currentColor}
+.ce-social .ce-social-todo{color:var(--ce-faint);border-style:dashed}
+.ce-footer-note{margin:.9rem 0 0;font-size:.8rem;color:var(--ce-muted)}
+.ce-footer-bottom{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem 2rem;margin-top:clamp(2.5rem,4vw,3.5rem);padding-top:1.25rem;border-top:1px solid var(--ce-line);font-size:.8rem;color:var(--ce-muted)}
+.ce-footer-legal{display:flex;flex-wrap:wrap;gap:1.5rem}
+.ce-footer-legal a{color:inherit;text-decoration:none}
+.ce-footer-legal a:hover{color:var(--ce-ink)}
+
+/* Page headers for vault and map */
+.ce-page-head{padding:calc(96px + clamp(3rem,6vw,5.5rem)) 0 clamp(2.5rem,5vw,4rem)}
+.ce-page-head h1{margin:0;font-size:clamp(2.4rem,5.4vw,4.4rem);line-height:1.03;letter-spacing:-.045em}
+
+/* Vault grid */
+.ce-vault-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(1.25rem,2.5vw,2rem)}
+.ce-vault-item{display:flex;flex-direction:column;background:#fff;border:1px solid var(--ce-line);border-radius:16px;overflow:hidden}
+.ce-vault-image{display:block;aspect-ratio:4/5;background:var(--ce-surface)}
+.ce-vault-image img{display:block;width:100%;height:100%;object-fit:cover}
+.ce-vault-body{display:flex;flex-direction:column;gap:.6rem;padding:1.1rem 1.2rem 1.25rem;flex:1}
+.ce-vault-date{color:var(--ce-muted);font-size:.8rem;font-weight:500}
+.ce-vault-title{margin:0;font-size:1.05rem;font-weight:600;letter-spacing:-.02em;line-height:1.3}
+.ce-download{display:inline-flex;align-items:center;gap:.45rem;margin-top:auto;align-self:flex-start;padding:.5rem .9rem;border:1px solid var(--ce-line-2);border-radius:999px;color:var(--ce-ink);font-size:.88rem;font-weight:500;text-decoration:none}
+.ce-download:hover{border-color:var(--ce-ink)}
+.ce-note{margin:2rem 0 0;color:var(--ce-muted);font-size:.88rem}
+
+/* Map page */
+.ce-map-layout{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(2rem,5vw,4rem);align-items:center}
+.ce-map-figure{margin:0;border:1px solid var(--ce-line);border-radius:var(--ce-radius);overflow:hidden;background:var(--ce-surface)}
+.ce-map-figure img{display:block;width:100%;height:auto}
+.ce-map-figure figcaption{padding:.8rem 1.1rem;border-top:1px solid var(--ce-line);color:var(--ce-muted);font-size:.8rem;background:#fff}
+
+@media (max-width:960px){
+  .ce-value-grid{grid-template-columns:1fr}
+  .ce-footer-main{grid-template-columns:1fr 1fr}
+  .ce-footer-identity{grid-column:1 / -1}
+  .ce-vault-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .ce-map-layout{grid-template-columns:1fr}
+  .ce-work{grid-template-columns:1fr}
+}
+@media (max-width:600px){
+  .ce-link-card{grid-template-columns:minmax(0,1fr) 128px;gap:1rem}
+  .ce-map-thumb{width:104px;justify-self:end}
+  .ce-vault-stack{width:128px;height:146px}
+  .ce-page .ce-vault-stack img{width:82px}
+  .ce-page .ce-vault-stack img:nth-child(1){left:1px;top:14px}
+  .ce-page .ce-vault-stack img:nth-child(2){left:23px;top:3px}
+  .ce-page .ce-vault-stack img:nth-child(3){left:45px;top:14px}
+  .ce-footer-main{grid-template-columns:1fr}
+  .ce-listen-list{justify-content:center}
+  .ce-vault-grid{grid-template-columns:1fr 1fr;gap:1rem}
+  .ce-vault-body{padding:.9rem}
+  .ce-vault-title{font-size:.95rem}
+}
+@media (max-width:420px){
+  .ce-vault-grid{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){
+  .ce-btn,.ce-platform,.ce-social a{transition:none}
+}
+
+/* ---------- Round 2 (4 Dec 2026): header lockup, hero logo and listen logos, guest form, new pages ---------- */
+
+/* Header: Connecting Energy horizontal lockup instead of the Ignis wordmark (new pages only) */
+.ce-page .ce-wordmark{display:inline-flex;align-items:center}
+.ce-page .ce-wordmark-logo{display:block;width:auto;height:34px}
+.ce-page .ce-wordmark-white{display:none}
+.ce-page .site-header.is-scrolling .ce-wordmark-colour,.ce-page.menu-open .site-header .ce-wordmark-colour,.ce-page .menu-overlay .ce-wordmark-colour{display:none}
+.ce-page .site-header.is-scrolling .ce-wordmark-white,.ce-page.menu-open .site-header .ce-wordmark-white,.ce-page .menu-overlay .ce-wordmark-white{display:block}
+@media (max-width:520px){.ce-page .ce-wordmark-logo{height:27px}}
+
+/* Menu overlay: simplified list, Get in touch kept quiet at the end */
+.ce-page .ce-overlay-nav{gap:0}
+.ce-page .ce-overlay-nav .ce-overlay-contact{margin-top:1.25rem;font-size:1.05rem;color:#9aa0a6}
+.ce-page .ce-overlay-nav .ce-overlay-contact:hover{color:#fff}
+
+/* Hero: copy left, logo right on desktop; logo under the copy on mobile */
+.ce-hero-grid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);gap:clamp(2rem,5vw,5rem);align-items:center}
+.ce-hero h1{margin-top:0;font-size:clamp(2.6rem,5.2vw,4.6rem)}
+.ce-hero-brand{display:flex;justify-content:center}
+.ce-hero-brand img{display:block;width:min(100%,440px);height:auto}
+.ce-hero-listen{display:flex;align-items:center;flex-wrap:wrap;gap:.6rem 1rem;margin-top:2.25rem}
+.ce-hero-listen-label{color:var(--ce-ink);font-size:.95rem;font-weight:500}
+.ce-listen-logos{display:flex;align-items:center;gap:.5rem;margin:0;padding:0;list-style:none}
+.ce-listen-logo{display:inline-flex;align-items:center;justify-content:center;width:42px;height:42px;border:1px solid var(--ce-line);border-radius:50%;background:#fff;color:var(--ce-ink);text-decoration:none;transition:border-color .2s,background .2s}
+a.ce-listen-logo:hover{border-color:var(--ce-ink);background:var(--ce-surface)}
+.ce-listen-logo .ce-icon{width:19px;height:19px;fill:currentColor}
+.ce-listen-logo-soon{color:var(--ce-faint);border-style:dashed}
+.ce-hero-listen-note{flex-basis:100%;color:var(--ce-muted);font-size:.8rem}
+@media (min-width:961px){.ce-hero-listen-note{flex-basis:auto}}
+@media (max-width:960px){
+  .ce-hero-grid{grid-template-columns:1fr;gap:2.75rem}
+  .ce-hero-brand{justify-content:flex-start}
+  .ce-hero-brand img{width:min(100%,360px)}
+}
+@media (max-width:520px){.ce-hero-brand img{width:min(100%,300px)}}
+
+/* Guest form card */
+.ce-guest-card{padding:clamp(1.5rem,2.6vw,2.1rem)}
+.ce-guest-form{position:relative;display:flex;flex-direction:column;gap:1.1rem}
+.ce-guest-head .ce-guest-title{margin:.55rem 0 0;font-size:clamp(1.3rem,1.9vw,1.6rem);line-height:1.15;letter-spacing:-.03em}
+.ce-guest-intro{margin:.6rem 0 0;color:var(--ce-ink-2);font-size:.95rem;line-height:1.5}
+.ce-guest-fields{display:grid;grid-template-columns:1fr 1fr;gap:.9rem 1rem}
+.ce-field{display:flex;flex-direction:column;gap:.35rem;min-width:0}
+.ce-field-wide{grid-column:1 / -1}
+.ce-field label{font-size:.85rem;font-weight:600;color:var(--ce-ink)}
+.ce-field label small{font-weight:400;color:var(--ce-muted)}
+.ce-field input,.ce-field textarea,.ce-field select{width:100%;min-height:44px;padding:.65rem .85rem;border:1px solid var(--ce-line-2);border-radius:10px;background:#fff;color:var(--ce-ink);font:inherit;font-size:16px;line-height:1.4}
+.ce-field textarea{min-height:110px;resize:vertical}
+.ce-field input:focus,.ce-field textarea:focus,.ce-field select:focus{outline:2px solid var(--ce-ink);outline-offset:1px;border-color:var(--ce-ink)}
+.ce-form-foot{display:flex;flex-direction:column;align-items:flex-start;gap:.75rem}
+.ce-form-foot .ce-btn{cursor:pointer;font-family:inherit}
+.ce-form-foot .ce-btn[disabled]{opacity:.6;cursor:default}
+.ce-consent{margin:0;color:var(--ce-muted);font-size:.8rem;line-height:1.45}
+.ce-consent a{color:inherit}
+.ce-form-status{margin:0;font-weight:600;color:var(--ce-ink)}
+.ce-form-error{margin:0;color:var(--ce-ink-2);font-size:.9rem;line-height:1.45}
+.ce-form-error a{color:var(--ce-ink)}
+.ce-form-status[hidden],.ce-form-error[hidden]{display:none}
+@media (max-width:520px){.ce-guest-fields{grid-template-columns:1fr}}
+
+/* Work with me card in the right column */
+.ce-work-card{grid-template-columns:minmax(0,1fr)}
+
+/* Page heads on the new pages */
+.ce-page-head .ce-page-actions{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:2rem}
+
+/* Podcast page: launch card and guest form side by side */
+.ce-pod-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,420px);gap:clamp(1.5rem,3vw,2.5rem);align-items:start}
+.ce-pod-layout .ce-podcast-card{max-width:none;margin:0}
+.ce-pod-layout .ce-guest-card{position:sticky;top:120px}
+@media (max-width:960px){.ce-pod-layout{grid-template-columns:1fr}.ce-pod-layout .ce-guest-card{position:static}}
+
+/* Articles page */
+.ce-article-list{margin:0;padding:0;list-style:none}
+.ce-article{border-bottom:1px solid var(--ce-line)}
+.ce-article:first-child{border-top:1px solid var(--ce-line)}
+.ce-article a{display:grid;grid-template-columns:130px minmax(0,1fr) auto;gap:1.5rem;align-items:start;padding:1.6rem 0;color:inherit;text-decoration:none}
+.ce-article time{color:var(--ce-muted);font-size:.88rem;font-weight:500;padding-top:.25rem}
+.ce-article-title{display:block;font-size:clamp(1.15rem,1.7vw,1.45rem);font-weight:600;letter-spacing:-.025em;line-height:1.25}
+.ce-article-summary{display:block;margin-top:.5rem;color:var(--ce-ink-2);font-size:.98rem;line-height:1.5;max-width:60ch}
+.ce-article a:hover .ce-article-title{text-decoration:underline;text-underline-offset:.18em}
+.ce-article .ce-arrow{margin-top:.3rem;color:var(--ce-muted)}
+@media (max-width:700px){.ce-article a{grid-template-columns:1fr auto;gap:.5rem 1rem}.ce-article time{grid-column:1 / -1}}
+
+/* Work with me page */
+.ce-offer-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(1rem,2vw,1.5rem)}
+.ce-offer{padding:clamp(1.5rem,2.6vw,2.1rem)}
+.ce-offer h2{margin:0;font-size:clamp(1.3rem,1.9vw,1.6rem);line-height:1.15}
+.ce-offer p{margin:.75rem 0 0;color:var(--ce-ink-2);font-size:1rem;line-height:1.55}
+.ce-offer-wide{grid-column:1 / -1}
+.ce-offer-tags{display:flex;flex-wrap:wrap;gap:.5rem;margin:1rem 0 0;padding:0;list-style:none}
+.ce-offer-tags li{padding:.35rem .8rem;border:1px solid var(--ce-line-2);border-radius:999px;font-size:.85rem;font-weight:500;color:var(--ce-ink)}
+.ce-close{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2rem;align-items:center;padding:clamp(2rem,4vw,3rem);border-radius:var(--ce-radius);background:var(--ce-ink);color:#fff}
+.ce-close h2{margin:0;color:#fff;font-size:clamp(1.6rem,2.8vw,2.3rem);line-height:1.1}
+.ce-close p{margin:.75rem 0 0;color:#c9d1d8;max-width:36rem}
+.ce-btn-light{background:#fff;border-color:#fff;color:var(--ce-ink)}
+.ce-btn-light:hover{background:#e9ebed;border-color:#e9ebed}
+@media (max-width:760px){.ce-offer-grid{grid-template-columns:1fr}.ce-close{grid-template-columns:1fr}}
+
+/* ---------- Round 3 (4 Dec 2026): brand-colour icons, stacked hero logo, smaller type, podcast two-column, one logo size, cleaner menu ---------- */
+
+/* 6. One horizontal lockup at one size: header (light and dark), menu overlay and footer */
+.ce-page .ce-wordmark-logo{height:30px}
+@media (max-width:520px){.ce-page .ce-wordmark-logo{height:25px}}
+.ce-page .ce-footer-logo{display:block;width:auto;height:30px}
+@media (max-width:520px){.ce-page .ce-footer-logo{height:25px}}
+
+/* 2 and 3. Hero: stacked logo on the right, smaller headline and supporting line */
+@media (min-width:961px){.ce-hero-grid{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr)}}
+.ce-hero h1{font-size:clamp(2.15rem,4vw,3.5rem)}
+.ce-hero .ce-lede{max-width:34rem;font-size:clamp(.98rem,1.15vw,1.1rem)}
+.ce-hero-brand img{width:min(100%,460px)}
+@media (max-width:960px){.ce-hero-brand{justify-content:center}.ce-hero-brand img{width:min(100%,380px)}}
+@media (max-width:520px){.ce-hero-brand img{width:min(100%,300px)}}
+
+/* 1. Hero platform icons in brand colour, no greyed-out state */
+.ce-listen-logo .ce-icon{width:24px;height:24px}
+.ce-listen-logo{width:46px;height:46px}
+.ce-listen-logo-spotify .ce-icon{fill:#1ED760}
+.ce-listen-logo-apple .ce-icon{fill:#9933CC}
+.ce-listen-logo-youtube .ce-icon{fill:#FF0000}
+a.ce-listen-logo:hover{transform:translateY(-1px);box-shadow:0 4px 12px rgba(16,22,30,.08)}
+
+/* 4. Follow strip: same pills, brand-colour icons */
+.ce-brand-substack .ce-icon{fill:#FF6719}
+.ce-brand-linkedin .ce-icon{fill:#0A66C2}
+.ce-brand-x .ce-icon{fill:#000}
+.ce-brand-youtube .ce-icon{fill:#FF0000}
+.ce-brand-instagram .ce-icon{fill:#D62976}
+
+/* 5. Homepage podcast section: smaller card on the left, text and listen links on the right */
+.ce-podcast-layout{display:grid;grid-template-columns:minmax(0,440px) minmax(0,1fr);gap:clamp(2rem,5vw,5rem);align-items:center}
+.ce-podcast-layout .ce-podcast-card{width:100%;max-width:440px;margin:0}
+.ce-podcast-card-compact{padding:clamp(1.5rem,3vw,2.25rem) clamp(1.25rem,3vw,2.25rem) clamp(1.75rem,3vw,2.5rem)}
+.ce-podcast-card-compact .ce-mic{width:58px}
+.ce-podcast-card-compact .ce-podcast-logo{width:min(230px,66%);margin-top:.6rem}
+.ce-podcast-card-compact .ce-podcast-photo{width:clamp(150px,17vw,200px);margin-top:clamp(1.25rem,2.5vw,1.75rem)}
+.ce-podcast-card-compact .ce-podcast-title{margin-top:1.5rem;font-size:clamp(1.35rem,2.2vw,1.8rem)}
+.ce-podcast-copy{max-width:36rem}
+.ce-podcast-about{margin:0 0 1rem;color:var(--ce-ink-2);font-size:clamp(1.05rem,1.45vw,1.25rem);line-height:1.6}
+.ce-podcast-copy .ce-listen-light{width:auto;margin:2rem 0 0;padding:0;align-items:flex-start;background:transparent;color:var(--ce-ink);text-align:left}
+.ce-listen-light .ce-listen-label{color:var(--ce-ink);font-weight:600}
+.ce-listen-light .ce-listen-list{justify-content:flex-start}
+.ce-listen-light .ce-listen-item{border-color:var(--ce-line);color:var(--ce-ink);background:#fff}
+.ce-listen-light a.ce-listen-item:hover{border-color:var(--ce-ink)}
+.ce-listen-light .ce-listen-item .ce-icon{fill:currentColor}
+.ce-listen-light .ce-listen-soon{color:var(--ce-muted);border-style:dashed}
+.ce-listen-light .ce-listen-soon .ce-icon{fill:var(--ce-muted)}
+@media (max-width:860px){
+  .ce-podcast-layout{grid-template-columns:1fr;gap:2.25rem;justify-items:center}
+  .ce-podcast-layout .ce-podcast-card{max-width:400px}
+  .ce-podcast-copy{max-width:34rem}
+}
+
+/* 7. Menu overlay: equal-weight items, Get in touch as a secondary button, active page highlighted */
+.ce-page .ce-overlay-nav{width:min(100%,560px);align-self:center;margin:2rem auto}
+.ce-page .ce-overlay-nav a:not(.ce-overlay-btn){font-size:clamp(1.6rem,3vw,2.25rem);font-weight:500;letter-spacing:-.025em;padding:clamp(.8rem,1.8vh,1.15rem) 0;border-bottom:1px solid rgba(255,255,255,.14);color:#fff}
+.ce-page .ce-overlay-nav a[aria-current="page"]{color:#fff}
+.ce-page .ce-overlay-nav a[aria-current="page"]::after{content:"";width:8px;height:8px;border-radius:50%;background:#14919B;margin-left:auto;align-self:center}
+.ce-page .ce-overlay-nav .ce-overlay-btn{display:inline-flex;align-items:center;justify-content:center;justify-self:start;margin-top:2rem;min-height:48px;padding:.75rem 1.5rem;border:1.5px solid rgba(255,255,255,.7);border-radius:999px;color:#fff;font-size:1rem;font-weight:600;letter-spacing:0;text-decoration:none;transition:background .2s,color .2s,border-color .2s}
+.ce-page .ce-overlay-nav .ce-overlay-btn:hover,.ce-page .ce-overlay-nav .ce-overlay-btn:focus-visible{background:#fff;border-color:#fff;color:#0b0f14}
+@media (max-width:520px){.ce-page .ce-overlay-nav a:not(.ce-overlay-btn){font-size:1.6rem}}
+
+.ce-vault-image video{display:block;width:100%;height:100%;object-fit:cover;background:#111}
+button.ce-btn{cursor:pointer;font-family:inherit}
+.ce-map-coverage{margin:.75rem 0 0;color:var(--ce-ink-2);font-size:1.05rem;line-height:1.55}
+.ce-map-status{margin:1.15rem 0 0;color:var(--ce-ink-2);font-size:1.05rem;line-height:1.55}
+.ce-map-why{margin:1.75rem 0 0}
+.ce-map-why h2{margin:0;font-size:1.2rem;letter-spacing:-.02em;line-height:1.25}
+.ce-map-why p{margin:.65rem 0 0;color:var(--ce-ink-2);font-size:1.05rem;line-height:1.6}
+.ce-signup-dialog{border:0;border-radius:16px;padding:0;width:calc(100% - 2rem);max-width:28rem;background:#fff;color:var(--ce-ink);font-family:Inter,"Inter Fallback",system-ui,sans-serif;box-shadow:0 16px 50px rgba(0,0,0,.18)}
+.ce-signup-dialog::backdrop{background:rgba(10,16,20,.48)}
+.ce-signup-panel{padding:1.6rem 1.6rem 1.5rem}
+.ce-signup-panel h2{margin:0;font-size:1.45rem;letter-spacing:-.03em;line-height:1.2}
+.ce-signup-panel p{margin:.7rem 0 0;color:var(--ce-ink-2);font-size:1rem;line-height:1.55}
+.ce-signup-form{display:flex;flex-direction:column;gap:1rem;margin-top:1.25rem}
+.ce-signup-form .ce-field{margin:0}
+.ce-signup-consent{margin:0;color:var(--ce-muted);font-size:.85rem;line-height:1.45}
+.ce-signup-consent a{color:var(--ce-ink);text-underline-offset:2px}
+.ce-signup-actions{display:flex;flex-wrap:wrap;gap:.75rem;align-items:center}
+.ce-signup-close{appearance:none;background:none;border:0;padding:0;color:var(--ce-ink-2);font:inherit;font-size:.95rem;cursor:pointer;text-decoration:underline;text-underline-offset:2px}
+.ce-signup-close:hover{color:var(--ce-ink)}
+.ce-signup-error{margin:0;color:#8a1f11;font-size:.9rem}
+.ce-signup-follow{display:flex;flex-direction:column;gap:.55rem;margin:1.2rem 0 0;padding:0;list-style:none}
+.ce-signup-follow a{color:var(--ce-ink);font-weight:500;text-underline-offset:2px}
+.ce-signup-dialog:focus{outline:none}
+.ce-enquiry-promise{margin:1.25rem 0 0;color:var(--ce-ink-2);font-size:.95rem;line-height:1.55}
+.ce-enquiry-thanks{margin-top:1.5rem}
+.ce-enquiry-thanks h2{margin:0;font-size:clamp(1.8rem,3vw,2.4rem);letter-spacing:-.03em}
+.ce-enquiry-thanks p{margin:.7rem 0 0;color:var(--ce-ink-2);line-height:1.55}
+
+.ce-signup-dialog .ce-btn{background:#14919B;border-color:#14919B;color:#fff}
+.ce-signup-dialog .ce-btn:hover{background:#0e747c;border-color:#0e747c}

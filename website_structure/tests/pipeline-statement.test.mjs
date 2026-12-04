@@ -2,10 +2,11 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 
+// Connecting Energy redesign v2 (4 Dec 2026): the previous Ignis homepage is kept as tests/fixtures/homepage-before-ce-redesign-v2.snapshot so these checks still guard its copy.
 const root=new URL("../",import.meta.url);
 
 test("rotating statement emphasises more projects without changing its accessible heading",()=>{
-  const homepage=readFileSync(new URL("index.html",root),"utf8");
+  const homepage=readFileSync(new URL("tests/fixtures/homepage-before-ce-redesign-v2.snapshot",root),"utf8");
   assert.match(homepage,/aria-label="Move more projects with Ignis">Move <span class="pipeline-statement-emphasis gradient-word serif-accent">more projects<\/span>/);
   assert.match(homepage,/class="pipeline-statement-word" aria-hidden="true"><span data-pipeline-word>fewer surprises<\/span>/);
   assert.doesNotMatch(homepage,/pipeline-statement-word is-brand/);

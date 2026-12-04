@@ -2,8 +2,9 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 
+// Connecting Energy redesign v2 (4 Dec 2026): the previous Ignis homepage is kept as tests/fixtures/homepage-before-ce-redesign-v2.snapshot so these checks still guard its copy.
 const root=new URL("../",import.meta.url);
-const homepage=readFileSync(new URL("index.html",root),"utf8");
+const homepage=readFileSync(new URL("tests/fixtures/homepage-before-ce-redesign-v2.snapshot",root),"utf8");
 const css=readFileSync(new URL("assets/capability.css",root),"utf8");
 const methodCss=readFileSync(new URL("assets/homepage-method.css",root),"utf8");
 

@@ -1,0 +1,94 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { existsSync, readFileSync, readdirSync } from 'node:fs';
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const site = join(dirname(fileURLToPath(import.meta.url)), '..');
+const read = (name) => readFileSync(join(site, name), 'utf8');
+const pages = ['index.html', 'vault.html', 'map.html'];
+
+test('Connecting Energy homepage runs hero, follow strip, podcast card, value block', () => {
+  const home = read('index.html');
+  const hero = home.indexOf('class="ce-hero"');
+  const follow = home.indexOf('class="ce-follow"');
+  const podcast = home.indexOf('id="podcast"');
+  const values = home.indexOf('class="ce-section ce-values"');
+  assert.ok(hero > 0 && follow > hero && podcast > follow && values > podcast, 'section order');
+  assert.match(home, /<h1 id="ce-hero-title">Making the transition work faster, together\.<\/h1>/);
+  assert.match(home, /class="ce-card ce-podcast-card[ "]/);
+  assert.match(home, /yorik-green-portrait\.jpg/);
+  assert.match(home, /class="ce-podcast-title">Making the transition work faster, together!</);
+  assert.match(home, /class="ce-value-grid"/);
+  for (const label of ['Latest long reads', 'UK energy map', 'The vault', 'Latest news']) assert.ok(home.includes(label), label);
+  assert.match(home, /href="\/map"/);
+  assert.match(home, /href="\/vault"/);
+});
+
+test('follow links use only confirmed platform URLs and never show Facebook', () => {
+  for (const page of pages) {
+    const html = read(page);
+    assert.doesNotMatch(html, /facebook/i, `${page} mentions Facebook`);
+    assert.match(html, /href="https:\/\/connectingenergy\.substack\.com(\/subscribe)?"/);
+    assert.match(html, /href="https:\/\/www\.linkedin\.com\/in\/yorik-tisseau\/"/);
+    assert.match(html, /href="https:\/\/x\.com\/TheEnergySignal"/);
+    assert.match(html, /href="https:\/\/www\.youtube\.com\/@ConnectingEnergyPodcast"/);
+    assert.match(html, /<!-- TODO: add Yorik's Instagram profile URL once confirmed -->/);
+    assert.doesNotMatch(html, /href="https:\/\/(www\.)?instagram\.com/);
+  }
+});
+
+test('podcast listen buttons link only where a show exists, others say launching soon', () => {
+  const home = read('index.html');
+  const listen = home.slice(home.indexOf('class="ce-listen ce-listen-light"'));
+  const block = listen.slice(0, listen.indexOf('</div>'));
+  assert.match(block, /<a class="ce-listen-item" href="https:\/\/www\.youtube\.com\/@ConnectingEnergyPodcast"/);
+  assert.match(block, /<a class="ce-listen-item" href="https:\/\/connectingenergy\.substack\.com"/);
+  assert.doesNotMatch(block, /ce-listen-soon/, 'no launching-soon listen buttons');
+  assert.equal((block.match(/<a class="ce-listen-item" href="\/podcast"/g) || []).length, 2, 'Spotify and Apple link to /podcast');
+  assert.doesNotMatch(block, /spotify\.com|podcasts\.apple\.com/);
+});
+
+test('vault page offers 17 cards, including one MP4, with downloads on disk', () => {
+  const vault = read('vault.html');
+  assert.equal((vault.match(/class="ce-vault-item[ "]/g) || []).length, 17);
+  const png = [...vault.matchAll(/href="(\/assets\/img\/vault\/[^"]+-1080x1350\.png)" download=/g)].map((m) => m[1]);
+  assert.equal(new Set(png).size, 16);
+  for (const href of png) assert.ok(existsSync(join(site, href)), href);
+  assert.match(vault, /href="\/assets\/img\/vault\/vault-battery-decade\.mp4" download="connecting-energy-battery-decade\.mp4"/);
+  assert.ok(existsSync(join(site, 'assets/img/vault/vault-battery-decade.mp4')));
+  const thumbs = readdirSync(join(site, 'assets/img/vault')).filter((f) => f.endsWith('-540x675.webp'));
+  assert.equal(thumbs.length, 17);
+  for (const gone of ['vault-who-pays', 'vault-supply-risk', 'vault-ar8-offshore', 'vault-ijv']) {
+    assert.equal(vault.includes(gone), false, gone);
+    assert.equal(existsSync(join(site, `assets/img/vault/${gone}-1080x1350.png`)), false, gone);
+  }
+});
+
+test('map page is framed as the UK energy map, in final development, with a launch signup', () => {
+  const map = read('map.html');
+  assert.match(map, /<h1 id="map-title">UK energy map\.<\/h1>/);
+  assert.match(map, /Covers Great Britain's electricity system\./);
+  assert.match(map, /In final development\. Launching this winter, alongside the Connecting Energy podcast\./);
+  assert.match(map, /Why Yorik is building it/);
+  assert.match(map, /data-ce-signup="map_launch"/);
+  assert.match(map, />Get notified at launch</);
+  assert.match(map, /href="\/vault"[^>]*>[\s\S]*See the map cards/);
+  assert.doesNotMatch(map, /ce-back|class="ce-status"|Back to home/);
+});
+
+test('new pages keep house rules: UK spelling, no dashes, no FORGE, no Carlos or Dajin', () => {
+  for (const page of [...pages, 'assets/ce-redesign-v2.css', 'assets/ce-redesign-v2.js']) {
+    const text = read(page);
+    assert.doesNotMatch(text, /[\u2013\u2014]/, `${page} has an en or em dash`);
+    assert.doesNotMatch(text, /FORGE|Carlos|Dajin/, `${page} names a banned term`);
+    assert.doesNotMatch(text, /book a call/i, `${page} says book a call`);
+  }
+});
+
+test('Substack feed exposes a kind=all list and keeps the long read default', () => {
+  const api = read('api/substack-feed.js');
+  assert.match(api, /kind === "all"/);
+  assert.match(api, /minWords: 0, limit: 12/);
+  assert.match(read('assets/ce-redesign-v2.js'), /\?kind=all/);
+});

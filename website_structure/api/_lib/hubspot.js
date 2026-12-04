@@ -311,8 +311,8 @@ function buildSignalFields({email, firstname, lastname, company, enquiryTopic, c
   return fields;
 }
 
-const SIGNAL_EXTRA_FIELDS = new Set(["company", "enquiry_topic", "content_source", "signal_source", "signal_subscribed_date"]);
-const DOWNLOAD_EXTRA_FIELDS = new Set(["firstname", "company", "signal_role", "enquiry_topic", "content_source", "acquisition_source"]);
+const SIGNAL_EXTRA_FIELDS = new Set(["company", "enquiry_topic", "content_source", "signal_source", "signal_subscribed_date", "ce_lead_source", "ce_lead_sources", "ce_vault_cards", "acquisition_source", "website_enquiry_message"]);
+const DOWNLOAD_EXTRA_FIELDS = new Set(["firstname", "company", "signal_role", "enquiry_topic", "content_source", "acquisition_source", "ce_lead_source", "ce_lead_sources", "ce_vault_cards", "website_enquiry_message"]);
 
 module.exports = {
   PAPER_SUBSCRIPTION_TYPE_ID,
