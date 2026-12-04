@@ -3,6 +3,7 @@
 // bot checks as the other site forms. Set HUBSPOT_PODCAST_GUEST_FORM_ID in Vercel.
 const {protectForm} = require("./_lib/protect");
 const {clip, submitWithFallback, contextFor, knownContentSource} = require("./_lib/hubspot");
+const {mergeLeadTags, privateAppToken} = require("./_lib/ce-lead");
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const CONTENT_SOURCE = "podcast-guest";
@@ -57,6 +58,9 @@ function buildGuestFields({firstname, lastname, email, organisation, role, topic
   // The message carries every answer, so nothing is lost if HubSpot strips a field the form lacks.
   fields.push({name: "message", value: guestMessage({organisation, role, topic, linkedin})});
   if (knownContentSource(CONTENT_SOURCE)) fields.push({name: "content_source", value: CONTENT_SOURCE});
+  fields.push({name: "ce_lead_source", value: "podcast_guest"});
+  fields.push({name: "ce_lead_sources", value: "podcast_guest"});
+  fields.push({name: "acquisition_source", value: "podcast_guest"});
   return fields;
 }
 
@@ -108,6 +112,13 @@ module.exports = async function guest(request, response) {
       context,
       legalConsentOptions: {consent: {consentToProcess: true, text: CONSENT_TEXT}}
     });
+    if (privateAppToken()) {
+      try {
+        await mergeLeadTags({email, leadSource: "podcast_guest"});
+      } catch (mergeError) {
+        console.error("Could not merge CE lead tags", mergeError && mergeError.message);
+      }
+    }
     return send(response, 200, {ok: true});
   } catch (error) {
     if (error && error.emailRejected) {
