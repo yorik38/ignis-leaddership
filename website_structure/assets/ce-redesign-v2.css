@@ -36,6 +36,17 @@ body.ce-page{background:var(--ce-white);color:var(--ce-ink)}
   padding-inline: max(var(--gutter), calc((100% - var(--wrap)) / 2));
 }
 
+/* Keep the colour wordmark on the light header throughout scrolling. */
+body.ce-page[data-header="light"] .site-header.is-scrolling {
+  color: var(--ce-ink);
+  background: var(--ce-white);
+  box-shadow: none;
+}
+body.ce-page[data-header="light"] .site-header.is-scrolling :is(.contact-symbol, .menu-button) {
+  color: var(--ce-white);
+  background: var(--ce-ink);
+}
+
 /* Hero */
 .ce-hero{padding:calc(96px + clamp(3.5rem,8vw,7rem)) 0 clamp(3rem,6vw,5rem)}
 .ce-hero h1{margin:1.25rem 0 0;font-size:clamp(2.6rem,6.4vw,5.25rem);line-height:1.02;letter-spacing:-.045em}
@@ -296,8 +307,8 @@ a.ce-listen-item:hover{border-color:#fff}
 .ce-page .ce-wordmark{display:inline-flex;align-items:center}
 .ce-page .ce-wordmark-logo{display:block;width:auto;height:34px}
 .ce-page .ce-wordmark-white{display:none}
-.ce-page .site-header.is-scrolling .ce-wordmark-colour,.ce-page.menu-open .site-header .ce-wordmark-colour,.ce-page .menu-overlay .ce-wordmark-colour{display:none}
-.ce-page .site-header.is-scrolling .ce-wordmark-white,.ce-page.menu-open .site-header .ce-wordmark-white,.ce-page .menu-overlay .ce-wordmark-white{display:block}
+.ce-page .menu-overlay .ce-wordmark-colour{display:none}
+.ce-page .menu-overlay .ce-wordmark-white{display:block}
 @media (max-width:520px){.ce-page .ce-wordmark-logo{height:27px}}
 
 /* Menu overlay: simplified list, Get in touch kept quiet at the end */
