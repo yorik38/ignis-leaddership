@@ -6,7 +6,7 @@ import { fileURLToPath } from 'node:url';
 
 const site = join(dirname(fileURLToPath(import.meta.url)), '..');
 const read = (name) => readFileSync(join(site, name), 'utf8');
-const pages = ['index.html', 'podcast.html', 'articles.html', 'vault.html', 'map.html', 'work-with-me.html'];
+const pages = ['index.html', 'podcast.html', 'articles.html', 'vault.html', 'map.html', 'work-with-me.html', 'contact.html'];
 const css = read('assets/ce-redesign-v2.css');
 
 test('hero listen icons are brand symbols in brand colour, all clickable, no coming-soon note', () => {
@@ -75,10 +75,14 @@ test('menu marks the current page and shows Get in touch as a button', () => {
   for (const page of pages) {
     const html = read(page);
     const nav = html.slice(html.indexOf('<nav class="overlay-nav'), html.indexOf('</nav>', html.indexOf('<nav class="overlay-nav')));
-    const current = [...nav.matchAll(/<a href="([^"]+)" aria-current="page"/g)].map((m) => m[1]);
+    const current = [...nav.matchAll(/<a\b[^>]*>/g)]
+      .map((m) => m[0])
+      .filter((tag) => /aria-current="page"/.test(tag))
+      .map((tag) => (tag.match(/href="([^"]+)"/) || [])[1])
+      .filter(Boolean);
     const expected = page === 'index.html' ? [] : ['/' + page.replace('.html', '')];
     assert.deepEqual(current, expected, page);
-    assert.match(nav, /class="ce-overlay-contact ce-overlay-btn" href="\/contact">Get in touch</);
+    assert.match(nav, /class="ce-overlay-contact ce-overlay-btn" href="\/contact"(?: aria-current="page")?>Get in touch</);
   }
   assert.match(css, /\.ce-overlay-nav \.ce-overlay-btn\{/);
 });

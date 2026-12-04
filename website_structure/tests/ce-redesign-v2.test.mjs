@@ -49,20 +49,32 @@ test('podcast listen buttons link only where a show exists, others say launching
   assert.doesNotMatch(block, /spotify\.com|podcasts\.apple\.com/);
 });
 
-test('vault page offers 12 cards, each with a PNG download', () => {
+test('vault page offers 17 cards, including one MP4, with downloads on disk', () => {
   const vault = read('vault.html');
-  assert.equal((vault.match(/class="ce-vault-item"/g) || []).length, 12);
-  const downloads = [...vault.matchAll(/href="(\/assets\/img\/vault\/[^"]+-1080x1350\.png)" download=/g)].map((m) => m[1]);
-  assert.equal(new Set(downloads).size, 12);
-  for (const href of downloads) assert.ok(existsSync(join(site, href)), href);
+  assert.equal((vault.match(/class="ce-vault-item[ "]/g) || []).length, 17);
+  const png = [...vault.matchAll(/href="(\/assets\/img\/vault\/[^"]+-1080x1350\.png)" download=/g)].map((m) => m[1]);
+  assert.equal(new Set(png).size, 16);
+  for (const href of png) assert.ok(existsSync(join(site, href)), href);
+  assert.match(vault, /href="\/assets\/img\/vault\/vault-battery-decade\.mp4" download="connecting-energy-battery-decade\.mp4"/);
+  assert.ok(existsSync(join(site, 'assets/img/vault/vault-battery-decade.mp4')));
   const thumbs = readdirSync(join(site, 'assets/img/vault')).filter((f) => f.endsWith('-540x675.webp'));
-  assert.equal(thumbs.length, 12);
+  assert.equal(thumbs.length, 17);
+  for (const gone of ['vault-who-pays', 'vault-supply-risk', 'vault-ar8-offshore', 'vault-ijv']) {
+    assert.equal(vault.includes(gone), false, gone);
+    assert.equal(existsSync(join(site, `assets/img/vault/${gone}-1080x1350.png`)), false, gone);
+  }
 });
 
-test('map page is framed as the UK energy map and says it is in development', () => {
+test('map page is framed as the UK energy map, in final development, with a launch signup', () => {
   const map = read('map.html');
   assert.match(map, /<h1 id="map-title">UK energy map\.<\/h1>/);
-  assert.match(map, /In development/);
+  assert.match(map, /Covers Great Britain's electricity system\./);
+  assert.match(map, /In final development\. Launching this winter, alongside the Connecting Energy podcast\./);
+  assert.match(map, /Why Yorik is building it/);
+  assert.match(map, /data-ce-signup="map_launch"/);
+  assert.match(map, />Get notified at launch</);
+  assert.match(map, /href="\/vault"[^>]*>[\s\S]*See the map cards/);
+  assert.doesNotMatch(map, /ce-back|class="ce-status"|Back to home/);
 });
 
 test('new pages keep house rules: UK spelling, no dashes, no FORGE, no Carlos or Dajin', () => {

@@ -6,7 +6,7 @@ import { fileURLToPath } from 'node:url';
 
 const site = join(dirname(fileURLToPath(import.meta.url)), '..');
 const read = (name) => readFileSync(join(site, name), 'utf8');
-const pages = ['index.html', 'podcast.html', 'articles.html', 'vault.html', 'map.html', 'work-with-me.html'];
+const pages = ['index.html', 'podcast.html', 'articles.html', 'vault.html', 'map.html', 'work-with-me.html', 'contact.html'];
 const menuLinks = ['/podcast', '/articles', '/vault', '/map', '/work-with-me', '/contact'];
 
 function overlayNav(html) {
@@ -38,7 +38,7 @@ test('menu is Podcast, Articles, Vault, UK energy map, Work with me, plus Get in
     assert.match(nav, />Vault</);
     assert.match(nav, />UK energy map</);
     assert.match(nav, />Work with me</);
-    assert.match(nav, /class="ce-overlay-contact ce-overlay-btn" href="\/contact">Get in touch</);
+    assert.match(nav, /class="ce-overlay-contact ce-overlay-btn" href="\/contact"(?: aria-current="page")?>Get in touch</);
   }
 });
 
@@ -90,10 +90,10 @@ test('Work with me page covers the five offers and ends with Get in touch', () =
   for (const heading of ['Speaking engagements', 'Advisory work', 'Board advisor roles', 'International energy transition', 'Podcast sponsorship']) {
     assert.ok(wwm.includes(`>${heading}<`), heading);
   }
-  assert.match(wwm, /Paid engagements/);
-  assert.match(wwm, /Free engagements/);
+  assert.match(wwm, /Invite Yorik to speak at your event, conference or team session\./);
+  assert.doesNotMatch(wwm, /Paid engagements|Free engagements|paid or free engagement/);
   const close = wwm.slice(wwm.indexOf('class="ce-close"'));
-  assert.match(close, /href="\/contact"/);
+  assert.match(close, /href="\/contact#enquire"/);
   assert.doesNotMatch(wwm, /Bouygues|\bRWE\b|\bbp\b|since 20\d\d/i, 'no borrowed credentials');
 });
 
