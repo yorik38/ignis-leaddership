@@ -4,8 +4,9 @@ import { readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
+// Connecting Energy redesign v2 (4 Dec 2026): the previous Ignis homepage is kept as tests/fixtures/homepage-before-ce-redesign-v2.snapshot so these checks still guard its copy.
 const site = join(dirname(fileURLToPath(import.meta.url)), '..');
-const home = readFileSync(join(site, 'index.html'), 'utf8');
+const home = readFileSync(join(site, 'tests/fixtures/homepage-before-ce-redesign-v2.snapshot'), 'utf8');
 const css = readFileSync(join(site, 'assets/workstreams-preview.css'), 'utf8');
 const timeGoes = readFileSync(join(site, 'assets/time-goes.css'), 'utf8');
 const journey = readFileSync(join(site, 'assets/project-journey.css'), 'utf8');

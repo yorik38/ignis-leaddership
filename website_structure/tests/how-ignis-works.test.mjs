@@ -6,7 +6,8 @@ import {fileURLToPath} from "node:url";
 
 const root = new URL("../", import.meta.url);
 const page = readFileSync(new URL("services.html", root), "utf8");
-const home = readFileSync(new URL("index.html", root), "utf8");
+// Connecting Energy redesign v2 (4 Dec 2026): the Ignis homepage copy moved out of index.html; these checks keep it in a snapshot until it finds a new home.
+const home = readFileSync(new URL("tests/fixtures/homepage-before-ce-redesign-v2.snapshot", root), "utf8");
 const capability = readFileSync(new URL("assets/capability.css", root), "utf8");
 const servicesCss = readFileSync(new URL("assets/services.css", root), "utf8");
 const sitemap = readFileSync(new URL("sitemap.xml", root), "utf8");

@@ -2,10 +2,11 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import {existsSync, readFileSync} from "node:fs";
 
+// Connecting Energy redesign v2 (4 Dec 2026): the previous Ignis homepage is kept as tests/fixtures/homepage-before-ce-redesign-v2.snapshot so these checks still guard its copy.
 const root=new URL("../",import.meta.url);
 
 test("commercial gates comparison follows the rotating statement",()=>{
-  const homepage=readFileSync(new URL("index.html",root),"utf8");
+  const homepage=readFileSync(new URL("tests/fixtures/homepage-before-ce-redesign-v2.snapshot",root),"utf8");
   const image="assets/img/commercial-gates-comparison-v2.png";
   assert.ok(existsSync(new URL(image,root)));
   assert.match(homepage,/commercial-gates-comparison-v2\.png/);

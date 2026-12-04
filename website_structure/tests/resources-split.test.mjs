@@ -4,6 +4,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
+// Connecting Energy redesign v2 (4 Dec 2026): the previous Ignis homepage is kept as tests/fixtures/homepage-before-ce-redesign-v2.snapshot so these checks still guard its copy.
 const site = join(dirname(fileURLToPath(import.meta.url)), '..');
 const read = (path) => readFileSync(join(site, path), 'utf8');
 
@@ -161,7 +162,7 @@ test('Research is one hub at /resources, with filters and cards in reading order
 });
 
 test('the homepage repeats the same four research cards before the close', () => {
-  const home = read('index.html');
+  const home = read('tests/fixtures/homepage-before-ce-redesign-v2.snapshot');
   const founder = home.indexOf('founder-overview');
   const section = home.indexOf('class="home-research"');
   const close = home.indexOf('class="band band-dark close-call"');

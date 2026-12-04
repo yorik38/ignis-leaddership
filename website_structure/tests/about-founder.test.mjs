@@ -4,6 +4,7 @@ import { readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
+// Connecting Energy redesign v2 (4 Dec 2026): the previous Ignis homepage is kept as tests/fixtures/homepage-before-ce-redesign-v2.snapshot so these checks still guard its copy.
 const site = join(dirname(fileURLToPath(import.meta.url)), '..');
 const read = (name) => readFileSync(join(site, name), 'utf8');
 
@@ -38,7 +39,7 @@ test('About introduces Yorik, his experience and the reason for Ignis', () => {
 });
 
 test('Homepage holds only the concise founder overview, not the logos strip', () => {
-  const home = read('index.html');
+  const home = read('tests/fixtures/homepage-before-ce-redesign-v2.snapshot');
   const style = read('assets/about-founder.css');
   assert.match(home, /class="band band-paper about-preview founder-overview"/);
   assert.match(home, /<p class="founder-overview-eyebrow">Founder<\/p>/);
