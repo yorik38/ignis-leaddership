@@ -25,7 +25,7 @@
   <style>@font-face{font-family:"Inter";font-style:normal;font-weight:400 700;font-display:swap;src:url("/assets/fonts/inter-latin.woff2") format("woff2")}@font-face{font-family:"Inter Fallback";src:local("Arial"),local("Liberation Sans"),local("Nimbus Sans");font-style:normal;font-weight:400 700;size-adjust:105.31%;ascent-override:92%;descent-override:22.91%;line-gap-override:0%}@font-face{font-family:"Source Serif 4";font-style:italic;font-weight:500;font-display:swap;src:url("/assets/fonts/source-serif-4-italic-latin.woff2") format("woff2")}</style>
   <link rel="stylesheet" href="/assets/capability.css?v=219">
   <link rel="stylesheet" href="/assets/site-chrome.css?v=52">
-  <link rel="stylesheet" href="/assets/ce-redesign-v2.css?v=4">
+  <link rel="stylesheet" href="/assets/ce-redesign-v2.css?v=5">
 <link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" href="/assets/img/favicon-32.png" type="image/png" sizes="32x32"><link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png"><link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
   <script type="application/ld+json">
   {
@@ -67,10 +67,10 @@
   }
   </script>
 </head>
-<body class="ce-page" data-header="light">
+<body class="ce-page ce-home" data-header="light">
 <a class="skip-link" href="#main">Skip to content</a>
 <header class="site-header"><a class="wordmark ce-wordmark" href="/" aria-label="Connecting Energy home"><img class="ce-wordmark-logo ce-wordmark-colour" src="/assets/img/connecting-energy-logo-horizontal.svg" alt="Connecting Energy" width="2176" height="229"><img class="ce-wordmark-logo ce-wordmark-white" src="/assets/img/connecting-energy-logo-horizontal-white.svg" alt="" aria-hidden="true" width="2176" height="229"></a><div class="header-actions"><a class="contact-symbol" href="/contact" aria-label="Contact us"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"></path><path d="M8 12h.01M12 12h.01M16 12h.01"></path></svg></a><button class="menu-button" type="button" aria-expanded="false" aria-controls="menu-overlay" data-menu-open><span>Menu</span><i aria-hidden="true"></i></button></div></header>
-<div class="menu-overlay" id="menu-overlay" aria-hidden="true" data-menu-overlay><div class="overlay-top"><a class="wordmark ce-wordmark" href="/" aria-label="Connecting Energy home"><img class="ce-wordmark-logo ce-wordmark-colour" src="/assets/img/connecting-energy-logo-horizontal.svg" alt="Connecting Energy" width="2176" height="229"><img class="ce-wordmark-logo ce-wordmark-white" src="/assets/img/connecting-energy-logo-horizontal-white.svg" alt="" aria-hidden="true" width="2176" height="229"></a><button class="menu-close" type="button" data-menu-close>Close <span aria-hidden="true">×</span></button></div><nav class="overlay-nav ce-overlay-nav" aria-label="Main navigation"><a href="/podcast">Podcast</a><a href="/articles">Articles</a><a href="/vault">Vault</a><a href="/map">UK energy map</a><a href="/work-with-me">Work with me</a><a class="ce-overlay-contact ce-overlay-btn" href="/contact">Get in touch</a></nav></div>
+<div class="menu-overlay" id="menu-overlay" aria-hidden="true" data-menu-overlay><div class="overlay-top"><a class="wordmark ce-wordmark" href="/" aria-label="Connecting Energy home"><img class="ce-wordmark-logo ce-wordmark-colour" src="/assets/img/connecting-energy-logo-horizontal.svg" alt="Connecting Energy" width="2176" height="229"><img class="ce-wordmark-logo ce-wordmark-white" src="/assets/img/connecting-energy-logo-horizontal-white.svg" alt="" aria-hidden="true" width="2176" height="229"></a><button class="menu-close" type="button" data-menu-close>Close <span aria-hidden="true">×</span></button></div><nav class="overlay-nav ce-overlay-nav" aria-label="Main navigation"><a href="/podcast">Podcast</a><a href="/articles">Articles</a><a href="/vault">Vault</a><a href="/map">UK Energy App</a><a href="/work-with-me">Work with me</a><a class="ce-overlay-contact ce-overlay-btn" href="/contact">Get in touch</a></nav></div>
 
 
 <main id="main">
@@ -113,10 +113,10 @@
     </div>
   </section>
 
-  <section class="ce-section ce-podcast" id="podcast" aria-labelledby="ce-podcast-heading" style="padding-top:clamp(4rem,8vw,7rem)">
+  <section class="ce-section ce-podcast" id="podcast" aria-labelledby="ce-podcast-heading">
     <div class="ce-wrap">
       <div class="ce-section-head">
-        <div><h2 id="ce-podcast-heading">Connecting Energy.</h2></div>
+        <h2 id="ce-podcast-heading">The Connecting Energy podcast</h2>
       </div>
       <div class="ce-podcast-layout">
       <article class="ce-card ce-podcast-card ce-podcast-card-compact">
@@ -135,8 +135,8 @@
         <p class="ce-podcast-title">Making the transition work faster, together!</p>
       </article>
       <div class="ce-podcast-copy">
-        <p class="ce-podcast-about">The Connecting Energy podcast is about connecting all of energy: looking at the energy system as a whole, from generation and the grid to demand, and talking with the people working across the transition.</p>
-        <p class="ce-podcast-about">It is for everyone working in the transition, with one aim: getting the transition done faster.</p>
+        <p class="ce-feature-line">How do we make the transition work faster when the whole energy system has to move together?</p>
+        <p class="ce-podcast-about">I bring together people working across generation, the grid and demand to look at the energy system as a whole. We use evidence and first-hand experience to understand how decisions in one part of the system affect the others, where progress gets stuck, and what we can do together to move faster.</p>
         <div class="ce-listen ce-listen-light">
           <span class="ce-listen-label">Listen on</span>
           <ul class="ce-listen-list">
@@ -154,11 +154,12 @@
   <section class="ce-section ce-values" id="reads" aria-labelledby="ce-values-heading">
     <div class="ce-wrap">
       <div class="ce-section-head">
-        <div><h2 id="ce-values-heading">Latest from Connecting Energy.</h2></div>
+        <h2 id="ce-values-heading">Latest from <span class="ce-title-brand"><span>Connecting</span> <span>Energy</span></span>.</h2>
+        <a class="ce-btn ce-btn-ghost" href="https://connectingenergy.substack.com/archive" rel="noopener">Read more on Substack</a>
       </div>
       <div class="ce-value-grid">
-        <div class="ce-card">
-          <div class="ce-card-head"><h3>Latest long reads</h3><a class="ce-text-link" href="https://connectingenergy.substack.com/archive" rel="noopener">All on Substack <svg class="ce-arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+        <div class="ce-card ce-long-reads">
+          <div class="ce-card-head"><h3>Latest long reads</h3></div>
           <ul class="ce-reads" data-ce-feed="long" data-limit="4">
 <li class="ce-read"><a href="https://connectingenergy.substack.com/p/uk-electricity-cost-breakdown-how" rel="noopener"><span class="ce-read-body"><time class="ce-read-date" datetime="2026-11-29">29 Nov 2026</time><span class="ce-read-title">UK electricity cost breakdown: how the cost is moving, and how we can do better</span></span></a></li>
 <li class="ce-read"><a href="https://connectingenergy.substack.com/p/we-were-right-to-back-renewables" rel="noopener"><span class="ce-read-body"><time class="ce-read-date" datetime="2026-11-24">24 Nov 2026</time><span class="ce-read-title">We were right to back renewables and storage. Clean firm power still has a role.</span></span></a></li>
@@ -168,23 +169,23 @@
         </div>
         <div class="ce-side">
           <a class="ce-card ce-side-card ce-link-card" href="/map">
-            <span>
-              <h3>UK energy map</h3>
-              <p>See where Britain generates power, which projects are waiting to connect and how the system is changing.</p>
-              <span class="ce-go">Explore the map <svg class="ce-arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-            </span>
+            <div>
+              <h3>UK Energy App</h3>
+              <p>See how the UK’s energy system fits together. Explore generation, the grid and demand in one free web app.</p>
+              <span class="ce-go">About the app <svg class="ce-arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            </div>
             <span class="ce-map-thumb"><img src="/assets/img/vault/vault-grid-build-540x675.webp" alt="Map of Britain's grid build" width="540" height="675" loading="lazy" decoding="async"></span>
           </a>
           <a class="ce-card ce-side-card ce-link-card" href="/vault">
-            <span>
+            <div>
               <h3>The vault</h3>
-              <p>The best Connecting Energy visual cards from LinkedIn, free to download and share.</p>
+              <p>Download and share free Connecting Energy visual guides to Britain’s power system.</p>
               <span class="ce-go">Open the vault <svg class="ce-arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-            </span>
+            </div>
             <span class="ce-vault-stack" aria-hidden="true"><img src="/assets/img/vault/vault-energy-mix-540x675.webp" alt="" width="540" height="675" loading="lazy"><img src="/assets/img/vault/vault-price-cap-38p-540x675.webp" alt="" width="540" height="675" loading="lazy"><img src="/assets/img/vault/vault-consented-68gw-540x675.webp" alt="" width="540" height="675" loading="lazy"></span>
           </a>
           <div class="ce-card ce-side-card">
-            <div class="ce-card-head"><h3>Latest news</h3><a class="ce-text-link" href="https://connectingenergy.substack.com" rel="noopener">Substack <svg class="ce-arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+            <div class="ce-card-head"><h3>Latest news</h3></div>
             <ul class="ce-news-list" data-ce-feed="all" data-limit="4">
 <li class="ce-news-item"><a href="https://connectingenergy.substack.com/p/who-captures-the-value-in-britains" rel="noopener"><time datetime="2026-12-03">3 Dec</time><span>Who captures the value in Britain’s batteries?</span></a></li>
 <li class="ce-news-item"><a href="https://connectingenergy.substack.com/p/uk-electricity-cost-breakdown-how" rel="noopener"><time datetime="2026-11-29">29 Nov</time><span>UK electricity cost breakdown: how the cost is moving, and how we can do better</span></a></li>
@@ -193,8 +194,9 @@
             </ul>
           </div>
 
-          <div class="ce-card ce-guest-card" id="guest">
-            <form class="ce-guest-form" id="guest-home" method="post" action="/api/guest" data-guest-form novalidate>
+        </div>
+        <div class="ce-card ce-guest-card" id="guest">
+          <form class="ce-guest-form" id="guest-home" method="post" action="/api/guest" data-guest-form novalidate>
   <div class="ce-guest-head">
     <h2 class="ce-guest-title">Want to appear on the podcast?</h2>
     <p class="ce-guest-intro">Tell me a little about yourself and the topic you have in mind. I read every one.</p>
@@ -219,14 +221,6 @@
   </div>
   <noscript><p class="ce-consent">The form needs JavaScript. You can email <a class="ce-text-link" href="mailto:yorik@ignisleadership.com?subject=Connecting%20Energy%20podcast%3A%20guest%20idea">yorik@ignisleadership.com</a> instead.</p></noscript>
 </form>
-          </div>
-          <a class="ce-card ce-side-card ce-link-card ce-work-card" href="/work-with-me">
-            <span>
-              <h3>Speaking, advisory and sponsorship</h3>
-              <p>Invite Yorik to speak, talk through advisory or a board advisor role, or sponsor the podcast.</p>
-              <span class="ce-go">Work with me <svg class="ce-arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-            </span>
-          </a>
         </div>
       </div>
     </div>
@@ -237,35 +231,34 @@
       <div class="ce-work">
         <div>
           <h2 id="ce-work-heading">Speaking, sponsorship and advisory.</h2>
-          <p>Invite Yorik to speak, sponsor the podcast or newsletter, or talk through a commercial question.</p>
+          <p>Book Yorik for a conference, panel or team briefing, sponsor the Connecting Energy podcast or newsletter, or get advice on commercial strategy, bids and routes to market.</p>
         </div>
-        <a class="ce-btn" href="/work-with-me"><span>Work with me</span><svg class="ce-arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <a class="ce-btn" href="/work-with-me"><span>Work with Yorik</span><svg class="ce-arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
       </div>
     </div>
   </section>
 
-  <section class="wp-signup" aria-labelledby="wp-signup-title">
+  <section class="ce-wrap wp-signup ce-newsletter" id="newsletter" aria-labelledby="wp-signup-title">
 <div class="wp-signup-card">
-<picture class="wp-signup-media">
-<source type="image/avif" srcset="/assets/img/signup-band-1600.avif"><source type="image/webp" srcset="/assets/img/signup-band-1600.webp"><img src="/assets/img/signup-band-1600.jpg" alt="Aerial view of a large solar farm beside rows of young trees" width="1600" height="600" decoding="async" loading="lazy">
-</picture>
 <div class="wp-signup-copy">
-<h2 id="wp-signup-title" class="signal-card-title"><span class="signal-wordmark">Signal<span class="signal-mark">.</span></span><span class="signal-card-follow">The weekly newsletter for energy developers</span></h2>
-<p>Weekly intelligence on the commercial decisions that get energy projects built.</p>
+<div class="ce-newsletter-intro">
+<h2 id="wp-signup-title">Connecting Energy newsletter</h2>
+<p>A free weekly briefing from Yorik Tisseau on what’s changing across generation, the grid and demand, and what it means for the people building Britain’s and Europe’s energy systems.</p>
+</div>
 <div id="hubspot-newsletter-form" class="hubspot-newsletter-form">
 <form class="signal-signup-form" method="post" action="/api/subscribe" data-community-form>
 <div class="signal-signup-fields">
 <input id="wp-signup-email" name="email" type="email" autocomplete="email" inputmode="email" placeholder="Work email only" aria-label="Work email only. Personal email addresses are not accepted." required>
-<button type="submit" aria-label="Get Signal"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
+<button type="submit">Subscribe on Substack</button>
 </div>
 <input type="hidden" name="content_source" value="signal-signup">
 <input type="hidden" name="form_started_at" value="">
 <div class="form-honeypot" aria-hidden="true"><label>Company website<input type="text" name="company_website" tabindex="-1" autocomplete="off" aria-hidden="true"></label></div><div class="turnstile-slot" data-turnstile></div>
-<p class="signal-signup-consent">By signing up, you agree to receive Signal via Substack and occasional emails from Ignis Leadership. Unsubscribe at any time.</p>
+<p class="signal-signup-consent">By signing up, you agree to receive the Connecting Energy newsletter via Substack and occasional emails from Ignis Leadership. Unsubscribe at any time.</p>
 <p class="signal-signup-success" data-form-status role="status" aria-live="polite" tabindex="-1" hidden><span class="signal-signup-tick" aria-hidden="true"></span><span>Taking you to Substack to confirm your subscription.</span></p>
 <p class="signal-signup-error" data-form-error role="alert" hidden></p>
 </form>
-<noscript><p>The signup form needs JavaScript.</p></noscript>
+<noscript><p><a href="https://connectingenergy.substack.com/subscribe">Subscribe directly on Substack</a></p></noscript>
 </div>
 </div>
 </div>
@@ -276,7 +269,7 @@
   <div class="ce-wrap ce-footer-main">
     <div class="ce-footer-identity">
       <a href="/" aria-label="Connecting Energy home"><img class="ce-footer-logo" src="/assets/img/connecting-energy-logo-horizontal.svg" alt="Connecting Energy" width="2176" height="229" loading="lazy"></a>
-      <p>Connecting Energy by Yorik Tisseau. The podcast, long reads, visual cards and the UK energy map. Published by Ignis Leadership.</p>
+      <p>Connecting Energy by Yorik Tisseau. The podcast, long reads, visual cards and the UK Energy App. Published by Ignis Leadership.</p>
     </div>
     <nav aria-label="Footer navigation">
       <h2>Explore</h2>
@@ -284,7 +277,7 @@
         <li><a href="/podcast">Podcast</a></li>
         <li><a href="/articles">Articles</a></li>
         <li><a href="/vault">Vault</a></li>
-        <li><a href="/map">UK energy map</a></li>
+        <li><a href="/map">UK Energy App</a></li>
         <li><a href="/insights">Insights</a></li>
         <li><a href="/work-with-me">Work with me</a></li>
         <li><a href="/about">About Yorik</a></li>

@@ -28,7 +28,7 @@ test('header and menu use the horizontal Connecting Energy logo', () => {
   }
 });
 
-test('menu is Podcast, Articles, Vault, UK energy map, Work with me, plus Get in touch as a secondary button', () => {
+test('menu includes the UK Energy App and Get in touch remains the secondary button', () => {
   for (const page of pages) {
     const nav = overlayNav(read(page));
     const hrefs = [...nav.matchAll(/href="([^"]+)"/g)].map((m) => m[1]);
@@ -36,7 +36,7 @@ test('menu is Podcast, Articles, Vault, UK energy map, Work with me, plus Get in
     assert.match(nav, />Podcast</);
     assert.match(nav, />Articles</);
     assert.match(nav, />Vault</);
-    assert.match(nav, />UK energy map</);
+    assert.match(nav, />UK Energy App</);
     assert.match(nav, />Work with me</);
     assert.match(nav, /class="ce-overlay-contact ce-overlay-btn" href="\/contact"(?: aria-current="page")?>Get in touch</);
   }
@@ -56,7 +56,7 @@ test('hero drops the eyebrow, shows the logo beside the copy and lists where to 
   assert.doesNotMatch(listen, /spotify\.com|podcasts\.apple\.com/);
 });
 
-test('guest form sits in the homepage right column and on the podcast page, posting to the guest API', () => {
+test('homepage and podcast guest forms post to the existing guest API', () => {
   for (const page of ['index.html', 'podcast.html']) {
     const html = read(page);
     assert.match(html, /<form class="ce-guest-form" id="guest-[a-z]+" method="post" action="\/api\/guest" data-guest-form/, page);
@@ -66,9 +66,6 @@ test('guest form sits in the homepage right column and on the podcast page, post
     }
     assert.match(html, /\/assets\/ce-guest\.js\?v=\d/, `${page} guest script`);
   }
-  const home = read('index.html');
-  const side = home.slice(home.indexOf('<div class="ce-side">'));
-  assert.ok(side.indexOf('ce-guest-card') > 0 && side.indexOf('ce-guest-card') < side.indexOf('ce-work-card'), 'guest form then Work with me card in the right column');
   assert.ok(existsSync(join(site, 'api/guest.js')));
   const client = read('assets/ce-guest.js');
   assert.match(client, /mailto:yorik@ignisleadership\.com/);

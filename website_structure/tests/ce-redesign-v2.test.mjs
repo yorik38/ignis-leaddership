@@ -20,7 +20,7 @@ test('Connecting Energy homepage runs hero, follow strip, podcast card, value bl
   assert.match(home, /yorik-green-portrait\.jpg/);
   assert.match(home, /class="ce-podcast-title">Making the transition work faster, together!</);
   assert.match(home, /class="ce-value-grid"/);
-  for (const label of ['Latest long reads', 'UK energy map', 'The vault', 'Latest news']) assert.ok(home.includes(label), label);
+  for (const label of ['Latest long reads', 'UK Energy App', 'The vault', 'Latest news']) assert.ok(home.includes(label), label);
   assert.match(home, /href="\/map"/);
   assert.match(home, /href="\/vault"/);
 });
@@ -65,12 +65,11 @@ test('vault page offers 17 cards, including one MP4, with downloads on disk', ()
   }
 });
 
-test('map page is framed as the UK energy map, in final development, with a launch signup', () => {
+test('map page describes the free UK Energy App and offers a launch signup', () => {
   const map = read('map.html');
-  assert.match(map, /<h1 id="map-title">UK energy map\.<\/h1>/);
-  assert.match(map, /Covers Great Britain's electricity system\./);
-  assert.match(map, /In final development\. Launching this winter, alongside the Connecting Energy podcast\./);
-  assert.match(map, /Why Yorik is building it/);
+  assert.match(map, /<h1 id="map-title">UK Energy App<\/h1>/);
+  assert.match(map, /free web app to bring data on power generation, the grid and demand into one place/);
+  assert.match(map, /Sign up to hear when the app opens\./);
   assert.match(map, /data-ce-signup="map_launch"/);
   assert.match(map, />Get notified at launch</);
   assert.match(map, /href="\/vault"[^>]*>[\s\S]*See the map cards/);
