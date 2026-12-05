@@ -306,7 +306,7 @@ a.ce-listen-item:hover{border-color:#fff}
 
 /* Map page */
 .ce-map-layout{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(2rem,5vw,4rem);align-items:center}
-.ce-map-figure{margin:0;border:1px solid var(--ce-line);border-radius:var(--ce-radius);overflow:hidden;background:var(--ce-surface)}
+.ce-map-figure{width:min(100%,430px);justify-self:center;margin:0;border:1px solid var(--ce-line);border-radius:var(--ce-radius);overflow:hidden;background:var(--ce-surface)}
 .ce-map-figure img{display:block;width:100%;height:auto}
 .ce-map-figure figcaption{padding:.8rem 1.1rem;border-top:1px solid var(--ce-line);color:var(--ce-muted);font-size:.8rem;background:#fff}
 
