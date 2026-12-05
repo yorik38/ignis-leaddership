@@ -39,15 +39,14 @@ test('follow links use only confirmed platform URLs and never show Facebook', ()
   assert.match(read('index.html'), /<a class="ce-platform ce-brand-instagram" href="https:\/\/www\.instagram\.com\/connectingenergy_\/"/);
 });
 
-test('podcast listen buttons link only where a show exists, others say launching soon', () => {
+test('podcast buttons link to the published channels without launch placeholders', () => {
   for (const file of ['index.html', 'podcast.html']) {
     const html = read(file);
     const listen = html.slice(html.indexOf('<ul class="ce-listen-list">'));
     const block = listen.slice(0, listen.indexOf('</ul>'));
     assert.match(block, /<a class="ce-listen-item" href="https:\/\/www\.youtube\.com\/@ConnectingEnergyPodcast"/);
     assert.match(block, /<a class="ce-listen-item" href="https:\/\/connectingenergy\.substack\.com"/);
-    assert.match(block, /<span>Spotify<\/span><small>Coming soon<\/small>/);
-    assert.match(block, /<span>Apple Podcasts<\/span><small>Coming soon<\/small>/);
+    assert.doesNotMatch(block, /coming soon|launching soon/i);
     assert.equal((block.match(/<a class="ce-listen-item"/g) || []).length, 2, 'Only YouTube and Substack are linked');
   }
 });

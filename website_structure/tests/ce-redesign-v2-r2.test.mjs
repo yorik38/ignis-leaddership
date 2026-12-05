@@ -53,9 +53,9 @@ test('hero drops the eyebrow, shows the logo beside the copy and lists where to 
   assert.match(hero, /class="ce-hero-brand"/);
   assert.match(hero, /class="ce-hero-brand"[\s\S]*?src="\/assets\/img\/connecting-energy-logo\.svg"/, 'hero uses the stacked logo');
   const listen = hero.slice(hero.indexOf('ce-hero-listen'));
-  assert.match(listen, /Listen to the podcast on/);
+  assert.match(listen, /Follow the podcast on/);
   assert.match(listen, /<a class="ce-listen-logo[^"]*" href="https:\/\/www\.youtube\.com\/@ConnectingEnergyPodcast"/);
-  assert.match(listen, /Spotify and Apple Podcasts coming soon/);
+  assert.doesNotMatch(listen, /coming soon|launching soon/i);
   assert.equal((listen.match(/<a class="ce-listen-logo /g) || []).length, 1, 'YouTube is the active link');
   assert.doesNotMatch(listen, /spotify\.com|podcasts\.apple\.com/);
 });

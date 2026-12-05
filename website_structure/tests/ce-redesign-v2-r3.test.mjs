@@ -9,16 +9,11 @@ const read = (name) => readFileSync(join(site, name), 'utf8');
 const pages = ['index.html', 'podcast.html', 'articles.html', 'vault.html', 'map.html', 'work-with-me.html', 'contact.html'];
 const css = read('assets/ce-redesign-v2.css');
 
-test('hero shows the brand icons with YouTube active and Spotify and Apple Podcasts coming soon', () => {
+test('hero links to the YouTube channel without launch placeholders', () => {
   const home = read('index.html');
   const listen = home.slice(home.indexOf('<ul class="ce-listen-logos">'), home.indexOf('</ul>', home.indexOf('<ul class="ce-listen-logos">')));
-  assert.match(listen, /<span class="ce-listen-logo ce-listen-logo-soon ce-listen-logo-spotify"/);
-  assert.match(listen, /<span class="ce-listen-logo ce-listen-logo-soon ce-listen-logo-apple"/);
   assert.match(listen, /ce-listen-logo-youtube" href="https:\/\/www\.youtube\.com\/@ConnectingEnergyPodcast"/);
-  assert.match(listen, /<path d="M5\.34 0A5\.328 5\.328 0 000 5\.34v13\.32/, 'Apple Podcasts symbol');
-  assert.match(home, /Spotify and Apple Podcasts coming soon/);
-  assert.match(css, /\.ce-listen-logo-spotify \.ce-icon\{fill:#1ED760\}/);
-  assert.match(css, /\.ce-listen-logo-apple \.ce-icon\{fill:#9933CC\}/);
+  assert.doesNotMatch(listen, /coming soon|launching soon/i);
   assert.match(css, /\.ce-listen-logo-youtube \.ce-icon\{fill:#FF0000\}/);
 });
 
@@ -44,7 +39,7 @@ test('homepage podcast section: compact card left, about text and listen links r
   const sec = home.slice(home.indexOf('id="podcast"'), home.indexOf('</section>', home.indexOf('id="podcast"')));
   assert.ok(sec.indexOf('ce-podcast-card') < sec.indexOf('ce-podcast-copy'), 'card before text');
   assert.match(sec, /class="ce-podcast-layout"/);
-  assert.match(sec, />Launching soon</);
+  assert.doesNotMatch(sec, /launching soon/i);
   assert.match(sec, /Making the transition work faster, together!/);
   assert.doesNotMatch(sec, /ce-podcast-host|Host, Connecting Energy/);
   assert.match(sec, /How do we make the transition work faster when the whole energy system has to move together\?/);

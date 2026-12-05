@@ -84,20 +84,13 @@ test('homepage JSON-LD describes Connecting Energy and Yorik Tisseau, podcast pa
   const home = read('index.html');
   const podcast = read('podcast.html');
   const homeLd = JSON.parse(home.match(/<script type="application\/ld\+json">\s*([\s\S]*?)\s*<\/script>/)[1]);
-  const types = (homeLd['@graph'] || []).map((node) => node['@type']);
-  assert.ok(types.includes('Organization'));
-  assert.ok(types.includes('Person'));
-  assert.ok(types.includes('WebSite'));
-  const org = homeLd['@graph'].find((node) => node['@type'] === 'Organization');
-  assert.equal(org.name, 'Connecting Energy');
-  assert.deepEqual(org.sameAs, [
-    'https://connectingenergy.substack.com',
-    'https://www.linkedin.com/in/yorik-tisseau/',
-    'https://x.com/ConnectingEnrgy',
-    'https://www.youtube.com/@ConnectingEnergyPodcast'
-  ]);
-  const person = homeLd['@graph'].find((node) => node['@type'] === 'Person');
+  const nodes = homeLd['@graph'];
+  const website = nodes.find((node) => node['@type'] === 'WebSite');
+  const person = nodes.find((node) => node['@type'] === 'Person');
+  assert.equal(website.name, 'Connecting Energy');
   assert.equal(person.name, 'Yorik Tisseau');
+  assert.deepEqual(website.publisher, {'@id': person['@id']});
+  assert.ok(nodes.every((node) => node['@type'] !== 'Organization'));
   const podcastLd = JSON.parse(podcast.match(/<script type="application\/ld\+json">\s*([\s\S]*?)\s*<\/script>/)[1]);
   assert.equal(podcastLd['@type'], 'PodcastSeries');
   assert.equal(podcastLd.name, 'Connecting Energy');
