@@ -122,7 +122,7 @@ a.ce-platform:hover{border-color:var(--ce-ink)}
 .ce-podcast{padding-top:0}
 .ce-podcast-card{max-width:760px;margin:0 auto;align-items:center;text-align:center;padding:clamp(2.25rem,5vw,3.75rem) clamp(1.25rem,5vw,4rem) 0}
 .ce-podcast-card .ce-mic{width:76px;height:auto}
-.ce-podcast-logo{display:block;width:min(300px,70%);height:auto;margin-top:.9rem}
+.ce-podcast-logo{display:block;width:min(200px,54%);height:auto;margin-top:.9rem}
 .ce-podcast-show{margin:.9rem 0 0;font-size:.8rem;font-weight:700;letter-spacing:.32em;text-transform:uppercase;color:var(--ce-ink);padding-left:.32em}
 .ce-podcast-photo{position:relative;margin-top:clamp(2rem,4vw,2.75rem);width:clamp(200px,26vw,280px);aspect-ratio:1;border-radius:50%;padding:5px;background:linear-gradient(135deg,#d9dde0,#f1f3f4 55%,#c9ced2)}
 .ce-podcast-photo img{display:block;width:100%;height:100%;border-radius:50%;object-fit:cover;border:5px solid #fff}
@@ -143,7 +143,7 @@ a.ce-listen-item:hover{border-color:#fff}
 .ce-values{background:var(--ce-surface);border-top:1px solid var(--ce-line);border-bottom:1px solid var(--ce-line)}
 .ce-title-brand {
   display: inline-block;
-  width: min(9.5em, 100%);
+  width: min(6.9em, 100%);
   height: auto;
   vertical-align: -.2em;
 }
@@ -259,7 +259,6 @@ a.ce-listen-item:hover{border-color:#fff}
 .ce-footer{padding:clamp(3rem,5vw,4.5rem) 0 1.5rem;border-top:1px solid var(--ce-line);background:#fff;color:var(--ce-ink-2)}
 .ce-footer-main{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr) auto;gap:clamp(2rem,5vw,4rem);align-items:start}
 .ce-footer-main > :last-child { justify-self: end; }
-.ce-footer-logo{display:block;width:190px;height:auto}
 .ce-footer-identity p{margin:1.25rem 0 0;max-width:22rem;font-size:.95rem;line-height:1.5}
 .ce-footer h2{margin:0 0 .9rem;font-size:.78rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--ce-ink)}
 .ce-footer-links{display:flex;flex-direction:column;gap:.7rem;margin:0;padding:0;list-style:none}
@@ -336,14 +335,6 @@ a.ce-listen-item:hover{border-color:#fff}
 
 /* ---------- Round 2 (4 Dec 2026): header lockup, hero logo and listen logos, guest form, new pages ---------- */
 
-/* Header: Connecting Energy horizontal lockup instead of the Ignis wordmark (new pages only) */
-.ce-page .ce-wordmark{display:inline-flex;align-items:center}
-.ce-page .ce-wordmark-logo{display:block;width:auto;height:34px}
-.ce-page .ce-wordmark-white{display:none}
-.ce-page .menu-overlay .ce-wordmark-colour{display:none}
-.ce-page .menu-overlay .ce-wordmark-white{display:block}
-@media (max-width:520px){.ce-page .ce-wordmark-logo{height:27px}}
-
 /* Menu overlay: simplified list, Get in touch kept quiet at the end */
 .ce-page .ce-overlay-nav{gap:0}
 .ce-page .ce-overlay-nav .ce-overlay-contact{margin-top:1.25rem;font-size:1.05rem;color:#9aa0a6}
@@ -353,7 +344,7 @@ a.ce-listen-item:hover{border-color:#fff}
 .ce-hero-grid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);gap:clamp(2rem,5vw,5rem);align-items:center}
 .ce-hero h1{margin-top:0;font-size:clamp(2.6rem,5.2vw,4.6rem)}
 .ce-hero-brand{display:flex;justify-content:center}
-.ce-hero-brand img{display:block;width:min(100%,440px);height:auto}
+.ce-hero-brand img{display:block;width:min(100%,300px);height:auto}
 .ce-hero-listen{display:flex;align-items:center;flex-wrap:wrap;gap:.6rem 1rem;margin-top:2.25rem}
 .ce-hero-listen-label{color:var(--ce-ink);font-size:.95rem;font-weight:500}
 .ce-listen-logos{display:flex;align-items:center;gap:.5rem;margin:0;padding:0;list-style:none}
@@ -362,10 +353,8 @@ a.ce-listen-logo:hover{border-color:var(--ce-ink);background:var(--ce-surface)}
 .ce-listen-logo .ce-icon{width:19px;height:19px;fill:currentColor}
 @media (max-width:960px){
   .ce-hero-grid{grid-template-columns:1fr;gap:2.75rem}
-  .ce-hero-brand{justify-content:flex-start}
-  .ce-hero-brand img{width:min(100%,360px)}
 }
-@media (max-width:520px){.ce-hero-brand img{width:min(100%,300px)}}
+@media (max-width:960px){.ce-hero-brand img{width:min(100%,230px)}}
 
 /* Podcast guest invitation */
 .ce-guest-invite {
@@ -454,23 +443,10 @@ a.ce-listen-logo:hover{border-color:var(--ce-ink);background:var(--ce-surface)}
 
 /* ---------- Round 3 (4 Dec 2026): brand-colour icons, stacked hero logo, smaller type, podcast two-column, one logo size, cleaner menu ---------- */
 
-/* 6. One horizontal lockup at one size: header (light and dark), menu overlay and footer */
-.ce-page .ce-wordmark-logo{height:30px}
-@media (max-width:520px){.ce-page .ce-wordmark-logo{height:25px}}
-.ce-page .ce-footer-logo{display:block;width:auto;height:30px}
-@media (max-width:520px){.ce-page .ce-footer-logo{height:25px}}
-.ce-page.ce-home :is(.ce-wordmark-logo,.ce-footer-logo){width:clamp(168px,17vw,232px);height:auto}
-@media (max-width:760px){
-  .ce-page.ce-home :is(.ce-wordmark-logo,.ce-footer-logo){width:clamp(144px,43vw,168px)}
-}
-
 /* 2 and 3. Hero: stacked logo on the right, smaller headline and supporting line */
 @media (min-width:961px){.ce-hero-grid{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr)}}
 .ce-hero h1{font-size:clamp(2.15rem,4vw,3.5rem)}
 .ce-hero .ce-lede{max-width:34rem;font-size:clamp(.98rem,1.15vw,1.1rem)}
-.ce-hero-brand img{width:min(100%,460px)}
-@media (max-width:960px){.ce-hero-brand{justify-content:center}.ce-hero-brand img{width:min(100%,380px)}}
-@media (max-width:520px){.ce-hero-brand img{width:min(100%,300px)}}
 
 /* 1. Hero platform icons in brand colour, no greyed-out state */
 .ce-listen-logo .ce-icon{width:24px;height:24px}
@@ -492,7 +468,7 @@ a.ce-listen-logo:hover{transform:translateY(-1px);box-shadow:0 4px 12px rgba(16,
 .ce-podcast-layout .ce-podcast-card{width:100%;margin:0}
 .ce-podcast-card-compact{padding:clamp(1.5rem,3vw,2.25rem) clamp(1.25rem,3vw,2.25rem) clamp(1.75rem,3vw,2.5rem)}
 .ce-podcast-card-compact .ce-mic{width:58px}
-.ce-podcast-card-compact .ce-podcast-logo{width:min(230px,66%);margin-top:.6rem}
+.ce-podcast-card-compact .ce-podcast-logo{margin-top:.6rem}
 .ce-podcast-card-compact .ce-podcast-photo{width:clamp(150px,17vw,200px);margin-top:clamp(1.25rem,2.5vw,1.75rem)}
 .ce-podcast-title u{text-underline-offset:.12em}
 .ce-podcast-tagline-line{white-space:nowrap}

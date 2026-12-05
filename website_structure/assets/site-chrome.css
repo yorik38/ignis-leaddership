@@ -1,6 +1,7 @@
 :root {
   --wrap: 1480px;
   --gutter: clamp(1.25rem, 4vw, 3rem);
+  --ce-wordmark-width: clamp(144px, 14vw, 192px);
   --chrome-ink: #0f1419;
   --chrome-paper: #fff;
   --chrome-muted: #d0d6de;
@@ -11,6 +12,10 @@
   --ignis-mint: #b5e4e0;
   --chrome-sky: var(--ignis-green-light);
   --chrome-teal: var(--ignis-green);
+}
+
+@media (max-width: 760px) {
+  :root { --ce-wordmark-width: clamp(120px, 35vw, 144px); }
 }
 
 /* Shared editorial eyebrow treatment: neutral ink on light, soft white on dark. */
@@ -131,6 +136,23 @@ label.skip-link {
   text-decoration: none;
   transition: gap .2s ease;
 }
+
+.ce-wordmark-logo,
+.ce-footer-logo,
+.footer-brand img {
+  display: block;
+  width: var(--ce-wordmark-width);
+  height: auto;
+}
+
+.ce-wordmark-white,
+.menu-overlay .ce-wordmark-colour { display: none; }
+.menu-overlay .ce-wordmark-white { display: block; }
+
+body:not(.ce-page)[data-header="dark"] .site-header:not(.is-scrolled) .ce-wordmark-colour,
+body:not(.ce-page) .site-header.is-scrolling .ce-wordmark-colour { display: none; }
+body:not(.ce-page)[data-header="dark"] .site-header:not(.is-scrolled) .ce-wordmark-white,
+body:not(.ce-page) .site-header.is-scrolling .ce-wordmark-white { display: block; }
 
 .brand-icon {
   display: grid;
@@ -965,8 +987,6 @@ label.skip-link {
   letter-spacing: -.03em;
   text-decoration: none;
 }
-
-.footer-brand img { width: min(100%, 250px); height: auto; }
 
 .site-footer .footer-identity p {
   max-width: 22rem;

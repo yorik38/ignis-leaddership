@@ -61,8 +61,10 @@ test('one horizontal lockup at one size in header, dark state, menu and footer',
     const html = read(page);
     assert.match(html, /<img class="ce-footer-logo" src="\/assets\/img\/connecting-energy-logo-horizontal\.svg"/, `${page} footer lockup`);
   }
-  assert.match(css, /\.ce-page \.ce-wordmark-logo\{height:30px\}/);
-  assert.match(css, /\.ce-page \.ce-footer-logo\{display:block;width:auto;height:30px\}/);
+  const chrome = read('assets/site-chrome.css');
+  assert.match(chrome, /--ce-wordmark-width: clamp\(144px, 14vw, 192px\)/);
+  assert.match(chrome, /--ce-wordmark-width: clamp\(120px, 35vw, 144px\)/);
+  assert.match(chrome, /\.ce-wordmark-logo,\s*\.ce-footer-logo,\s*\.footer-brand img\s*\{[^}]*width: var\(--ce-wordmark-width\)/);
 });
 
 test('menu marks the current page and shows Get in touch as a button', () => {
