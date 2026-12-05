@@ -18,7 +18,7 @@ test('Connecting Energy homepage runs hero, follow strip, podcast card, value bl
   assert.match(home, /<h1 id="ce-hero-title">Making the transition work faster, together!<\/h1>/);
   assert.match(home, /class="ce-card ce-podcast-card[ "]/);
   assert.match(home, /yorik-green-portrait\.jpg/);
-  assert.match(home, /class="ce-podcast-title">Making the transition work faster, together!</);
+  assert.match(home, /class="ce-podcast-title">Making the transition<br> <span class="ce-podcast-tagline-line"><u>work<\/u> faster, together!</);
   assert.match(home, /class="ce-value-grid"/);
   for (const label of ['Latest long reads', 'GB Energy App', 'The vault', 'Latest news']) assert.ok(home.includes(label), label);
   assert.match(home, /href="\/map"/);

@@ -42,7 +42,7 @@ test('homepage podcast section: compact card left, about text and listen links r
   assert.ok(sec.indexOf('ce-podcast-card') < sec.indexOf('ce-podcast-copy'), 'card before text');
   assert.match(sec, /class="ce-podcast-layout"/);
   assert.doesNotMatch(sec, /launching soon/i);
-  assert.match(sec, /Making the transition work faster, together!/);
+  assert.match(sec.replace(/<[^>]+>/g, ""), /Making the transition work faster, together!/);
   assert.doesNotMatch(sec, /ce-podcast-host|Host, Connecting Energy/);
   assert.match(sec, /How do we make the transition work faster when the whole energy system has to move together\?/);
   assert.match(sec, /people working across generation, the grid and demand/);

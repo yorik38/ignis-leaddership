@@ -11,6 +11,16 @@ const {
 } = require("./_lib/hubspot");
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const CONNECTING_ENERGY_CONSENT = "By signing up, you agree to receive the Connecting Energy newsletter via Substack and occasional emails from Yorik Tisseau. Unsubscribe at any time.";
+
+function isConnectingEnergyHomepage(pageUri) {
+  try {
+    const page = new URL(pageUri);
+    return page.origin === "https://connecting-energy.com" && page.pathname === "/";
+  } catch (_error) {
+    return false;
+  }
+}
 
 function send(response, status, payload) {
   response.statusCode = status;
@@ -43,11 +53,12 @@ module.exports = async function subscribe(request, response) {
   if (!EMAIL_PATTERN.test(email)) {
     return send(response, 422, {ok: false, error: "Enter a valid email address."});
   }
-  if (isPersonalEmail(email)) {
+  const context = contextFor(request, body, "Signal newsletter signup", "https://connecting-energy.com/insights");
+  const homepageSignup = isConnectingEnergyHomepage(context.pageUri);
+  if (!homepageSignup && isPersonalEmail(email)) {
     return send(response, 422, {ok: false, error: WORK_EMAIL_ERROR});
   }
-
-  const context = contextFor(request, body, "Signal newsletter signup", "https://connecting-energy.com/insights");
+  if (homepageSignup) context.pageName = "Connecting Energy newsletter signup";
   const fields = buildSignalFields({
     email,
     firstname,
@@ -65,7 +76,7 @@ module.exports = async function subscribe(request, response) {
       submittedAt: Date.now(),
       fields,
       context,
-      legalConsentOptions: {consent: signalConsent()}
+      legalConsentOptions: {consent: signalConsent(homepageSignup ? CONNECTING_ENERGY_CONSENT : undefined)}
     }, SIGNAL_EXTRA_FIELDS);
     return send(response, 200, {ok: true});
   } catch (error) {

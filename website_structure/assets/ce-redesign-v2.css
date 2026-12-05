@@ -189,7 +189,7 @@ a.ce-listen-item:hover{border-color:#fff}
 .ce-link-card p{margin:.6rem 0 0;color:var(--ce-ink-2);font-size:.95rem;line-height:1.5}
 .ce-link-card .ce-go{display:inline-flex;align-items:center;gap:.4rem;margin-top:1rem;font-size:.92rem;font-weight:600;color:var(--ce-ink)}
 .ce-map-thumb{display:block;width:100%;max-width:120px;justify-self:end;aspect-ratio:4/5;border-radius:12px;overflow:hidden;background:var(--ce-surface);border:1px solid var(--ce-line)}
-.ce-map-thumb img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 40%}
+.ce-map-thumb img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 0%}
 .ce-vault-stack{position:relative;display:block;width:100%;aspect-ratio:1}
 .ce-page .ce-vault-stack img{position:absolute;width:64%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:8px;border:1px solid var(--ce-line);background:#fff;box-shadow:0 8px 20px -12px rgba(15,20,25,.35)}
 .ce-page .ce-vault-stack img:nth-child(1){left:2%;top:12%;transform:rotate(-6deg)}
@@ -238,7 +238,9 @@ a.ce-listen-item:hover{border-color:#fff}
 .ce-newsletter .signal-signup-fields input[type="email"] { flex-basis: 10rem; }
 .ce-newsletter .signal-signup-fields button {
   width: auto;
-  padding-inline: .9rem;
+  justify-items: start;
+  text-align: left;
+  padding-inline: .85rem;
   background: var(--ce-ink);
   color: #fff;
   font-size: .9rem;
@@ -275,7 +277,8 @@ a.ce-listen-item:hover{border-color:#fff}
   }
 }
 .ce-social{display:flex;flex-wrap:wrap;gap:.6rem;margin:0;padding:0;list-style:none}
-.ce-social a{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border:1px solid var(--ce-line);border-radius:50%;color:var(--ce-ink);text-decoration:none;transition:border-color .2s,background .2s}
+.ce-social :is(a,span[role="img"]){display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border:1px solid var(--ce-line);border-radius:50%;color:var(--ce-ink);text-decoration:none;transition:border-color .2s,background .2s}
+.ce-social span[role="img"]{border-style:dashed}
 .ce-social a:hover{border-color:var(--ce-ink);background:var(--ce-surface)}
 .ce-social .ce-icon{width:19px;height:19px;fill:currentColor}
 .ce-footer-note{margin:.9rem 0 0;font-size:.8rem;color:var(--ce-muted)}
@@ -456,6 +459,10 @@ a.ce-listen-logo:hover{border-color:var(--ce-ink);background:var(--ce-surface)}
 @media (max-width:520px){.ce-page .ce-wordmark-logo{height:25px}}
 .ce-page .ce-footer-logo{display:block;width:auto;height:30px}
 @media (max-width:520px){.ce-page .ce-footer-logo{height:25px}}
+.ce-page.ce-home :is(.ce-wordmark-logo,.ce-footer-logo){width:clamp(168px,17vw,232px);height:auto}
+@media (max-width:760px){
+  .ce-page.ce-home :is(.ce-wordmark-logo,.ce-footer-logo){width:clamp(144px,43vw,168px)}
+}
 
 /* 2 and 3. Hero: stacked logo on the right, smaller headline and supporting line */
 @media (min-width:961px){.ce-hero-grid{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr)}}
@@ -477,6 +484,8 @@ a.ce-listen-logo:hover{transform:translateY(-1px);box-shadow:0 4px 12px rgba(16,
 .ce-brand-x .ce-icon{fill:#000}
 .ce-brand-youtube .ce-icon{fill:#FF0000}
 .ce-brand-instagram .ce-icon{fill:#D62976}
+.ce-brand-spotify .ce-icon{fill:#1ED760}
+.ce-brand-apple .ce-icon{fill:#9933CC}
 
 /* Homepage podcast card and description */
 .ce-podcast-layout{display:grid;grid-template-columns:minmax(0,34rem) minmax(0,1fr);gap:clamp(2rem,4vw,4rem);align-items:center}
@@ -485,6 +494,9 @@ a.ce-listen-logo:hover{transform:translateY(-1px);box-shadow:0 4px 12px rgba(16,
 .ce-podcast-card-compact .ce-mic{width:58px}
 .ce-podcast-card-compact .ce-podcast-logo{width:min(230px,66%);margin-top:.6rem}
 .ce-podcast-card-compact .ce-podcast-photo{width:clamp(150px,17vw,200px);margin-top:clamp(1.25rem,2.5vw,1.75rem)}
+.ce-podcast-title u{text-underline-offset:.12em}
+.ce-podcast-tagline-line{white-space:nowrap}
+@media (max-width:360px){.ce-podcast-tagline-line{white-space:normal}}
 .ce-podcast-card-compact .ce-podcast-title{margin-top:1.5rem;font-size:clamp(1.35rem,2.2vw,1.8rem)}
 .ce-podcast-copy{max-width:36rem}
 .ce-podcast-about{margin:0 0 1rem;color:var(--ce-ink-2);font-size:clamp(1.05rem,1.45vw,1.25rem);line-height:1.6}

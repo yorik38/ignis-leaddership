@@ -62,7 +62,7 @@ test('Signal signups still post to HubSpot, then open Substack in the same tab',
     assert.match(html, /class="signal-signup-form"[^>]*action="\/api\/subscribe"/, rel);
     assert.match(html, /class="signal-signup-success"[^>]*tabindex="-1"[^>]*>[\s\S]*Taking you to Substack to confirm your subscription\./, rel);
     assert.doesNotMatch(html, /You're in\. Signal arrives weekly, plus the monthly Market Monitor\./, rel);
-    assert.match(html, /capability\.js\?v=22/, rel);
+    assert.match(html, rel === 'index.html' ? /capability\.js\?v=23/ : /capability\.js\?v=22/, rel);
     assert.doesNotMatch(html, /capability\.js\?v=21/, rel);
   }
 
@@ -87,7 +87,7 @@ test('pages that load capability.js request the bumped file, and no CSP blocks S
   for (const path of loaders) {
     const text = readFileSync(path, 'utf8');
     const rel = relative(repo, path);
-    assert.match(text, /capability\.js\?v=22/, rel);
+    assert.match(text, rel === 'website_structure/index.html' ? /capability\.js\?v=23/ : /capability\.js\?v=22/, rel);
     assert.doesNotMatch(text, /capability\.js\?v=21/, rel);
   }
   const headerValues = (vercel.headers || []).flatMap((rule) => (rule.headers || []).map((item) => `${item.key}:${item.value}`));

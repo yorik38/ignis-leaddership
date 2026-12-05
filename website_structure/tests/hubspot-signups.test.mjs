@@ -117,6 +117,28 @@ test("Signal signup records the dedicated Sign up action as consent and uses the
   }
 });
 
+test("Connecting Energy homepage signup accepts personal email with the displayed consent", async (t) => {
+  const payloads = [];
+  t.mock.method(globalThis, "fetch", async (_url, init) => {
+    payloads.push(JSON.parse(init.body));
+    return {ok: true};
+  });
+  const reply = response();
+  await subscribe({
+    method: "POST",
+    headers: {"x-forwarded-for": "203.0.113.213"},
+    body: {
+      email: "reader@gmail.com",
+      page_url: "https://connecting-energy.com/?utm_source=test",
+      form_started_at: Date.now() - 10000
+    }
+  }, reply);
+  assert.equal(reply.statusCode, 200);
+  assert.equal(payloads[0].fields.find(field => field.name === "email").value, "reader@gmail.com");
+  assert.equal(payloads[0].context.pageName, "Connecting Energy newsletter signup");
+  assert.match(payloads[0].legalConsentOptions.consent.text, /Connecting Energy newsletter via Substack/);
+});
+
 test("both paper gates route by resource and never infer Signal consent", async () => {
   const originalFetch = global.fetch;
   const requests = [];
