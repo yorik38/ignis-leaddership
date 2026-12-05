@@ -2,6 +2,19 @@
    The HTML already holds a snapshot of real posts, so the lists are never empty. */
 (function () {
   "use strict";
+
+  const desktopNav = document.querySelector(".ce-desktop-nav");
+  const mobileMenu = document.querySelector("[data-menu-overlay]");
+  const closeMobileMenu = mobileMenu?.querySelector("[data-menu-close]");
+  if (desktopNav && closeMobileMenu) {
+    window.matchMedia("(min-width: 960px)").addEventListener("change", (event) => {
+      if (!event.matches || !mobileMenu.classList.contains("is-open")) return;
+      closeMobileMenu.click();
+      const desktopLink = desktopNav.querySelector('[aria-current="page"]') || desktopNav.querySelector("a");
+      desktopLink?.focus();
+    });
+  }
+
   function el(tag, cls, text) { var n = document.createElement(tag); if (cls) n.className = cls; if (text) n.textContent = text; return n; }
   function safeHref(url) { try { var u = new URL(url); return u.protocol === "https:" && u.hostname === "connectingenergy.substack.com" && u.pathname.indexOf("/p/") === 0 ? u.href : ""; } catch (e) { return ""; } }
   function fmt(iso, short) {

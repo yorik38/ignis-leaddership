@@ -5,7 +5,7 @@ import { dirname, join, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const site = join(dirname(fileURLToPath(import.meta.url)), '..');
-const origin = 'https://www.ignisleadership.com';
+const origin = 'https://connecting-energy.com';
 const sitemap = readFileSync(join(site, 'sitemap.xml'), 'utf8');
 
 function pages(directory) {

@@ -7,7 +7,7 @@ import { fileURLToPath } from 'node:url';
 const site = join(dirname(fileURLToPath(import.meta.url)), '..');
 const read = (name) => readFileSync(join(site, name), 'utf8');
 const pages = ['index.html', 'podcast.html', 'articles.html', 'vault.html', 'map.html', 'work-with-me.html', 'contact.html'];
-const menuLinks = ['/podcast', '/articles', '/vault', '/map', '/work-with-me', '/contact'];
+const menuLinks = ['/podcast', '/articles', '/map', '/vault', '/work-with-me', '/contact'];
 
 function overlayNav(html) {
   const start = html.indexOf('<nav class="overlay-nav');
@@ -28,9 +28,13 @@ test('header and menu use the horizontal Connecting Energy logo', () => {
   }
 });
 
-test('menu includes the GB Energy App and Get in touch remains the secondary button', () => {
+test('desktop and mobile menus put the GB Energy App before Vault', () => {
   for (const page of pages) {
-    const nav = overlayNav(read(page));
+    const html = read(page);
+    const nav = overlayNav(html);
+    const desktop = html.match(/<nav class="ce-desktop-nav"[^>]*>([\s\S]*?)<\/nav>/)[1];
+    const desktopHrefs = [...desktop.matchAll(/href="([^"]+)"/g)].map((m) => m[1]);
+    assert.deepEqual(desktopHrefs, menuLinks, page);
     const hrefs = [...nav.matchAll(/href="([^"]+)"/g)].map((m) => m[1]);
     assert.deepEqual(hrefs, menuLinks, page);
     assert.match(nav, />Podcast</);
@@ -56,21 +60,17 @@ test('hero drops the eyebrow, shows the logo beside the copy and lists where to 
   assert.doesNotMatch(listen, /spotify\.com|podcasts\.apple\.com/);
 });
 
-test('homepage and podcast guest forms post to the existing guest API', () => {
+test('the podcast guest invitation opens a prefilled email from either page', () => {
   for (const page of ['index.html', 'podcast.html']) {
     const html = read(page);
-    assert.match(html, /<form class="ce-guest-form" id="guest-[a-z]+" method="post" action="\/api\/guest" data-guest-form/, page);
-    assert.match(html, /Want to appear on the podcast\?/, page);
-    for (const field of ['name', 'email', 'organisation', 'role', 'topic', 'linkedin', 'company_website']) {
-      assert.match(html, new RegExp(`name="${field}"`), `${page} field ${field}`);
-    }
-    assert.match(html, />LinkedIn profile<\/label><input [^>]+name="linkedin"[^>]+ required>/, page);
-    assert.match(html, /class="ce-consent"[^>]*>[^<]+<a href="\/privacy">privacy policy<\/a>/, page);
-    assert.match(html, /\/assets\/ce-guest\.js\?v=\d/, `${page} guest script`);
+    const invite = html.match(/<section class="ce-guest-invite" id="guest"[^>]*>([\s\S]*?)<\/section>/)[1];
+    assert.match(invite, /Come on the podcast/);
+    assert.match(invite, /mailto:yorik@ignisleadership\.com\?subject=Connecting%20Energy%20podcast/);
+    assert.match(invite, /body=/);
+    assert.match(invite, /My%20LinkedIn%20profile/);
+    assert.doesNotMatch(html, /data-guest-form|ce-guest\.js/);
   }
   assert.ok(existsSync(join(site, 'api/guest.js')));
-  const client = read('assets/ce-guest.js');
-  assert.match(client, /mailto:yorik@ignisleadership\.com/);
 });
 
 test('podcast and articles pages exist and link to Substack', () => {

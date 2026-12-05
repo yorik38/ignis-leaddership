@@ -105,7 +105,7 @@ module.exports = async function enquiry(request, response) {
     request,
     body,
     "Connecting Energy enquiry",
-    "https://www.ignisleadership.com/contact#enquire"
+    "https://connecting-energy.com/contact#enquire"
   );
 
   try {

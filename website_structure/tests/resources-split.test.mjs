@@ -63,7 +63,7 @@ test('Insights and Reports are distinct collections', () => {
   assert.match(read('reports/market-monitor-2026-10.html'), /class="signal-wordmark">Signal<span class="signal-mark">\.<\/span>/);
   const report = read('reports/market-monitor-2026-10.html');
   assert.match(report, /<meta name="description" content="Ignis Market Monitor: October 2026\. What moved in power, offshore wind and onshore renewables this month, and what is due next\.">/);
-  assert.match(report, /og:image" content="https:\/\/www\.ignisleadership\.com\/assets\/img\/market-monitor-2026-10-og\.png\?v=4"/);
+  assert.match(report, /og:image" content="https:\/\/connecting-energy\.com\/assets\/img\/market-monitor-2026-10-og\.png\?v=4"/);
   assert.doesNotMatch(report, /<img[^>]+market-monitor-2026-10-card/);
   assert.match(report, /<h1>Ignis Market Monitor: October 2026<\/h1>/);
   assert.match(report, /What moved in power, offshore wind and onshore renewables this month, and what is due next\./);
@@ -90,7 +90,7 @@ test('Insights and Reports are distinct collections', () => {
   assert.match(report, /commercial-decision-call">Get in touch</);
   assert.doesNotMatch(report, /Book a 30-minute call|Talk it through: 30 minutes/);
   assert.match(report, />contact page</);
-  assert.match(report, /<a href="https:\/\/www\.ignisleadership\.com\/insights">Get Signal<\/a>/);
+  assert.match(report, /<a href="https:\/\/connecting-energy\.com\/insights">Get Signal<\/a>/);
   assert.match(report, />read it on ignisleadership.com</);
   assert.match(report, /first 90 days after award/);
   assert.match(report, /mailto:yorik@ignisleadership.com/);
@@ -103,7 +103,7 @@ test('Research is one hub at /resources, with filters and cards in reading order
   assert.equal(existsSync(join(site, 'white-papers.html')), false);
   assert.match(hub, /<h1 id="research-title">Research<span class="signal-mark">\.<\/span><\/h1>/);
   assert.match(hub, /class="issue-page resources-page"/);
-  assert.match(hub, /rel="canonical" href="https:\/\/www\.ignisleadership\.com\/resources"/);
+  assert.match(hub, /rel="canonical" href="https:\/\/connecting-energy\.com\/resources"/);
   assert.match(hub, /Guides, white papers and reports for energy developers, from early stage development to financial close\./);
   const filters = hub.slice(hub.indexOf('class="res-filters"'), hub.indexOf('data-res-row'));
   assert.match(filters, /role="group" aria-label="Filter research"/);
@@ -139,16 +139,16 @@ test('Research is one hub at /resources, with filters and cards in reading order
   const ld = [...hub.matchAll(/<script type="application\/ld\+json">([^<]+)<\/script>/g)].map((m) => JSON.parse(m[1]));
   const collection = ld.find((item) => item['@type'] === 'CollectionPage');
   assert.deepEqual(collection.hasPart.map((part) => part['@id']), [
-    'https://www.ignisleadership.com/reports/market-monitor-2026-10#article',
-    'https://www.ignisleadership.com/resources/route-to-market#article',
-    'https://www.ignisleadership.com/resources/procurement#article',
-    'https://www.ignisleadership.com/resources/agentic-transformation-for-energy-developers#article',
+    'https://connecting-energy.com/reports/market-monitor-2026-10#article',
+    'https://connecting-energy.com/resources/route-to-market#article',
+    'https://connecting-energy.com/resources/procurement#article',
+    'https://connecting-energy.com/resources/agentic-transformation-for-energy-developers#article',
   ]);
   assert.deepEqual(collection.mainEntity.itemListElement.map((item) => [item.position, item.url, item.name]), [
-    [1, 'https://www.ignisleadership.com/reports/market-monitor-2026-10', 'Ignis Market Monitor: October 2026'],
-    [2, 'https://www.ignisleadership.com/resources/route-to-market', 'Route to Market for Energy Developers'],
-    [3, 'https://www.ignisleadership.com/resources/procurement', 'Procurement for Energy Developers'],
-    [4, 'https://www.ignisleadership.com/resources/agentic-transformation-for-energy-developers', 'Agentic Transformation for Energy Developers'],
+    [1, 'https://connecting-energy.com/reports/market-monitor-2026-10', 'Ignis Market Monitor: October 2026'],
+    [2, 'https://connecting-energy.com/resources/route-to-market', 'Route to Market for Energy Developers'],
+    [3, 'https://connecting-energy.com/resources/procurement', 'Procurement for Energy Developers'],
+    [4, 'https://connecting-energy.com/resources/agentic-transformation-for-energy-developers', 'Agentic Transformation for Energy Developers'],
   ]);
   assert.ok(ld.some((item) => item['@type'] === 'BreadcrumbList'));
   const css = read('assets/resource-cards.css');
@@ -228,12 +228,12 @@ test('Resources navigation and canonical routes point to the Research hub', () =
     assert.doesNotMatch(part, /href="\/(reports|white-papers|guides)"/);
   }
   const sitemap = read('sitemap.xml');
-  assert.match(sitemap, /<loc>https:\/\/www\.ignisleadership\.com\/resources<\/loc>/);
-  assert.match(sitemap, /<loc>https:\/\/www\.ignisleadership\.com\/resources\/agentic-transformation-for-energy-developers<\/loc>/);
-  assert.match(sitemap, /<loc>https:\/\/www\.ignisleadership\.com\/reports\/market-monitor-2026-10<\/loc>/);
-  assert.doesNotMatch(sitemap, /<loc>https:\/\/www\.ignisleadership\.com\/(reports|white-papers)<\/loc>/);
+  assert.match(sitemap, /<loc>https:\/\/connecting-energy\.com\/resources<\/loc>/);
+  assert.match(sitemap, /<loc>https:\/\/connecting-energy\.com\/resources\/agentic-transformation-for-energy-developers<\/loc>/);
+  assert.match(sitemap, /<loc>https:\/\/connecting-energy\.com\/reports\/market-monitor-2026-10<\/loc>/);
+  assert.doesNotMatch(sitemap, /<loc>https:\/\/connecting-energy\.com\/(reports|white-papers)<\/loc>/);
   const llms = read('llms.txt');
-  assert.match(llms, /\[Research\]\(https:\/\/www\.ignisleadership\.com\/resources\)/);
+  assert.match(llms, /\[Research\]\(https:\/\/connecting-energy\.com\/resources\)/);
   assert.match(llms, /resources\/agentic-transformation-for-energy-developers/);
   assert.doesNotMatch(llms, /ignisleadership\.com\/(white-papers|reports)\)/);
   const redirects = JSON.parse(read('vercel.json')).redirects;
@@ -270,7 +270,7 @@ test('the flagship guide page has a teaser, an email gate and an unticked Signal
   const points = page.slice(page.indexOf('class="guide-points"'), page.indexOf('</ul>'));
   const count = (points.match(/<li>/g) || []).length;
   assert.ok(count >= 4 && count <= 5, `${count} bullets`);
-  assert.match(page, /og:image" content="https:\/\/www\.ignisleadership\.com\/assets\/img\/og-agentic-transformation-guide\.png\?v=3"/);
+  assert.match(page, /og:image" content="https:\/\/connecting-energy\.com\/assets\/img\/og-agentic-transformation-guide\.png\?v=3"/);
   assert.ok(existsSync(join(site, 'assets/img/og-agentic-transformation-guide.png')));
   assert.doesNotMatch(page, /\/assets\/downloads\//);
   assert.match(page, /data-whitepaper-key="ignis-guide-agentic-transformation"/);

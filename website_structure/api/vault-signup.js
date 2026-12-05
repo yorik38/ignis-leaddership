@@ -60,9 +60,9 @@ function pageNameFor(leadSource) {
 }
 
 function fallbackUrlFor(leadSource, card) {
-  if (leadSource === "map_launch") return "https://www.ignisleadership.com/map";
-  if (card) return `https://www.ignisleadership.com/vault#${card}`;
-  return "https://www.ignisleadership.com/vault";
+  if (leadSource === "map_launch") return "https://connecting-energy.com/map";
+  if (card) return `https://connecting-energy.com/vault#${card}`;
+  return "https://connecting-energy.com/vault";
 }
 
 module.exports = async function vaultSignup(request, response) {

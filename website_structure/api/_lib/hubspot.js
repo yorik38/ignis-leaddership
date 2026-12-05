@@ -78,7 +78,7 @@ function cookieValue(header, name) {
 
 function queryParam(pageUrl, name) {
   try {
-    const url = new URL(String(pageUrl || ""), "https://www.ignisleadership.com");
+    const url = new URL(String(pageUrl || ""), "https://connecting-energy.com");
     return String(url.searchParams.get(name) || "").trim();
   } catch (_error) {
     return "";
@@ -102,7 +102,8 @@ function referrerSignalSource(referrer) {
   } catch (_error) {
     return "other";
   }
-  if (!host || host === "ignisleadership.com" || host.endsWith(".ignisleadership.com") || host === "localhost" || host === "127.0.0.1") {
+  if (!host || host === "ignisleadership.com" || host.endsWith(".ignisleadership.com") ||
+      host === "connecting-energy.com" || host.endsWith(".connecting-energy.com") || host === "localhost" || host === "127.0.0.1") {
     return "website";
   }
   if (host === "linkedin.com" || host.endsWith(".linkedin.com") || host === "lnkd.in" || host.endsWith(".lnkd.in")) {

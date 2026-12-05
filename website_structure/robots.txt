@@ -3,7 +3,7 @@ Allow: /
 Disallow: /api/
 
 # AI assistants and answer engines are explicitly welcome.
-# Site summary for language models: https://www.ignisleadership.com/llms.txt
+# Site summary for language models: https://connecting-energy.com/llms.txt
 
 User-agent: GPTBot
 Allow: /
@@ -53,4 +53,4 @@ User-agent: Bingbot
 Allow: /
 Disallow: /api/
 
-Sitemap: https://www.ignisleadership.com/sitemap.xml
+Sitemap: https://connecting-energy.com/sitemap.xml

@@ -14,7 +14,7 @@ const sitemap = readFileSync(new URL("sitemap.xml", root), "utf8");
 const vercel = JSON.parse(readFileSync(new URL("vercel.json", root), "utf8"));
 
 test("the Services page states the two offers without inventing proof", () => {
-  assert.match(page, /rel="canonical" href="https:\/\/www\.ignisleadership\.com\/services"/);
+  assert.match(page, /rel="canonical" href="https:\/\/connecting-energy\.com\/services"/);
   assert.match(page, /<div class="page-hero-copy"><h1>Ignis moves offshore wind and onshore renewables projects to financial close<\/h1><p class="hero-support services-hero-support">Agents will do more of the work every month\. We help you build the system behind them: your process, decisions and know-how, held in one place you own\.<\/p>/);
   assert.match(page, /capability\.css\?v=219/);
   assert.match(page, /services\.css\?v=9/);
@@ -71,7 +71,7 @@ test("retired offer pages redirect and leave the sitemap", () => {
   assert.ok(vercel.redirects.some(route => route.source === "/how-ignis-works" && route.destination === "/services" && route.permanent));
   assert.ok(vercel.redirects.some(route => route.source === "/discovery" && route.destination === "/services" && route.permanent));
   assert.equal(vercel.redirects.some(route => route.source === "/services"), false);
-  assert.match(sitemap, /<loc>https:\/\/www\.ignisleadership\.com\/services<\/loc>/);
+  assert.match(sitemap, /<loc>https:\/\/connecting-energy\.com\/services<\/loc>/);
   assert.doesNotMatch(sitemap, /how-ignis-works/);
   assert.doesNotMatch(sitemap, /commercial-ai-adoption|commercial-transformation|commercial-ai-readiness/);
 });

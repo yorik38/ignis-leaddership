@@ -22,6 +22,14 @@
   },
   "redirects": [
     {
+      "source": "/:path*",
+      "has": [
+        { "type": "host", "value": "(?:www\\.)?ignisleadership\\.com" }
+      ],
+      "destination": "https://connecting-energy.com/:path*",
+      "permanent": true
+    },
+    {
       "source": "/ai-score",
       "destination": "/services",
       "permanent": true

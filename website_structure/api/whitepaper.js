@@ -239,7 +239,7 @@ async function whitepaper(request, response) {
     request,
     body,
     paper.pageName,
-    `https://www.ignisleadership.com/resources/${resource}`
+    `https://connecting-energy.com/resources/${resource}`
   );
   const fields = downloadFields(body, paper.submissionResource || resource, paper.contentSource, context.pageUri);
 

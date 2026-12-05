@@ -103,7 +103,7 @@ module.exports = async function guest(request, response) {
   const parts = fullName.split(" ");
   const firstname = parts.shift() || "";
   const lastname = parts.join(" ");
-  const context = contextFor(request, body, "Connecting Energy podcast: be a guest", "https://www.ignisleadership.com/#guest");
+  const context = contextFor(request, body, "Connecting Energy podcast: be a guest", "https://connecting-energy.com/#guest");
 
   try {
     await submitWithFallback(formId, {

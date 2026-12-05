@@ -54,7 +54,7 @@ module.exports = async function readinessHandler(req, res) {
 
   const forwardedFor = String(req.headers["x-forwarded-for"] || "").split(",")[0].trim();
   const context = {
-    pageUri: String(body.page_url || "https://www.ignisleadership.com/commercial-ai-readiness").slice(0, 500),
+    pageUri: String(body.page_url || "https://connecting-energy.com/commercial-ai-readiness").slice(0, 500),
     pageName: "Commercial AI Readiness Check"
   };
   const hutk = cookieValue(req.headers.cookie, "hubspotutk");

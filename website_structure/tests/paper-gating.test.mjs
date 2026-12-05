@@ -332,7 +332,7 @@ test("download PDFs revalidate, and only the guide PDF is noindex", () => {
 
 test("llms.txt points at the paper pages and not their PDFs", () => {
   const llms = readFileSync(join(root, "llms.txt"), "utf8");
-  const brochure = "- [Governed agentic system brochure](https://www.ignisleadership.com/assets/downloads/ignis-governed-agentic-system-brochure.pdf): a free, ungated overview of how people, agents, knowledge and controls work together across bids and tenders.";
+  const brochure = "- [Governed agentic system brochure](https://connecting-energy.com/assets/downloads/ignis-governed-agentic-system-brochure.pdf): a free, ungated overview of how people, agents, knowledge and controls work together across bids and tenders.";
   assert.ok(llms.includes(brochure));
   for (const name of [
     "ignis-guide-agentic-transformation-for-energy-developers.pdf",
@@ -350,7 +350,7 @@ test("llms.txt points at the paper pages and not their PDFs", () => {
   assert.match(llms, /\/resources\/agentic-transformation-for-energy-developers\)/);
   const vercel = JSON.parse(readFileSync(join(root, "vercel.json"), "utf8"));
   const redirectSources = new Set(vercel.redirects.map((rule) => rule.source));
-  const urls = [...llms.matchAll(/https:\/\/www\.ignisleadership\.com[^)\s]*/g)].map((match) => match[0]);
+  const urls = [...llms.matchAll(/https:\/\/connecting-energy\.com[^)\s]*/g)].map((match) => match[0]);
   assert.ok(urls.length >= 10);
   for (const url of urls) {
     const path = new URL(url).pathname;

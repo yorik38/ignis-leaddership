@@ -22,7 +22,7 @@ test('Connecting Energy homepage runs hero, follow strip, podcast card, value bl
   assert.match(home, /class="ce-value-grid"/);
   for (const label of ['Latest long reads', 'GB Energy App', 'The vault', 'Latest news']) assert.ok(home.includes(label), label);
   assert.match(home, /href="\/map"/);
-  assert.match(home, /class="ce-card ce-side-card ce-link-card" href="https:\/\/uk-energy-app\.ignisleadership\.com\/">\s*<div>\s*<h3>GB Energy App<\/h3>/);
+  assert.match(home, /class="ce-card ce-side-card ce-link-card" href="https:\/\/app\.connecting-energy\.com\/">\s*<div>\s*<h3>GB Energy App<\/h3>/);
   assert.match(home, /href="\/vault"/);
 });
 
@@ -72,7 +72,7 @@ test('map page describes the free GB Energy App and links to the live app', () =
   const map = read('map.html');
   assert.match(map, /<h1 id="map-title">GB Energy App<\/h1>/);
   assert.match(map, /free web app to bring data on power generation, the grid and demand into one place/);
-  assert.match(map, /href="https:\/\/uk-energy-app\.ignisleadership\.com\/">Explore the app<\/a>/);
+  assert.match(map, /href="https:\/\/app\.connecting-energy\.com\/">Explore the app<\/a>/);
   assert.doesNotMatch(map, /data-ce-signup="map_launch"|Get notified at launch/);
   assert.match(map, /href="\/vault"[^>]*>[\s\S]*See the map cards/);
   assert.doesNotMatch(map, /ce-back|class="ce-status"|Back to home/);

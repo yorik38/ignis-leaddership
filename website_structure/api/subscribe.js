@@ -47,7 +47,7 @@ module.exports = async function subscribe(request, response) {
     return send(response, 422, {ok: false, error: WORK_EMAIL_ERROR});
   }
 
-  const context = contextFor(request, body, "Signal newsletter signup", "https://www.ignisleadership.com/insights");
+  const context = contextFor(request, body, "Signal newsletter signup", "https://connecting-energy.com/insights");
   const fields = buildSignalFields({
     email,
     firstname,
