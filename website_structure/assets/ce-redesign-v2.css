@@ -493,6 +493,9 @@ a.ce-listen-logo:hover{transform:translateY(-1px);box-shadow:0 4px 12px rgba(16,
 .ce-listen-light .ce-listen-item{border-color:var(--ce-line);color:var(--ce-ink);background:#fff}
 .ce-listen-light a.ce-listen-item:hover{border-color:var(--ce-ink)}
 .ce-listen-light .ce-listen-item .ce-icon{fill:currentColor}
+.ce-listen-unlinked{border-style:dashed}
+.ce-listen-logo.ce-listen-spotify .ce-icon,.ce-listen-item.ce-listen-spotify .ce-icon{fill:#1ED760}
+.ce-listen-logo.ce-listen-apple .ce-icon,.ce-listen-item.ce-listen-apple .ce-icon{fill:#9933CC}
 @media (max-width:860px){
   .ce-podcast-layout{grid-template-columns:1fr;gap:2.25rem}
   .ce-podcast-layout .ce-podcast-card{max-width:34rem}

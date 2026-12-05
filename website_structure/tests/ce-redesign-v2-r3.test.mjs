@@ -9,10 +9,12 @@ const read = (name) => readFileSync(join(site, name), 'utf8');
 const pages = ['index.html', 'podcast.html', 'articles.html', 'vault.html', 'map.html', 'work-with-me.html', 'contact.html'];
 const css = read('assets/ce-redesign-v2.css');
 
-test('hero links to the YouTube channel without launch placeholders', () => {
+test('hero displays all three podcast logos and links to YouTube', () => {
   const home = read('index.html');
   const listen = home.slice(home.indexOf('<ul class="ce-listen-logos">'), home.indexOf('</ul>', home.indexOf('<ul class="ce-listen-logos">')));
   assert.match(listen, /ce-listen-logo-youtube" href="https:\/\/www\.youtube\.com\/@ConnectingEnergyPodcast"/);
+  assert.match(listen, /<span class="ce-listen-logo ce-listen-unlinked ce-listen-spotify" role="img" aria-label="Spotify"/);
+  assert.match(listen, /<span class="ce-listen-logo ce-listen-unlinked ce-listen-apple" role="img" aria-label="Apple Podcasts"/);
   assert.doesNotMatch(listen, /coming soon|launching soon/i);
   assert.match(css, /\.ce-listen-logo-youtube \.ce-icon\{fill:#FF0000\}/);
 });
