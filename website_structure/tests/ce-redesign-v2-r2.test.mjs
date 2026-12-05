@@ -28,7 +28,7 @@ test('header and menu use the horizontal Connecting Energy logo', () => {
   }
 });
 
-test('menu includes the UK Energy App and Get in touch remains the secondary button', () => {
+test('menu includes the GB Energy App and Get in touch remains the secondary button', () => {
   for (const page of pages) {
     const nav = overlayNav(read(page));
     const hrefs = [...nav.matchAll(/href="([^"]+)"/g)].map((m) => m[1]);
@@ -36,7 +36,7 @@ test('menu includes the UK Energy App and Get in touch remains the secondary but
     assert.match(nav, />Podcast</);
     assert.match(nav, />Articles</);
     assert.match(nav, />Vault</);
-    assert.match(nav, />UK Energy App</);
+    assert.match(nav, />GB Energy App</);
     assert.match(nav, />Work with me</);
     assert.match(nav, /class="ce-overlay-contact ce-overlay-btn" href="\/contact"(?: aria-current="page")?>Get in touch</);
   }
