@@ -349,7 +349,10 @@ test("llms.txt points at the paper pages and not their PDFs", () => {
   assert.match(llms, /\/reports\/market-monitor-2026-10\)/);
   assert.match(llms, /\/resources\/agentic-transformation-for-energy-developers\)/);
   const vercel = JSON.parse(readFileSync(join(root, "vercel.json"), "utf8"));
-  const redirectSources = new Set(vercel.redirects.map((rule) => rule.source));
+  const redirectSources = new Set(vercel.redirects
+    .filter((rule) => (rule.has || []).every((condition) =>
+      condition.type !== "host" || new RegExp(`^(?:${condition.value})$`).test("connecting-energy.com")))
+    .map((rule) => rule.source));
   const urls = [...llms.matchAll(/https:\/\/connecting-energy\.com[^)\s]*/g)].map((match) => match[0]);
   assert.ok(urls.length >= 10);
   for (const url of urls) {
