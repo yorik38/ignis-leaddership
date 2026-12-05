@@ -305,6 +305,7 @@ a.ce-listen-item:hover{border-color:#fff}
 .ce-map-figure{width:min(100%,430px);justify-self:center;margin:0;border:1px solid var(--ce-line);border-radius:var(--ce-radius);overflow:hidden;background:var(--ce-surface)}
 .ce-map-figure img{display:block;width:100%;height:auto}
 .ce-map-figure figcaption{padding:.8rem 1.1rem;border-top:1px solid var(--ce-line);color:var(--ce-muted);font-size:.8rem;background:#fff}
+.ce-map-figure figcaption a{color:var(--ce-ink);font-weight:600;text-underline-offset:.15em}
 
 @media (max-width:960px){
   .ce-value-grid{grid-template-columns:1fr;grid-template-rows:auto}
