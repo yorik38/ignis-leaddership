@@ -45,7 +45,8 @@ test('homepage podcast section: compact card left, about text and listen links r
   assert.match(sec.replace(/<[^>]+>/g, ""), /Making the transition work faster, together!/);
   assert.doesNotMatch(sec, /ce-podcast-host|Host, Connecting Energy/);
   assert.match(sec, /How do we make the transition work faster when the whole energy system has to move together\?/);
-  assert.match(sec, /people working across generation, the grid and demand/);
+  assert.match(sec, /affordability, security of supply and sustainability/);
+  assert.match(sec, /they are different sides of the same coin/);
   assert.match(sec, /<div class="ce-listen ce-listen-light">/);
   assert.doesNotMatch(read('podcast.html'), /ce-podcast-host|Host, Connecting Energy|ce-listen-host/);
 });
