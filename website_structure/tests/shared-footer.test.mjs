@@ -6,6 +6,7 @@ import {fileURLToPath} from "node:url";
 
 const root = new URL("../", import.meta.url);
 const footer = readFileSync(new URL("partials/site-footer.html", root), "utf8").trim();
+const currentFooter = readFileSync(new URL("articles.html", root), "utf8").match(/<footer class="ce-footer">[\s\S]*?<\/footer>/)[0];
 const chrome = readFileSync(new URL("assets/site-chrome.css", root), "utf8");
 
 function htmlFiles(dir) {
@@ -42,9 +43,11 @@ test("all rendered pages use the same footer and updated shared stylesheet", () 
   for (const file of files) {
     const html = readFileSync(file, "utf8");
     const rendered = html.match(/<footer class="site-footer">[\s\S]*?<\/footer>/)?.[0];
-    if (!rendered) continue;
+    const current = html.match(/<footer class="ce-footer">[\s\S]*?<\/footer>/)?.[0];
+    if (!rendered && !current) continue;
     count++;
-    assert.equal(rendered, footer, `Footer mismatch: ${file}`);
+    if (rendered) assert.equal(rendered, footer, `Footer mismatch: ${file}`);
+    if (current) assert.equal(current, currentFooter, `Current footer mismatch: ${file}`);
     assert.match(html, /\/assets\/site-chrome\.css\?v=54/, `Old shared CSS key: ${file}`);
   }
   assert.ok(count >= 19, `Expected shared footer across rendered pages; found ${count}`);
@@ -57,7 +60,9 @@ test("every page ends with the homepage call, the shared signup, then the shared
   let count = 0;
   for (const file of files) {
     const html = readFileSync(file, "utf8");
-    if (!html.includes('<footer class="site-footer">')) continue;
+    const hasOldFooter = html.includes('<footer class="site-footer">');
+    const articleWithCurrentFooter = file.includes("/insights/") && html.includes('<footer class="ce-footer">');
+    if (!hasOldFooter && !articleWithCurrentFooter) continue;
     count++;
     const isHome = file.endsWith("/index.html");
     const callTitle = 'id="close-call-title">Need a trusted adviser on your next big move?';
@@ -68,7 +73,7 @@ test("every page ends with the homepage call, the shared signup, then the shared
       ? 'class="button button-teal" href="https://calendly.com/yorik-tisseau-tmff/commercial-decision-call" data-calendly-link>Talk it through'
       : 'class="button button-teal" href="/contact">Talk it through';
     const book = html.indexOf(bookLabel, call);
-    const footer = html.indexOf('<footer class="site-footer">');
+    const footer = Math.max(html.indexOf('<footer class="site-footer">'), html.indexOf('<footer class="ce-footer">'));
     assert.equal(html.split('id="close-call-title"').length - 1, 1, `CTA count: ${file}`);
     if (file.endsWith("resources/agentic-transformation-for-energy-developers.html")) {
       assert.equal(html.split('class="signal-signup-form"').length - 1, 0, `Guide keeps only the gate opt-in: ${file}`);
