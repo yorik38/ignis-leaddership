@@ -70,7 +70,9 @@ test('vault page offers 17 cards, including one MP4, with downloads on disk', ()
 test('map page describes the free GB Energy App and links to the live app', () => {
   const map = read('map.html');
   assert.match(map, /<h1 id="map-title">GB Energy App<\/h1>/);
-  assert.match(map, /data and analysis on generation, the grid and demand\. The map and reports are free to use/);
+  assert.match(map, /gathering data on generation, the grid and demand because I needed it to understand the system better myself/);
+  assert.match(map, /The map and reports are free to use/);
+  assert.match(map, /download an image of the map view you’ve configured, using the Share map button/);
   assert.match(map, /href="https:\/\/app\.connecting-energy\.com\/">Explore the app<\/a>/);
   assert.doesNotMatch(map, /data-ce-signup="map_launch"|Get notified at launch/);
   assert.match(map, /href="\/vault"[^>]*>[\s\S]*See the map cards/);
