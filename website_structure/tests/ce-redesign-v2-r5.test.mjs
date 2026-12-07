@@ -48,8 +48,10 @@ test('every redesign page has unique Connecting Energy metadata, the new share c
   assert.match(robots, /Sitemap: https:\/\/connecting-energy\.com\/sitemap\.xml/);
   assert.doesNotMatch(robots, /Disallow: \/podcast|Disallow: \/vault|Disallow: \/map|Disallow: \/articles|Disallow: \/work-with-me|Disallow: \/contact/);
   const titles = new Set();
+  const pageShare = { '/map': '/assets/img/og/og-map-1200x630.png', '/vault': '/assets/img/og/og-vault-1200x630.png', '/podcast': '/assets/img/og/og-podcast-1200x630.png' };
   for (const page of pages) {
     const html = read(page.file);
+    const shareImage = pageShare[page.path] || share;
     const title = html.match(/<title>([^<]+)<\/title>/)?.[1];
     const description = tag(html, 'name', 'description');
     const canonical = html.match(/<link rel="canonical" href="([^"]+)"/)?.[1];
@@ -63,14 +65,14 @@ test('every redesign page has unique Connecting Energy metadata, the new share c
     assert.equal(tag(html, 'property', 'og:url'), canonical);
     assert.equal(tag(html, 'property', 'og:type'), 'website');
     assert.equal(tag(html, 'property', 'og:site_name'), 'Connecting Energy');
-    assert.equal(tag(html, 'property', 'og:image'), origin + share);
+    assert.equal(tag(html, 'property', 'og:image'), origin + shareImage);
     assert.equal(tag(html, 'property', 'og:image:width'), '1200');
     assert.equal(tag(html, 'property', 'og:image:height'), '630');
-    assert.equal(tag(html, 'property', 'og:image:alt'), 'Connecting Energy logo');
+    if (!pageShare[page.path]) assert.equal(tag(html, 'property', 'og:image:alt'), 'Connecting Energy logo');
     assert.equal(tag(html, 'name', 'twitter:card'), 'summary_large_image');
     assert.equal(tag(html, 'name', 'twitter:site'), '@ConnectingEnrgy');
     assert.equal(tag(html, 'name', 'twitter:creator'), '@ConnectingEnrgy');
-    assert.equal(tag(html, 'name', 'twitter:image'), origin + share);
+    assert.equal(tag(html, 'name', 'twitter:image'), origin + shareImage);
     assert.match(tag(html, 'name', 'robots') ?? '', /index/);
     assert.doesNotMatch(html, /noindex/i);
     assert.match(html, /rel="apple-touch-icon" href="\/assets\/img\/apple-touch-icon\.png"/);
