@@ -455,11 +455,14 @@ a.ce-listen-logo:hover{border-color:var(--ce-ink);background:var(--ce-surface)}
 .ce-listen-logo-youtube .ce-icon{fill:#FF0000}
 a.ce-listen-logo:hover{transform:translateY(-1px);box-shadow:0 4px 12px rgba(16,22,30,.08)}
 
-/* 4. Follow strip: same pills, brand-colour icons */
-.ce-brand-substack .ce-icon{fill:#FF6719}
-.ce-brand-linkedin .ce-icon{fill:#0A66C2}
+/* Brand colours for platform links and share buttons */
+.ce-brand-substack .ce-icon,
+.ce-listen-light [href="https://connectingenergy.substack.com"] .ce-icon{fill:#FF6719}
+.ce-brand-linkedin .ce-icon,
+[data-share="linkedin"] .share-icon{color:#0A66C2;fill:currentColor}
 .ce-brand-x .ce-icon{fill:#000}
-.ce-brand-youtube .ce-icon{fill:#FF0000}
+.ce-brand-youtube .ce-icon,
+.ce-listen-light [href^="https://www.youtube.com/"] .ce-icon{fill:#FF0000}
 .ce-brand-instagram .ce-icon{fill:#D62976}
 .ce-brand-spotify .ce-icon{fill:#1ED760}
 .ce-brand-apple .ce-icon{fill:#9933CC}
@@ -482,10 +485,9 @@ a.ce-listen-logo:hover{transform:translateY(-1px);box-shadow:0 4px 12px rgba(16,
 .ce-listen-light .ce-listen-list{justify-content:flex-start;flex-wrap:wrap}
 .ce-listen-light .ce-listen-item{border-color:var(--ce-line);color:var(--ce-ink);background:#fff}
 .ce-listen-light a.ce-listen-item:hover{border-color:var(--ce-ink)}
-.ce-listen-light .ce-listen-item .ce-icon{fill:currentColor}
 .ce-listen-unlinked{border-style:dashed}
-.ce-listen-logo.ce-listen-spotify .ce-icon,.ce-listen-item.ce-listen-spotify .ce-icon{fill:#1ED760}
-.ce-listen-logo.ce-listen-apple .ce-icon,.ce-listen-item.ce-listen-apple .ce-icon{fill:#9933CC}
+.ce-listen-logo.ce-listen-spotify .ce-icon,.ce-listen-light .ce-listen-spotify .ce-icon{fill:#1ED760}
+.ce-listen-logo.ce-listen-apple .ce-icon,.ce-listen-light .ce-listen-apple .ce-icon{fill:#9933CC}
 @media (max-width:860px){
   .ce-podcast-layout{grid-template-columns:1fr;gap:2.25rem}
   .ce-podcast-layout .ce-podcast-card{max-width:34rem}
