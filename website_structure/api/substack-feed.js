@@ -3,6 +3,16 @@
 const FEED_URL = "https://connectingenergy.substack.com/feed";
 const MIN_WORDS = 1000;
 const MAX_ITEMS = 6;
+const LOCAL_LONG_READS = [
+  {
+    title: "What does a truly flexible energy system look like?",
+    url: "https://connecting-energy.com/insights/what-does-a-truly-flexible-energy-system-look-like",
+    summary: "Beyond batteries, baseload and our dependence on gas: building an energy system that works for society.",
+    date: "2026-12-06T00:00:00.000Z",
+    image: ""
+  }
+];
+
 
 function decodeEntities(text) {
   return String(text || "")
@@ -113,7 +123,9 @@ async function substackFeed(request, response) {
     const items = kind === "all"
       ? parseFeed(await upstream.text(), {minWords: 0, limit: 12})
       : parseFeed(await upstream.text());
-    return send(response, 200, {ok: true, items}, "public, max-age=0, s-maxage=3600, stale-while-revalidate=86400");
+    const merged = [...LOCAL_LONG_READS, ...items].sort((a, b) => String(b.date).localeCompare(String(a.date)));
+    const limit = kind === "all" ? 12 : MAX_ITEMS;
+    return send(response, 200, {ok: true, items: merged.slice(0, limit)}, "public, max-age=0, s-maxage=3600, stale-while-revalidate=86400");
   } catch (error) {
     console.error("Substack feed error", error && error.message);
     return send(response, 502, {ok: false, items: []}, "public, max-age=0, s-maxage=300");
