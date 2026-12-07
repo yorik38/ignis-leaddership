@@ -33,7 +33,7 @@ test("Signal Issue 1 ends with continue reading, the call, then the shared signu
     'href="/insights/who-powers-the-next-data-centre"',
     'id="close-call-title">Need a trusted adviser on your next big move?',
     'class="button button-teal" href="/contact">Talk it through',
-    '<footer class="site-footer">'
+    '<footer class="ce-footer">'
   ]);
   assert.equal((issue.match(/class="continue-card"/g) || []).length, 3);
   assert.match(issue, /I'm especially glad to start Signal with AO10\./);
@@ -87,7 +87,7 @@ test("Signal Issue 2 publishes the approved Gate 2 article", () => {
     'href="/insights/who-powers-the-next-data-centre"',
     'id="close-call-title">Need a trusted adviser on your next big move?',
     'class="button button-teal" href="/contact">Talk it through',
-    '<footer class="site-footer">'
+    '<footer class="ce-footer">'
   ]);
   const reading = gate.slice(gate.indexOf('class="continue-reading"'), gate.indexOf('class="band band-dark close-call"'));
   assert.equal((reading.match(/class="continue-card"/g) || []).length, 3);
@@ -195,7 +195,7 @@ test("Signal Issue 4 publishes the approved AR9 article", () => {
     'href="/insights/what-gate-2-is-really-about"',
     'id="close-call-title">Need a trusted adviser on your next big move?',
     'class="button button-teal" href="/contact">Talk it through',
-    '<footer class="site-footer">'
+    '<footer class="ce-footer">'
   ]);
   assert.equal((issue.match(/class="continue-card"/g) || []).length, 3);
   const cover = readFileSync(new URL("assets/img/signal-4-pause-before-ar9.png", root));
@@ -241,7 +241,7 @@ test("Signal Issue 5 publishes the approved grid article", () => {
     'href="/insights/what-gate-2-is-really-about"',
     'id="close-call-title">Need a trusted adviser on your next big move?',
     'class="button button-teal" href="/contact">Talk it through',
-    '<footer class="site-footer">'
+    '<footer class="ce-footer">'
   ]);
   assert.equal((issue.match(/class="continue-card"/g) || []).length, 3);
   const cover = readFileSync(new URL("assets/img/signal-5-cover.png", root));
