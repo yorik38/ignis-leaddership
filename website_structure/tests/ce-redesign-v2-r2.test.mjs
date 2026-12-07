@@ -56,8 +56,9 @@ test('hero drops the eyebrow, shows the logo beside the copy and lists where to 
   assert.match(listen, /Follow the podcast on/);
   assert.match(listen, /<a class="ce-listen-logo[^"]*" href="https:\/\/www\.youtube\.com\/@ConnectingEnergyPodcast"/);
   assert.doesNotMatch(listen, /coming soon|launching soon/i);
-  assert.equal((listen.match(/<a class="ce-listen-logo /g) || []).length, 1, 'YouTube is the active link');
-  assert.doesNotMatch(listen, /spotify\.com|podcasts\.apple\.com/);
+  assert.equal((listen.match(/<a class="ce-listen-logo /g) || []).length, 3, 'all three platforms are linked');
+  assert.match(listen, /href="https:\/\/open\.spotify\.com\/embed\/show\/18I4TQdVF2LiZjsyaVVILN"/);
+  assert.match(listen, /href="https:\/\/podcasts\.apple\.com\/gb\/podcast\/connecting-energy\/id6844244317"/);
 });
 
 test('the podcast guest invitation opens a prefilled email from either page', () => {
