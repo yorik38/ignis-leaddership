@@ -17,6 +17,15 @@ const LOCAL_ARTICLES = [
     longRead: true
   },
   {
+    title: "Who captures the value in Britain’s batteries?",
+    url: "https://connecting-energy.com/insights/who-captures-the-value-in-britains",
+    summary: "On two-thirds of the operating fleet, the company that trades the power does not own the battery. Here is who holds the contracts, and what that means for who keeps the upside.",
+    date: "2026-12-03T00:00:00.000Z",
+    image: "",
+    substackSlugs: ["who-captures-the-value-in-britains"],
+    longRead: true
+  },
+  {
     title: "UK electricity cost breakdown: how the cost is moving, and how we can do better",
     url: "https://connecting-energy.com/insights/uk-electricity-cost-breakdown-how",
     summary: "What every £1 pays for, why gas still sets the price, and the four levers that can bring it down: build, build faster, use less, and run what we have more cleverly.",
