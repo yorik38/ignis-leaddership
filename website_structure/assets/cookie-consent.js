@@ -10,9 +10,9 @@
 })(typeof globalThis !== "undefined" ? globalThis : this, function () {
   var CONSENT_NAME = "ignis_cookie_consent";
   var CONSENT_DAYS = 180;
-  var GA4_ID = "G-F5LV9CKKTS";
+  var GA4_ID = "G-08D7N7C1NX";
   var HUBSPOT_SRC = "https://js-eu1.hs-scripts.com/149324702.js";
-  var TRACKING_COOKIES = ["__hstc", "hubspotutk", "__hssc", "__hssrc", "_ga", "_ga_F5LV9CKKTS"];
+  var TRACKING_COOKIES = ["__hstc", "hubspotutk", "__hssc", "__hssrc", "_ga", "_ga_" + GA4_ID.slice(2), "_ga_F5LV9CKKTS"];
   var EXPIRED = "Thu, 01 Jan 1970 00:00:00 GMT";
   var BANNER_HTML = '<div class="cookie-inner"><p class="cookie-text">We use a small number of cookies to understand how this site is used. Essential cookies are always on; analytics cookies only run if you accept. See our <a href="/privacy">Privacy Policy</a> for details.</p><div class="cookie-actions"><button class="cookie-btn decline" id="cookie-decline" type="button">Reject non-essential</button><button class="cookie-btn accept" id="cookie-accept" type="button">Accept</button></div></div>';
 
@@ -25,6 +25,7 @@
     var host = String(hostname || "");
     var domains = [];
     if (host) domains.push(host);
+    if (host.endsWith(".connecting-energy.com")) domains.push(".connecting-energy.com");
     if (domains.indexOf(".ignisleadership.com") === -1) domains.push(".ignisleadership.com");
     var directives = [];
     TRACKING_COOKIES.forEach(function (name) {

@@ -67,7 +67,7 @@ test('signup modal gates Vault downloads without opening on page load', () => {
   assert.match(client, /a\.ce-download/);
   assert.doesNotMatch(client, /open\(\{source: "vault_download"\}\);\s*$/m);
   const vault = read('vault.html');
-  assert.match(vault, /ce-signup\.js\?v=1/);
+  assert.match(vault, /ce-signup\.js\?v=\d+/);
   assert.doesNotMatch(vault, /watchForEngagement/);
 });
 

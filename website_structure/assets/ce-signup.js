@@ -58,10 +58,8 @@
 
   function followLinks() {
     return [
-      {href: "https://connectingenergy.substack.com/subscribe", label: "Substack"},
-      {href: "https://www.youtube.com/@ConnectingEnergyPodcast", label: "YouTube"},
-      {href: "/podcast", label: "The podcast"},
-      {href: "https://www.linkedin.com/in/yorik-tisseau/", label: "LinkedIn"}
+      {href: "/podcast", label: "Explore the Connecting Energy podcast"},
+      {href: "https://www.youtube.com/@ConnectingEnergyPodcast", label: "Subscribe on YouTube"}
     ];
   }
 
@@ -95,10 +93,11 @@
           '</form>' +
         '</div>' +
         '<div data-signup-thanks hidden>' +
-          '<h2 id="ce-signup-thanks-title">You\'re on the list.</h2>' +
-          '<p>Thanks. Here is where to follow Connecting Energy in the meantime.</p>' +
+          '<h2 id="ce-signup-thanks-title" tabindex="-1">Thanks for signing up</h2>' +
+          '<p id="ce-signup-thanks-body"></p>' +
           '<ul class="ce-signup-follow" data-signup-follow></ul>' +
-          '<div class="ce-signup-actions"><button type="button" class="ce-btn" data-signup-done>Close</button></div>' +
+          '<p>Look for Spotify and Apple Podcasts links on the podcast page as they become available.</p>' +
+          '<p class="ce-signup-actions"><button type="button" class="ce-btn" data-signup-done>Done</button></p>' +
         '</div>' +
       '</div>';
     var list = dialog.querySelector("[data-signup-follow]");
@@ -126,21 +125,30 @@
     if (dialog && dialog.open) dialog.close();
   }
 
-  function showThanks() {
+  function showThanks(source) {
     var dialog = ensureDialog();
+    dialog.setAttribute("aria-labelledby", "ce-signup-thanks-title");
+    dialog.setAttribute("aria-describedby", "ce-signup-thanks-body");
+    dialog.querySelector("#ce-signup-thanks-body").textContent = source === "vault_download"
+      ? "Your download is starting. You can also follow the Connecting Energy podcast."
+      : "Follow the Connecting Energy podcast for conversations on generation, grid and demand.";
     dialog.querySelector("[data-signup-form-state]").hidden = true;
     dialog.querySelector("[data-signup-thanks]").hidden = false;
-    var done = dialog.querySelector("[data-signup-done]");
-    if (done && done.focus) done.focus();
+    if (!dialog.open) dialog.showModal();
+    dialog.querySelector("#ce-signup-thanks-title").focus();
   }
 
   function showForm(options) {
     var dialog = ensureDialog();
+    dialog.setAttribute("aria-labelledby", "ce-signup-title");
+    dialog.setAttribute("aria-describedby", "ce-signup-body");
     var source = options && options.source ? options.source : "vault_download";
     var copy = COPY[source] || COPY.vault_download;
     dialog.querySelector("#ce-signup-title").textContent = options.heading || copy.heading;
     dialog.querySelector("#ce-signup-body").textContent = options.body || copy.body;
-    dialog.querySelector("[data-signup-submit]").textContent = options.submitLabel || copy.submit;
+    var submit = dialog.querySelector("[data-signup-submit]");
+    submit.textContent = options.submitLabel || copy.submit;
+    submit.disabled = false;
     dialog.querySelector("[name=source]").value = source;
     dialog.querySelector("[name=card]").value = options.card || "";
     dialog.querySelector("[name=page_url]").value = root.location ? root.location.href : "";
@@ -162,9 +170,7 @@
     pendingSuccess = typeof options.onSuccess === "function" ? options.onSuccess : null;
     if (hasSignedUp()) {
       if (source === "map_launch") {
-        var dialog = ensureDialog();
-        if (dialog && !dialog.open) dialog.showModal();
-        showThanks();
+        showThanks(source);
       }
       if (pendingSuccess) {
         var done = pendingSuccess;
@@ -179,14 +185,17 @@
   function onSubmit(event) {
     event.preventDefault();
     var form = event.currentTarget;
-    if (!form.reportValidity()) return;
     var err = form.querySelector("[data-signup-error]");
     var button = form.querySelector("[data-signup-submit]");
+    if (button.disabled || !form.reportValidity()) return;
     var label = button ? button.textContent : "Continue";
     if (err) { err.hidden = true; err.textContent = ""; }
     if (button) { button.disabled = true; button.textContent = "Sending\u2026"; }
     var payload = {};
     new FormData(form).forEach(function (value, key) { payload[key] = value; });
+    function isCurrentSubmission() {
+      return form.querySelector("[name=form_started_at]").value === payload.form_started_at;
+    }
     var hutk = document.cookie.match(/(?:^|; )hubspotutk=([^;]*)/);
     if (hutk) payload.hutk = decodeURIComponent(hutk[1]);
     var wait = root.ignisFormDelay ? root.ignisFormDelay(form) : Promise.resolve();
@@ -201,6 +210,7 @@
         return {status: res.status, data: data};
       });
     }).then(function (res) {
+      if (!isCurrentSubmission()) return;
       var source = payload.source || "vault_download";
       var apiFailed = !(res.status === 200 && res.data && res.data.ok);
       if (apiFailed) {
@@ -216,16 +226,20 @@
         if (button) { button.disabled = false; button.textContent = label; }
         return;
       }
-      rememberSignup();
+      if (!apiFailed) rememberSignup();
       var done = pendingSuccess;
       pendingSuccess = null;
-      if (source === "map_launch") {
-        showThanks();
-      } else {
+      var dialog = form.closest("dialog");
+      if (!apiFailed && dialog.open) {
+        showThanks(source);
+      } else if (apiFailed) {
         closeDialog();
       }
+      button.disabled = false;
+      button.textContent = label;
       if (done) done();
     }).catch(function (error) {
+      if (!isCurrentSubmission()) return;
       console.error("Connecting Energy signup failed", error);
       var source = form.querySelector("[name=source]");
       source = source ? source.value : "vault_download";
@@ -237,9 +251,10 @@
         if (button) { button.disabled = false; button.textContent = label; }
         return;
       }
-      rememberSignup();
       var done = pendingSuccess;
       pendingSuccess = null;
+      button.disabled = false;
+      button.textContent = label;
       closeDialog();
       if (done) done();
     });

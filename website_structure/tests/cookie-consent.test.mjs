@@ -40,12 +40,13 @@ test("withdrawing consent records the choice, revokes HubSpot, denies GA and cle
   const expires = new Date(jar[0].match(/expires=([^;]+)/)[1]);
   assert.equal(expires.getTime(), now + 180 * 86400000);
 
-  for (const name of ["__hstc", "hubspotutk", "__hssc", "__hssrc", "_ga", "_ga_F5LV9CKKTS"]) {
+  const expectedCookies = ["__hstc", "hubspotutk", "__hssc", "__hssrc", "_ga", "_ga_08D7N7C1NX", "_ga_F5LV9CKKTS"];
+  for (const name of expectedCookies) {
     assert.ok(jar.some((value) => value.startsWith(`${name}=;`) && !value.includes("domain=")), name);
     assert.ok(jar.some((value) => value.startsWith(`${name}=;`) && value.includes("domain=www.ignisleadership.com")), name);
     assert.ok(jar.some((value) => value.startsWith(`${name}=;`) && value.includes("domain=.ignisleadership.com")), name);
   }
-  assert.deepEqual(cookies.TRACKING_COOKIES, ["__hstc", "hubspotutk", "__hssc", "__hssrc", "_ga", "_ga_F5LV9CKKTS"]);
+  assert.deepEqual(cookies.TRACKING_COOKIES, expectedCookies);
 });
 
 test("Reject and Accept share the same fill, and every page can reopen the banner", () => {
@@ -84,7 +85,7 @@ test("Reject and Accept share the same fill, and every page can reopen the banne
 test("the privacy policy names each cookie and the way to change the choice", () => {
   const privacy = readFileSync(join(root, "privacy.html"), "utf8");
   const section = privacy.slice(privacy.indexOf('id="cookies"'), privacy.indexOf('id="third-parties"'));
-  for (const name of ["ignis_cookie_consent", "__hstc", "hubspotutk", "__hssc", "__hssrc", "_ga_F5LV9CKKTS", "__cf_bm"]) {
+  for (const name of ["ignis_cookie_consent", "__hstc", "hubspotutk", "__hssc", "__hssrc", "_ga_08D7N7C1NX", "_ga_F5LV9CKKTS", "__cf_bm"]) {
     assert.match(section, new RegExp(name.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")));
   }
   assert.match(section, /180 days/);
