@@ -16,7 +16,7 @@
   }
 
   function el(tag, cls, text) { var n = document.createElement(tag); if (cls) n.className = cls; if (text) n.textContent = text; return n; }
-  function safeHref(url) { try { var u = new URL(url); return u.protocol === "https:" && u.hostname === "connectingenergy.substack.com" && u.pathname.indexOf("/p/") === 0 ? u.href : ""; } catch (e) { return ""; } }
+  function safeHref(url) { try { var u = new URL(url, "https://connecting-energy.com"); if (u.protocol !== "https:") return ""; if (u.hostname === "connectingenergy.substack.com" && u.pathname.indexOf("/p/") === 0) return u.href; if (u.hostname === "connecting-energy.com" && u.pathname.indexOf("/insights/") === 0) return u.pathname; return ""; } catch (e) { return ""; } }
   function fmt(iso, short) {
     var d = new Date(iso); if (isNaN(d.getTime())) return "";
     return d.toLocaleDateString("en-GB", short ? { day: "numeric", month: "short", timeZone: "Europe/London" } : { day: "numeric", month: "short", year: "numeric", timeZone: "Europe/London" });
