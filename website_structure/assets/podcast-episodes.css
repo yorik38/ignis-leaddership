@@ -1,0 +1,145 @@
+.ce-media-link {
+  margin: 1rem 0 0;
+  font-weight: 700;
+}
+
+.ce-media-link a,
+.ce-episode-row {
+  color: inherit;
+}
+
+.ce-episode-index .ce-section-heading {
+  margin-bottom: 1.5rem;
+}
+
+.ce-eyebrow,
+.ce-episode-type,
+.ce-episode-meta {
+  color: var(--ce-teal, #0e929d);
+  font-size: .78rem;
+  font-weight: 750;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+
+.ce-eyebrow {
+  margin: 0 0 .45rem;
+}
+
+.ce-episode-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--ce-line, #d9dfe2);
+}
+
+.ce-episode-list li {
+  border-bottom: 1px solid var(--ce-line, #d9dfe2);
+}
+
+.ce-episode-row {
+  align-items: center;
+  display: grid;
+  gap: 1.5rem;
+  grid-template-columns: minmax(0, 1fr) auto;
+  padding: 1.6rem 0;
+  text-decoration: none;
+}
+
+.ce-episode-row h3 {
+  font-size: clamp(1.35rem, 2.5vw, 2rem);
+  margin: .35rem 0 .45rem;
+}
+
+.ce-episode-row p {
+  color: var(--ce-muted, #59656d);
+  margin: 0;
+  max-width: 48rem;
+}
+
+.ce-episode-arrow {
+  font-size: 1.7rem;
+  transition: transform .18s ease;
+}
+
+.ce-episode-row:hover .ce-episode-arrow,
+.ce-episode-row:focus-visible .ce-episode-arrow {
+  transform: translateX(.3rem);
+}
+
+.ce-episode-hero {
+  padding-bottom: clamp(2.5rem, 6vw, 5rem);
+}
+
+.ce-episode-hero h1 {
+  max-width: 16ch;
+}
+
+.ce-episode-summary {
+  max-width: 50rem;
+}
+
+.ce-episode-grid {
+  display: grid;
+  gap: clamp(2rem, 6vw, 5rem);
+  grid-template-columns: minmax(0, 1.55fr) minmax(16rem, .75fr);
+}
+
+.ce-episode-player {
+  aspect-ratio: 16 / 9;
+  background: #0f1419;
+  border: 0;
+  border-radius: var(--ce-radius, 1rem);
+  display: block;
+  height: auto;
+  width: 100%;
+}
+
+.ce-episode-copy h2,
+.ce-episode-aside h2 {
+  margin-top: 0;
+}
+
+.ce-takeaways {
+  padding-left: 1.25rem;
+}
+
+.ce-takeaways li + li {
+  margin-top: .8rem;
+}
+
+.ce-episode-aside {
+  align-self: start;
+  background: var(--ce-soft, #eef7f7);
+  border-radius: var(--ce-radius, 1rem);
+  padding: 1.5rem;
+}
+
+.ce-episode-platforms {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .65rem;
+  list-style: none;
+  margin: 1.25rem 0 0;
+  padding: 0;
+}
+
+.ce-episode-platforms a {
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  color: inherit;
+  display: inline-block;
+  font-weight: 700;
+  padding: .65rem .9rem;
+  text-decoration: none;
+}
+
+@media (max-width: 760px) {
+  .ce-episode-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .ce-episode-row {
+    gap: .75rem;
+  }
+}

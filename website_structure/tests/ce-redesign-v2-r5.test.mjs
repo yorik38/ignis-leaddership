@@ -90,13 +90,27 @@ test('homepage JSON-LD describes Connecting Energy and Yorik Tisseau, podcast pa
   assert.equal(website.name, 'Connecting Energy');
   assert.equal(person.name, 'Yorik Tisseau');
   assert.deepEqual(website.publisher, {'@id': person['@id']});
+  assert.deepEqual(person.sameAs, [
+    'https://www.linkedin.com/in/yorik-tisseau/',
+    'https://x.com/ConnectingEnrgy',
+    'https://www.instagram.com/connectingenergy_/',
+    'https://www.youtube.com/@ConnectingEnergyPodcast',
+    'https://connectingenergy.substack.com'
+  ]);
+  const app = nodes.find((node) => node['@type'] === 'WebApplication');
+  assert.equal(app['@id'], 'https://app.connecting-energy.com/#app');
+  assert.deepEqual(app.isPartOf, {'@id': website['@id']});
+  assert.deepEqual(app.author, {'@id': person['@id']});
   assert.ok(nodes.every((node) => node['@type'] !== 'Organization'));
   const podcastLd = JSON.parse(podcast.match(/<script type="application\/ld\+json">\s*([\s\S]*?)\s*<\/script>/)[1]);
   assert.equal(podcastLd['@type'], 'PodcastSeries');
   assert.equal(podcastLd.name, 'Connecting Energy');
   assert.equal(podcastLd.author.name, 'Yorik Tisseau');
-  assert.deepEqual(podcastLd.sameAs, ['https://www.youtube.com/@ConnectingEnergyPodcast']);
-  assert.doesNotMatch(JSON.stringify(podcastLd), /spotify\.com|podcasts\.apple\.com/);
+  assert.deepEqual(podcastLd.sameAs, [
+    'https://www.youtube.com/@ConnectingEnergyPodcast',
+    'https://podcasts.apple.com/gb/podcast/connecting-energy/id6844244317',
+    'https://open.spotify.com/show/18I4TQdVF2LiZjsyaVVILN'
+  ]);
 });
 
 test('approved welcome email copy is stored in the repo notes only', () => {

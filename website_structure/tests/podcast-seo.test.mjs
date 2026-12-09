@@ -1,0 +1,39 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {dirname, join} from 'node:path';
+import {fileURLToPath} from 'node:url';
+
+const site = join(dirname(fileURLToPath(import.meta.url)), '..');
+const read = (name) => readFileSync(join(site, name), 'utf8');
+const jsonLd = (html) => JSON.parse(html.match(/<script type="application\/ld\+json">\s*([\s\S]*?)\s*<\/script>/)[1]);
+
+test('podcast index links to the launch trailer and identifies its external series profiles', () => {
+  const html = read('podcast.html');
+  const data = jsonLd(html);
+  assert.match(html, /href="\/podcast\/launch-trailer"/);
+  assert.equal(data['@id'], 'https://connecting-energy.com/podcast#series');
+  assert.ok(data.sameAs.includes('https://open.spotify.com/show/18I4TQdVF2LiZjsyaVVILN'));
+  assert.ok(data.sameAs.includes('https://podcasts.apple.com/gb/podcast/connecting-energy/id6844244317'));
+});
+
+test('launch trailer has complete PodcastEpisode data and visible episode content', () => {
+  const html = read('podcast/launch-trailer.html');
+  const data = jsonLd(html);
+  const description = html.match(/<meta name="description" content="([^"]+)"/)?.[1] ?? '';
+  assert.equal(data['@type'], 'PodcastEpisode');
+  assert.equal(data.partOfSeries.url, 'https://connecting-energy.com/podcast');
+  assert.equal(data.datePublished, '2026-12-07');
+  assert.equal(data.associatedMedia['@type'], 'VideoObject');
+  assert.match(data.associatedMedia.embedUrl, /riverside\.fm/);
+  assert.equal(data.contributor.sameAs, 'https://www.linkedin.com/in/yorik-tisseau/');
+  assert.ok(description.length >= 145 && description.length <= 160, `description length ${description.length}`);
+  assert.match(html, /<h2>About the trailer<\/h2>/);
+  assert.match(html, /<h2>What the podcast will explore<\/h2>/);
+  assert.match(html, /open\.spotify\.com\/show\/18I4TQdVF2LiZjsyaVVILN/);
+  assert.match(html, /podcasts\.apple\.com\/gb\/podcast\/connecting-energy\/id6844244317/);
+});
+
+test('podcast episode is included in the sitemap', () => {
+  assert.match(read('sitemap.xml'), /<loc>https:\/\/connecting-energy\.com\/podcast\/launch-trailer<\/loc>/);
+});
