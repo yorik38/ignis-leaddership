@@ -14,4 +14,11 @@ test('body and supporting paragraphs use the footer-copy scale site-wide', () =>
   assert.match(css, /\.ce-feature-line \{[^}]*font-size: var\(--ce-body-size\)/s);
   assert.doesNotMatch(css, /\.ce-hero \.ce-lede\{[^}]*clamp\(/);
   assert.doesNotMatch(css, /\.ce-podcast-about\{[^}]*clamp\(/);
+  assert.match(css, /body\.insight-article-page \.issue-article-content > p/);
+  assert.match(css, /\.ce-article-summary\{[^}]*font-size:var\(--ce-body-size\)/);
+});
+
+test('work-with-me heading uses the requested two-line lockup', () => {
+  const html = readFileSync(join(site, 'work-with-me.html'), 'utf8');
+  assert.match(html, /<h1 id="wwm-title"><span class="ce-title-line">Speaking, advisory<\/span><span class="ce-title-line">and sponsorship\.<\/span><\/h1>/);
 });
