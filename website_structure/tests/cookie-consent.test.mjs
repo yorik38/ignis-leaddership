@@ -40,7 +40,7 @@ test("withdrawing consent records the choice, revokes HubSpot, denies GA and cle
   const expires = new Date(jar[0].match(/expires=([^;]+)/)[1]);
   assert.equal(expires.getTime(), now + 180 * 86400000);
 
-  const expectedCookies = ["__hstc", "hubspotutk", "__hssc", "__hssrc", "_ga", "_ga_08D7N7C1NX", "_ga_F5LV9CKKTS"];
+  const expectedCookies = ["__hstc", "hubspotutk", "__hssc", "__hssrc", "_ga", "_ga_XVS1KT7XS8", "_ga_F5LV9CKKTS"];
   for (const name of expectedCookies) {
     assert.ok(jar.some((value) => value.startsWith(`${name}=;`) && !value.includes("domain=")), name);
     assert.ok(jar.some((value) => value.startsWith(`${name}=;`) && value.includes("domain=www.ignisleadership.com")), name);

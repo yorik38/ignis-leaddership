@@ -284,16 +284,17 @@ function contextFor(request, body, pageName, fallbackUrl) {
 }
 
 function signalConsent(text) {
+  const consentText = text || "By signing up, you agree to receive Signal via Substack and occasional emails from Ignis Leadership. Unsubscribe at any time.";
   const consent = {
     consentToProcess: true,
-    text: text || "By signing up, you agree to receive Signal via Substack and occasional emails from Ignis Leadership. Unsubscribe at any time."
+    text: consentText
   };
   const subscriptionTypeId = Number(signalSubscriptionTypeId());
   if (Number.isFinite(subscriptionTypeId)) {
     consent.communications = [{
       value: true,
       subscriptionTypeId,
-      text: "By signing up, you agree to receive Signal via Substack and occasional emails from Ignis Leadership. Unsubscribe at any time."
+      text: consentText
     }];
   }
   return consent;
@@ -307,7 +308,9 @@ function buildSignalFields({email, firstname, lastname, company, enquiryTopic, c
   const enquiry = normaliseEnquiryTopic(enquiryTopic);
   if (enquiry) fields.push({name: "enquiry_topic", value: enquiry});
   if (knownContentSource(contentSource)) fields.push({name: "content_source", value: contentSource});
-  fields.push({name: "signal_source", value: signalSourceFromPage(pageUrl, referrer, utmSource)});
+  const signalSource = signalSourceFromPage(pageUrl, referrer, utmSource);
+  fields.push({name: "signal_source", value: signalSource});
+  fields.push({name: "acquisition_source", value: acquisitionSourceFromPage(pageUrl, signalSource)});
   fields.push({name: "signal_subscribed_date", value: String(midnightUtc())});
   return fields;
 }

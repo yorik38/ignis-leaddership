@@ -13,10 +13,10 @@ const {
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const CONNECTING_ENERGY_CONSENT = "By signing up, you agree to receive the Connecting Energy newsletter via Substack and occasional emails from Yorik Tisseau. Unsubscribe at any time.";
 
-function isConnectingEnergyHomepage(pageUri) {
+function isConnectingEnergySite(pageUri) {
   try {
     const page = new URL(pageUri);
-    return page.origin === "https://connecting-energy.com" && page.pathname === "/";
+    return page.hostname === "connecting-energy.com" || page.hostname === "www.connecting-energy.com";
   } catch (_error) {
     return false;
   }
@@ -54,11 +54,11 @@ module.exports = async function subscribe(request, response) {
     return send(response, 422, {ok: false, error: "Enter a valid email address."});
   }
   const context = contextFor(request, body, "Signal newsletter signup", "https://connecting-energy.com/insights");
-  const homepageSignup = isConnectingEnergyHomepage(context.pageUri);
-  if (!homepageSignup && isPersonalEmail(email)) {
+  const connectingEnergySignup = isConnectingEnergySite(context.pageUri);
+  if (!connectingEnergySignup && isPersonalEmail(email)) {
     return send(response, 422, {ok: false, error: WORK_EMAIL_ERROR});
   }
-  if (homepageSignup) context.pageName = "Connecting Energy newsletter signup";
+  if (connectingEnergySignup) context.pageName = "Connecting Energy newsletter signup";
   const fields = buildSignalFields({
     email,
     firstname,
@@ -68,7 +68,7 @@ module.exports = async function subscribe(request, response) {
     contentSource: "signal-signup",
     pageUrl: context.pageUri,
     referrer: body.referrer || body.referer,
-    utmSource: body.utm_source
+    utmSource: body.utm_source || body.source
   });
 
   try {
@@ -76,9 +76,17 @@ module.exports = async function subscribe(request, response) {
       submittedAt: Date.now(),
       fields,
       context,
-      legalConsentOptions: {consent: signalConsent(homepageSignup ? CONNECTING_ENERGY_CONSENT : undefined)}
+      legalConsentOptions: {consent: signalConsent(connectingEnergySignup ? CONNECTING_ENERGY_CONSENT : undefined)}
     }, SIGNAL_EXTRA_FIELDS);
-    return send(response, 200, {ok: true});
+    // HubSpot identifies contacts by the normalised email address, so a repeat
+    // submission updates the existing CRM contact instead of creating a second
+    // subscriber. Substack remains an explicit confirmation step in the UI.
+    return send(response, 200, {
+      ok: true,
+      crmStatus: "registered",
+      duplicateHandling: "email",
+      newsletterStatus: "confirmation_required"
+    });
   } catch (error) {
     if (error && error.emailRejected) {
       const blocked = /\b(BLOCKED_EMAIL|INVALID_DOMAIN)\b/.test(String(error.detail || ""));

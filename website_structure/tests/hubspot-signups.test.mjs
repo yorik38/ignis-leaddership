@@ -9,6 +9,7 @@ const require = createRequire(import.meta.url);
 const root = fileURLToPath(new URL("../", import.meta.url));
 const guest = require("../api/guest.js");
 const subscribe = require("../api/subscribe.js");
+const vaultSignup = require("../api/vault-signup.js");
 const whitepaper = require("../api/whitepaper.js");
 const {WORK_EMAIL_ERROR, emailDomain, isPersonalEmail} = require("../api/_lib/work-email.js");
 
@@ -68,7 +69,7 @@ test("work-email policy blocks common personal providers and preserves company d
   assert.equal(emailDomain("  PERSON@ENERGY-DEVELOPER.COM. "), "energy-developer.com");
 });
 
-test("Signal and publication endpoints reject personal email domains before HubSpot", async () => {
+test("Connecting Energy accepts personal subscribers while gated publications require work email", async () => {
   const originalFetch = global.fetch;
   const requests = [];
   global.fetch = async (url, init) => {
@@ -76,16 +77,15 @@ test("Signal and publication endpoints reject personal email domains before HubS
     return {ok: true};
   };
   try {
-    const signal = response();
-    await subscribe({method: "POST", body: {email: "reader@gmail.com", form_started_at: Date.now() - 10000}, headers: {"x-forwarded-for": "203.0.113.210"}}, signal);
-    assert.equal(signal.statusCode, 422);
-    assert.equal(signal.body.error, WORK_EMAIL_ERROR);
+    const newsletter = response();
+    await subscribe({method: "POST", body: {email: "reader@gmail.com", form_started_at: Date.now() - 10000}, headers: {"x-forwarded-for": "203.0.113.210"}}, newsletter);
+    assert.equal(newsletter.statusCode, 200);
 
     const paper = response();
     await whitepaper({method: "POST", body: {email: "reader@outlook.com", resource: "route-to-market", form_started_at: Date.now() - 10000}, headers: {"x-forwarded-for": "203.0.113.211"}}, paper);
     assert.equal(paper.statusCode, 422);
     assert.equal(paper.body.error, WORK_EMAIL_ERROR);
-    assert.equal(requests.length, 0);
+    assert.equal(requests.length, 1);
   } finally {
     global.fetch = originalFetch;
   }
@@ -107,17 +107,18 @@ test("Signal signup records the dedicated Sign up action as consent and uses the
     assert.equal(fields.email, "test@example.com");
     assert.equal(fields.content_source, "signal-signup");
     assert.equal(fields.signal_source, "website");
+    assert.equal(fields.acquisition_source, "website");
     const today = new Date();
     assert.equal(Number(fields.signal_subscribed_date), Date.UTC(today.getUTCFullYear(), today.getUTCMonth(), today.getUTCDate()));
     assert.deepEqual(requests[0].payload.legalConsentOptions.consent.communications.map(item => item.subscriptionTypeId), [3918046194]);
-    assert.equal(requests[0].payload.legalConsentOptions.consent.communications[0].text, "By signing up, you agree to receive Signal via Substack and occasional emails from Ignis Leadership. Unsubscribe at any time.");
-    assert.equal(requests[0].payload.legalConsentOptions.consent.text, "By signing up, you agree to receive Signal via Substack and occasional emails from Ignis Leadership. Unsubscribe at any time.");
+    assert.equal(requests[0].payload.legalConsentOptions.consent.communications[0].text, "By signing up, you agree to receive the Connecting Energy newsletter via Substack and occasional emails from Yorik Tisseau. Unsubscribe at any time.");
+    assert.equal(requests[0].payload.legalConsentOptions.consent.text, "By signing up, you agree to receive the Connecting Energy newsletter via Substack and occasional emails from Yorik Tisseau. Unsubscribe at any time.");
   } finally {
     global.fetch = originalFetch;
   }
 });
 
-test("Connecting Energy homepage signup accepts personal email with the displayed consent", async (t) => {
+test("Connecting Energy signups accept personal email across the site with the displayed consent", async (t) => {
   const payloads = [];
   t.mock.method(globalThis, "fetch", async (_url, init) => {
     payloads.push(JSON.parse(init.body));
@@ -134,9 +135,59 @@ test("Connecting Energy homepage signup accepts personal email with the displaye
     }
   }, reply);
   assert.equal(reply.statusCode, 200);
+  assert.equal(reply.body.crmStatus, "registered");
+  assert.equal(reply.body.duplicateHandling, "email");
+  assert.equal(reply.body.newsletterStatus, "confirmation_required");
   assert.equal(payloads[0].fields.find(field => field.name === "email").value, "reader@gmail.com");
+  assert.equal(payloads[0].fields.find(field => field.name === "acquisition_source").value, "test");
   assert.equal(payloads[0].context.pageName, "Connecting Energy newsletter signup");
   assert.match(payloads[0].legalConsentOptions.consent.text, /Connecting Energy newsletter via Substack/);
+  assert.match(payloads[0].legalConsentOptions.consent.communications[0].text, /Connecting Energy newsletter via Substack/);
+
+  const articleReply = response();
+  await subscribe({
+    method: "POST",
+    headers: {"x-forwarded-for": "203.0.113.214"},
+    body: {
+      email: "reader@outlook.com",
+      page_url: "https://www.connecting-energy.com/articles",
+      source: "linkedin",
+      form_started_at: Date.now() - 10000
+    }
+  }, articleReply);
+  assert.equal(articleReply.statusCode, 200);
+  assert.equal(payloads[1].fields.find(field => field.name === "email").value, "reader@outlook.com");
+  assert.equal(payloads[1].fields.find(field => field.name === "acquisition_source").value, "linkedin");
+  assert.match(payloads[1].legalConsentOptions.consent.communications[0].text, /Connecting Energy newsletter via Substack/);
+});
+
+test("vault signup records consent and acquisition source before confirmation", async (t) => {
+  const payloads = [];
+  t.mock.method(globalThis, "fetch", async (_url, init) => {
+    payloads.push(JSON.parse(init.body));
+    return {ok: true};
+  });
+  const reply = response();
+  await vaultSignup({
+    method: "POST",
+    headers: {"x-forwarded-for": "203.0.113.215"},
+    body: {
+      email: "vault.reader@gmail.com",
+      source: "vault_download",
+      card: "grid-build",
+      page_url: "https://connecting-energy.com/vault",
+      form_started_at: Date.now() - 10000
+    }
+  }, reply);
+  assert.equal(reply.statusCode, 200);
+  assert.equal(reply.body.crmStatus, "registered");
+  assert.equal(reply.body.duplicateHandling, "email");
+  assert.equal(reply.body.newsletterStatus, "confirmation_required");
+  const fields = Object.fromEntries(payloads[0].fields.map(field => [field.name, field.value]));
+  assert.equal(fields.email, "vault.reader@gmail.com");
+  assert.equal(fields.acquisition_source, "vault_download");
+  assert.equal(fields.ce_vault_cards, "grid-build");
+  assert.match(payloads[0].legalConsentOptions.consent.communications[0].text, /Connecting Energy newsletter via Substack/);
 });
 
 test("both paper gates route by resource and never infer Signal consent", async () => {
@@ -339,7 +390,7 @@ test("paper forms and visible Signal signups are connected", () => {
   const home = readFileSync(join(root, "index.html"), "utf8");
   assert.match(home, /class="signal-signup-form"[^>]*data-community-form/);
   const homeConsent = home.match(/<p class="signal-signup-consent">[\s\S]*?<\/p>/)?.[0] ?? "";
-  assert.match(homeConsent, /By signing up, you agree to receive Signal via Substack and occasional emails from Ignis Leadership\. Unsubscribe at any time\./);
+  assert.match(homeConsent, /By signing up, you agree to receive the Connecting Energy newsletter via Substack and occasional emails from Yorik Tisseau\. Unsubscribe at any time\./);
   const pages = [];
   function walk(dir) {
     for (const entry of readdirSync(dir)) {
@@ -353,13 +404,21 @@ test("paper forms and visible Signal signups are connected", () => {
   const signups = pages.map((path) => [path, readFileSync(path, "utf8")]).filter(([, html]) => html.includes("signal-signup-form"));
   assert.ok(signups.length >= 19);
   for (const [path, html] of signups) {
+    const connectingEnergyHome = path === join(root, "index.html");
     const articleSignal = /[\\/]insights[\\/]/.test(path);
     const compactSignal = path.endsWith("insights.html") || path.endsWith("newsletter.html") || articleSignal;
     const form = html.slice(html.indexOf('class="signal-signup-form"'), html.indexOf("signal-signup-success"));
-    assert.match(form, /placeholder="Work email only"/, path);
-    assert.match(form, /aria-label="Work email only\. Personal email addresses are not accepted\."/, path);
+    if (connectingEnergyHome) {
+      assert.match(form, /data-accept-personal-email/, path);
+      assert.match(form, /placeholder="Email"/, path);
+    } else {
+      assert.match(form, /placeholder="Work email only"/, path);
+      assert.match(form, /aria-label="Work email only\. Personal email addresses are not accepted\."/, path);
+    }
     assert.doesNotMatch(form, /name="signal_consent"|type="checkbox"/, path);
-    assert.match(form, /By signing up, you agree to receive Signal via Substack and occasional emails from Ignis Leadership\. Unsubscribe at any time\./, path);
+    assert.match(form, connectingEnergyHome
+      ? /By signing up, you agree to receive the Connecting Energy newsletter via Substack and occasional emails from Yorik Tisseau\. Unsubscribe at any time\./
+      : /By signing up, you agree to receive Signal via Substack and occasional emails from Ignis Leadership\. Unsubscribe at any time\./, path);
     assert.doesNotMatch(form, /name="company"(?!_)|name="enquiry_topic"|Company \(optional\)|Topic \(optional\)|signal-signup-optional/, path);
     if (articleSignal) {
       assert.match(html, /class="signal-signup-success"[^>]*tabindex="-1"[^>]*>[\s\S]*Taking you to Substack to confirm your subscription\./, path);
@@ -367,28 +426,10 @@ test("paper forms and visible Signal signups are connected", () => {
     } else {
       assert.match(html, /class="signal-signup-success"[^>]*tabindex="-1"/, path);
     }
-    if (articleSignal) {
-      assert.match(html, /id="signal-inbox-title">Get Signal in your inbox\.<\/h2>/, path);
-      assert.doesNotMatch(html, /<p>The weekly newsletter for energy developers\.<\/p>/, path);
-      assert.doesNotMatch(html, /signal-inbox-title">[\s\S]*?See what changed,[\s\S]*?One focused analysis each week/, path);
-    } else if (compactSignal) {
-      assert.match(html, /id="signal-inbox-title">Get Signal in your inbox\.<\/h2>/, path);
-      assert.match(html, /<p>What's changing in renewables, the grid and data centre demand, and what it means for strategy, winning work, delivery and agentic AI\.<\/p>/, path);
-      assert.doesNotMatch(html, /signal-inbox-title">[\s\S]*?See what changed,[\s\S]*?One focused analysis each week/, path);
-    } else {
-      assert.match(html, /class="signal-card-title"><span class="signal-wordmark">Signal<span class="signal-mark">\.<\/span><\/span><span class="signal-card-follow">The weekly newsletter for energy developers<\/span><\/h2>/, path);
-      assert.match(html, /Strategy, business development and transformation with agentic AI, from first site to financial close\./, path);
-    }
-    assert.match(html, /capability\.css\?v=219/);
-    if (html.includes('class="signal-inbox')) {
-      assert.match(form, /aria-label="Get Signal"><svg[^>]*>[\s\S]*?<\/svg><\/button>/, path);
-      assert.doesNotMatch(form, /aria-label="Subscribe"|>Subscribe</, path);
-      if (!compactSignal) assert.match(html, /id="signal-inbox-title" class="signal-card-title">/, path);
-      assert.equal(html.split('class="signal-signup-form"').length - 1, 1, path);
-      assert.equal(html.split('id="wp-signup-title"').length - 1, 0, path);
-    } else {
-      assert.match(form, /aria-label="Get Signal"><svg[^>]*>[\s\S]*?<\/svg><\/button>/, path);
-    }
+    assert.match(html, /capability\.css\?v=222/);
+    if (connectingEnergyHome) assert.match(form, />Subscribe on Substack<\/button>/, path);
+    else assert.match(form, /aria-label="Get Signal"><svg[^>]*>[\s\S]*?<\/svg><\/button>/, path);
+    assert.equal(html.split('class="signal-signup-form"').length - 1, 1, path);
   }
   const consentRule = /\.signal-signup-consent\{display:block;margin:\.6rem 0 0;padding:0;color:rgba\(255,255,255,\.76\);font-size:12px;font-weight:400;line-height:1\.4/;
   for (const file of ["assets/capability.css", "assets/whitepaper.css"]) {
@@ -414,6 +455,6 @@ test("paper forms and visible Signal signups are connected", () => {
   assert.match(capability, /\.signal-inbox \.signal-signup-fields:focus-within\{[^}]*border-color:#08756d;[^}]*box-shadow:0 0 0 2px rgba\(8,117,109,\.18\)/);
   const capabilityJs = readFileSync(join(root, "assets/capability.js"), "utf8");
   assert.match(capabilityJs, /Personal email addresses such as Gmail, Outlook or Yahoo are not accepted\./);
-  assert.match(capabilityJs, /action==="\/api\/subscribe"\|\|action==="\/api\/whitepaper"/);
+  assert.match(capabilityJs, /action==="\/api\/subscribe"[\s\S]*action==="\/api\/whitepaper"/);
   assert.match(capabilityJs, /event\.stopImmediatePropagation\(\)/);
 });

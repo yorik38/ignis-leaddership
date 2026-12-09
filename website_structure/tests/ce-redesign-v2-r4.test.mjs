@@ -65,6 +65,12 @@ test('signup modal gates Vault downloads without opening on page load', () => {
   assert.match(client, /STORAGE_KEY = "ce_vault_email"/);
   assert.match(client, /source: "map_launch"/);
   assert.match(client, /a\.ce-download/);
+  assert.match(client, /newsletter_signup/);
+  assert.match(client, /podcast_click/);
+  assert.match(client, /open\.spotify\.com\/show\/18I4TQdVF2LiZjsyaVVILN/);
+  assert.match(client, /podcasts\.apple\.com\/gb\/podcast\/connecting-energy\/id6844244317/);
+  assert.match(client, /youtube\.com\/@ConnectingEnergyPodcast/);
+  assert.doesNotMatch(client, /source === "map_launch" && apiFailed/);
   assert.doesNotMatch(client, /open\(\{source: "vault_download"\}\);\s*$/m);
   const vault = read('vault.html');
   assert.match(vault, /ce-signup\.js\?v=\d+/);

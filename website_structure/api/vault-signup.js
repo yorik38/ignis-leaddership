@@ -20,6 +20,7 @@ const {
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const SIGNUP_SOURCES = new Set(["vault_download", "map_launch"]);
+const CONNECTING_ENERGY_CONSENT = "By signing up, you agree to receive the Connecting Energy newsletter via Substack and occasional emails from Yorik Tisseau. Unsubscribe at any time.";
 
 function send(response, status, payload) {
   response.statusCode = status;
@@ -104,7 +105,7 @@ module.exports = async function vaultSignup(request, response) {
       submittedAt: Date.now(),
       fields: buildVaultSignupFields({email, leadSource, card}),
       context,
-      legalConsentOptions: {consent: signalConsent()}
+      legalConsentOptions: {consent: signalConsent(CONNECTING_ENERGY_CONSENT)}
     }, SIGNAL_EXTRA_FIELDS);
     if (privateAppToken()) {
       try {
@@ -113,7 +114,14 @@ module.exports = async function vaultSignup(request, response) {
         console.error("Could not merge CE lead tags", mergeError && mergeError.message);
       }
     }
-    return send(response, 200, {ok: true, source: leadSource, card: card || undefined});
+    return send(response, 200, {
+      ok: true,
+      source: leadSource,
+      card: card || undefined,
+      crmStatus: "registered",
+      duplicateHandling: "email",
+      newsletterStatus: "confirmation_required"
+    });
   } catch (error) {
     if (error && error.emailRejected) {
       return send(response, 422, {ok: false, error: "That email address cannot be used. Try a different one."});

@@ -1076,6 +1076,41 @@
   .wp-signup-copy .signal-signup-privacy{font-size:.75rem}
 }
 
+/* Connecting Energy newsletter completion journey */
+.ce-subscription-thanks{width:min(92vw,680px);max-height:calc(100vh - 2rem);padding:0;border:0;border-radius:24px;background:#fff;color:#101719;box-shadow:0 24px 80px rgba(3,23,29,.28);overflow:auto}
+.ce-subscription-thanks::backdrop{background:rgba(7,22,26,.72);backdrop-filter:blur(4px)}
+.ce-subscription-thanks-panel{position:relative;padding:clamp(1.5rem,5vw,3rem)}
+.ce-subscription-thanks-close{position:absolute;top:1rem;right:1rem;display:grid;place-items:center;width:2.5rem;height:2.5rem;padding:0;border:1px solid #d8dee0;border-radius:999px;background:#fff;color:#142328;font-size:1.75rem;line-height:1;cursor:pointer}
+.ce-subscription-thanks-close:hover,.ce-subscription-thanks-close:focus-visible{border-color:#008f9b;color:#008f9b}
+.ce-subscription-thanks-logo{display:block;width:min(260px,70%);height:auto;margin:0 0 2rem}
+.ce-subscription-thanks-kicker{margin:0 0 .6rem;color:#008f9b;font-size:.8rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
+.ce-subscription-thanks h2{max-width:14ch;margin:0;color:#0d1520;font-size:clamp(2rem,5vw,3.5rem);line-height:1;letter-spacing:-.045em}
+.ce-subscription-thanks h2+p{max-width:54ch;margin:1rem 0 1.4rem;color:#4b5961;font-size:1.05rem;line-height:1.55}
+.ce-subscription-substack{display:inline-flex;align-items:center;justify-content:center;gap:.55rem;min-height:3.2rem;padding:.8rem 1.15rem;border-radius:8px;background:#0d1520;color:#fff!important;font-weight:800;text-decoration:none}
+.ce-subscription-substack:hover,.ce-subscription-substack:focus-visible{background:#008f9b}
+.ce-subscription-step-note{margin:.75rem 0 0;color:#65737a;font-size:.86rem}
+.ce-subscription-podcast{margin-top:2rem;padding-top:1.5rem;border-top:1px solid #dce3e5}
+.ce-subscription-podcast h3{margin:0;color:#0d1520;font-size:1.25rem}
+.ce-subscription-podcast>p{margin:.35rem 0 1rem;color:#65737a}
+.ce-subscription-podcast-links{display:flex;flex-wrap:wrap;gap:.65rem}
+.ce-subscription-podcast-links a{display:inline-flex;align-items:center;min-height:2.8rem;padding:.65rem .9rem;border:1px solid #d7dfe1;border-radius:999px;background:#fff;color:#142328!important;font-weight:750;text-decoration:none}
+.ce-subscription-podcast-links a::before{width:.72rem;height:.72rem;margin-right:.5rem;border-radius:50%;background:currentColor;content:""}
+.ce-subscription-podcast-links .is-spotify::before{background:#1ed760}
+.ce-subscription-podcast-links .is-apple::before{background:#a855f7}
+.ce-subscription-podcast-links .is-youtube::before{background:#ff0033}
+.ce-subscription-podcast-links a:hover,.ce-subscription-podcast-links a:focus-visible{border-color:#008f9b;box-shadow:0 0 0 3px rgba(0,143,155,.12)}
+body:has(.ce-subscription-thanks[open]){overflow:hidden}
+@media(max-width:640px){
+  .ce-subscription-thanks{inset-inline:.5rem;width:auto;max-width:none;max-height:calc(100dvh - 1rem);margin-inline:0;border-radius:18px;overflow-x:hidden}
+  .ce-subscription-thanks-panel{box-sizing:border-box;width:100%;min-width:0;max-width:100%;padding:1.35rem 1.2rem 1.5rem}
+  .ce-subscription-thanks-logo{width:210px;margin-bottom:1.5rem}
+  .ce-subscription-thanks h2{padding-right:1.8rem;font-size:clamp(2rem,9vw,2.25rem);overflow-wrap:anywhere}
+  .ce-subscription-thanks h2+p,.ce-subscription-step-note,.ce-subscription-podcast{max-width:100%;overflow-wrap:anywhere}
+  .ce-subscription-substack{width:100%}
+  .ce-subscription-podcast-links{display:grid;grid-template-columns:1fr}
+  .ce-subscription-podcast-links a{justify-content:center}
+}
+
 .issue-page .issue-body .issue-shell:not(:has(.issue-sidebar)){display:block;width:min(720px,calc(100% - 48px))}
 .ao10-issue .issue-hero h1{max-width:16em;text-wrap:balance}
 .ao10-issue .issue-feature,.ao10-issue .issue-feature.issue-feature-signal,.ao10-issue .issue-feature img,.ao10-issue .issue-feature.issue-feature-signal img{background:#fff}

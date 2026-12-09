@@ -10,7 +10,7 @@
 })(typeof globalThis !== "undefined" ? globalThis : this, function () {
   var CONSENT_NAME = "ignis_cookie_consent";
   var CONSENT_DAYS = 180;
-  var GA4_ID = "G-08D7N7C1NX";
+  var GA4_ID = "G-XVS1KT7XS8";
   var HUBSPOT_SRC = "https://js-eu1.hs-scripts.com/149324702.js";
   var TRACKING_COOKIES = ["__hstc", "hubspotutk", "__hssc", "__hssrc", "_ga", "_ga_" + GA4_ID.slice(2), "_ga_F5LV9CKKTS"];
   var EXPIRED = "Thu, 01 Jan 1970 00:00:00 GMT";

@@ -58,8 +58,9 @@
 
   function followLinks() {
     return [
-      {href: "/podcast", label: "Explore the Connecting Energy podcast"},
-      {href: "https://www.youtube.com/@ConnectingEnergyPodcast", label: "Subscribe on YouTube"}
+      {href: "https://open.spotify.com/show/18I4TQdVF2LiZjsyaVVILN", label: "Spotify", platform: "spotify"},
+      {href: "https://podcasts.apple.com/gb/podcast/connecting-energy/id6844244317", label: "Apple Podcasts", platform: "apple_podcasts"},
+      {href: "https://www.youtube.com/@ConnectingEnergyPodcast", label: "YouTube", platform: "youtube"}
     ];
   }
 
@@ -96,7 +97,6 @@
           '<h2 id="ce-signup-thanks-title" tabindex="-1">Thanks for signing up</h2>' +
           '<p id="ce-signup-thanks-body"></p>' +
           '<ul class="ce-signup-follow" data-signup-follow></ul>' +
-          '<p>Look for Spotify and Apple Podcasts links on the podcast page as they become available.</p>' +
           '<p class="ce-signup-actions"><button type="button" class="ce-btn" data-signup-done>Done</button></p>' +
         '</div>' +
       '</div>';
@@ -105,7 +105,15 @@
       var li = document.createElement("li");
       var a = el("a", "", item.label);
       a.href = item.href;
+      a.target = "_blank";
       if (item.href.indexOf("http") === 0) a.rel = "noopener";
+      a.addEventListener("click", function () {
+        if (typeof root.gtag === "function") root.gtag("event", "podcast_click", {
+          podcast_platform: item.platform,
+          link_location: "signup_thank_you",
+          destination_url: item.href
+        });
+      });
       li.appendChild(a);
       list.appendChild(li);
     });
@@ -216,7 +224,7 @@
       if (apiFailed) {
         console.error("Connecting Energy signup failed", res.status, res.data);
       }
-      if (source === "map_launch" && apiFailed) {
+      if (apiFailed) {
         if (err) {
           err.textContent = (res.data && typeof res.data.error === "string" && res.data.error.length < 160 && res.data.error.indexOf("_") === -1)
             ? res.data.error
@@ -226,37 +234,32 @@
         if (button) { button.disabled = false; button.textContent = label; }
         return;
       }
-      if (!apiFailed) rememberSignup();
+      rememberSignup();
+      if (typeof root.gtag === "function") root.gtag("event", "newsletter_signup", {
+        signup_location: source,
+        newsletter_platform: "substack",
+        subscription_status: "crm_registered_confirmation_required"
+      });
       var done = pendingSuccess;
       pendingSuccess = null;
       var dialog = form.closest("dialog");
-      if (!apiFailed && dialog.open) {
-        showThanks(source);
-      } else if (apiFailed) {
-        closeDialog();
-      }
+      if (dialog.open) dialog.close();
       button.disabled = false;
       button.textContent = label;
       if (done) done();
+      if (root.ceSubscriptionJourney && typeof root.ceSubscriptionJourney.showThankYou === "function") {
+        root.ceSubscriptionJourney.showThankYou(payload.email);
+      } else {
+        showThanks(source);
+      }
     }).catch(function (error) {
       if (!isCurrentSubmission()) return;
       console.error("Connecting Energy signup failed", error);
-      var source = form.querySelector("[name=source]");
-      source = source ? source.value : "vault_download";
-      if (source === "map_launch") {
-        if (err) {
-          err.textContent = "That didn't go through. Please try again in a minute.";
-          err.hidden = false;
-        }
-        if (button) { button.disabled = false; button.textContent = label; }
-        return;
+      if (err) {
+        err.textContent = "That didn't go through. Please try again in a minute.";
+        err.hidden = false;
       }
-      var done = pendingSuccess;
-      pendingSuccess = null;
-      button.disabled = false;
-      button.textContent = label;
-      closeDialog();
-      if (done) done();
+      if (button) { button.disabled = false; button.textContent = label; }
     });
   }
 
