@@ -15,6 +15,10 @@ test('podcast index links to the launch trailer and identifies its external seri
   assert.equal(data['@id'], 'https://connecting-energy.com/podcast#series');
   assert.ok(data.sameAs.includes('https://open.spotify.com/show/18I4TQdVF2LiZjsyaVVILN'));
   assert.ok(data.sameAs.includes('https://podcasts.apple.com/gb/podcast/connecting-energy/id6844244317'));
+  assert.match(html, /class="ce-podcast-hero-grid"/);
+  assert.match(html, /class="ce-latest-episode"/);
+  assert.match(html, /class="ce-episode-thumb"/);
+  assert.match(html, /data-episode-more/);
 });
 
 test('launch trailer has complete PodcastEpisode data and visible episode content', () => {

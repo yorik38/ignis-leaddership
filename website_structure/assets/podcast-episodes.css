@@ -3,6 +3,45 @@
   font-weight: 700;
 }
 
+.ce-podcast-hero-grid {
+  align-items: start;
+  display: grid;
+  gap: clamp(2rem, 5vw, 5rem);
+  grid-template-columns: minmax(0, .9fr) minmax(22rem, 1.1fr);
+  margin-top: clamp(2rem, 4vw, 3.5rem);
+}
+
+.ce-podcast-intro .ce-lede:first-child { margin-top: 0; }
+
+.ce-latest-episode {
+  border: 1px solid var(--ce-line, #d9dfe2);
+  border-radius: var(--ce-radius, 1rem);
+  padding: clamp(1rem, 2.2vw, 1.5rem);
+}
+
+.ce-latest-episode h2 {
+  font-size: clamp(1.25rem, 2.2vw, 1.7rem);
+  margin: .35rem 0 1rem;
+}
+
+.ce-latest-episode h2 a,
+.ce-latest-episode .ce-media-link { color: inherit; }
+
+.ce-latest-episode > p:not(.ce-eyebrow) {
+  color: var(--ce-muted, #59656d);
+  margin: 1rem 0 0;
+}
+
+.ce-latest-player {
+  aspect-ratio: 16 / 9;
+  background: #0f1419;
+  border: 0;
+  border-radius: 12px;
+  display: block;
+  height: auto;
+  width: 100%;
+}
+
 .ce-media-link a,
 .ce-episode-row {
   color: inherit;
@@ -41,9 +80,18 @@
   align-items: center;
   display: grid;
   gap: 1.5rem;
-  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-columns: clamp(7.5rem, 16vw, 12rem) minmax(0, 1fr) auto;
   padding: 1.6rem 0;
   text-decoration: none;
+}
+
+.ce-episode-thumb {
+  aspect-ratio: 16 / 9;
+  border: 1px solid var(--ce-line, #d9dfe2);
+  border-radius: 10px;
+  display: block;
+  object-fit: cover;
+  width: 100%;
 }
 
 .ce-episode-row h3 {
@@ -65,6 +113,20 @@
 .ce-episode-row:hover .ce-episode-arrow,
 .ce-episode-row:focus-visible .ce-episode-arrow {
   transform: translateX(.3rem);
+}
+
+.ce-episode-more {
+  background: transparent;
+  border: 1px solid var(--ce-line, #d9dfe2);
+  border-radius: 999px;
+  color: inherit;
+  cursor: pointer;
+  font: inherit;
+  font-size: .9rem;
+  font-weight: 700;
+  margin-top: 1.5rem;
+  min-height: 44px;
+  padding: .65rem 1rem;
 }
 
 .ce-episode-hero {
@@ -135,11 +197,23 @@
 }
 
 @media (max-width: 760px) {
+  .ce-podcast-hero-grid {
+    grid-template-columns: 1fr;
+  }
+
   .ce-episode-grid {
     grid-template-columns: 1fr;
   }
 
   .ce-episode-row {
     gap: .75rem;
+    grid-template-columns: 7rem minmax(0, 1fr);
   }
+
+  .ce-episode-arrow { display: none; }
+}
+
+@media (max-width: 480px) {
+  .ce-episode-row { grid-template-columns: 1fr; }
+  .ce-episode-thumb { max-width: 13rem; }
 }

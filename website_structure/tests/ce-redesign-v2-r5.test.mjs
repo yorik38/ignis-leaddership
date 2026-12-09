@@ -73,8 +73,9 @@ test('every redesign page has unique Connecting Energy metadata, the new share c
     assert.equal(tag(html, 'name', 'twitter:image'), origin + share);
     assert.match(tag(html, 'name', 'robots') ?? '', /index/);
     assert.doesNotMatch(html, /noindex/i);
-    assert.match(html, /rel="apple-touch-icon" href="\/assets\/img\/ce-apple-touch-icon-180\.png"/);
-    assert.match(html, /rel="icon" href="\/assets\/img\/ce-favicon\.svg" type="image\/svg\+xml"/);
+    assert.match(html, /rel="icon" href="\/favicon\.ico\?v=2" sizes="any"/);
+    assert.match(html, /rel="apple-touch-icon" href="\/assets\/img\/ce-apple-touch-icon-180\.png\?v=2"/);
+    assert.match(html, /rel="icon" href="\/assets\/img\/ce-favicon\.svg\?v=2" type="image\/svg\+xml"/);
     assert.match(sitemap, new RegExp(`<loc>${canonical.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}<\\/loc>`));
     assert.doesNotMatch(html, /[\u2013\u2014]|IPP|book a call|FORGE/i);
   }

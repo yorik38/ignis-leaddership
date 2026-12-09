@@ -12,6 +12,7 @@
   --ce-white:#fff;
   --ce-accent:#14919b;
   --ce-radius:20px;
+  --ce-body-size:.95rem;
 }
 html{scroll-padding-top:110px}
 body.ce-page{background:var(--ce-white);color:var(--ce-ink)}
@@ -21,11 +22,12 @@ body.ce-page{background:var(--ce-white);color:var(--ce-ink)}
   padding-inline: var(--gutter);
 }
 .ce-page h1,.ce-page h2,.ce-page h3{color:var(--ce-ink);letter-spacing:-.035em;font-weight:600;text-wrap:balance}
-.ce-lede{margin:1.25rem 0 0;max-width:38rem;color:var(--ce-ink-2);font-size:clamp(1.05rem,1.4vw,1.25rem);line-height:1.55}
+main p{font-size:var(--ce-body-size);line-height:1.5}
+.ce-lede{margin:1.25rem 0 0;max-width:38rem;color:var(--ce-ink-2);font-size:var(--ce-body-size);line-height:1.5}
 .ce-feature-line {
   margin: 0 0 .85rem;
   color: var(--ce-ink);
-  font-size: clamp(1.25rem, 2.4vw, 1.6rem);
+  font-size: var(--ce-body-size);
   font-weight: 600;
   line-height: 1.3;
   text-wrap: pretty;
@@ -430,7 +432,7 @@ a.ce-listen-logo:hover{border-color:var(--ce-ink);background:var(--ce-surface)}
 .ce-offer-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(1rem,2vw,1.5rem)}
 .ce-offer{padding:clamp(1.5rem,2.6vw,2.1rem)}
 .ce-offer h2{margin:0;font-size:clamp(1.3rem,1.9vw,1.6rem);line-height:1.15}
-.ce-offer p{margin:.75rem 0 0;color:var(--ce-ink-2);font-size:1rem;line-height:1.55}
+.ce-offer p{margin:.75rem 0 0;color:var(--ce-ink-2);font-size:var(--ce-body-size);line-height:1.5}
 .ce-offer-wide{grid-column:1 / -1}
 .ce-offer-tags{display:flex;flex-wrap:wrap;gap:.5rem;margin:1rem 0 0;padding:0;list-style:none}
 .ce-offer-tags li{padding:.35rem .8rem;border:1px solid var(--ce-line-2);border-radius:999px;font-size:.85rem;font-weight:500;color:var(--ce-ink)}
@@ -447,7 +449,7 @@ a.ce-listen-logo:hover{border-color:var(--ce-ink);background:var(--ce-surface)}
 @media (min-width:961px){.ce-hero-grid{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr)}}
 .ce-hero h1{font-size:clamp(2.15rem,4vw,3.5rem)}
 /* 7 Dec 2026: hero supporting line now matches the podcast paragraph format (size, weight, line height) */
-.ce-hero .ce-lede{max-width:34rem;font-size:clamp(1.05rem,1.45vw,1.25rem);line-height:1.6}
+.ce-hero .ce-lede{max-width:34rem;font-size:var(--ce-body-size);line-height:1.5}
 
 /* 1. Hero platform icons in brand colour, no greyed-out state */
 .ce-listen-logo .ce-icon{width:24px;height:24px}
@@ -479,7 +481,7 @@ a.ce-listen-logo:hover{transform:translateY(-1px);box-shadow:0 4px 12px rgba(16,
 @media (max-width:360px){.ce-podcast-tagline-line{white-space:normal}}
 .ce-podcast-card-compact .ce-podcast-title{margin-top:1.5rem;font-size:clamp(1.35rem,2.2vw,1.8rem)}
 .ce-podcast-copy{max-width:36rem}
-.ce-podcast-about{margin:0 0 1rem;color:var(--ce-ink-2);font-size:clamp(1.05rem,1.45vw,1.25rem);line-height:1.6}
+.ce-podcast-about{margin:0 0 1rem;color:var(--ce-ink-2);font-size:var(--ce-body-size);line-height:1.5}
 .ce-podcast-copy .ce-listen-light{width:auto;margin:2rem 0 0;padding:0;align-items:flex-start;background:transparent;color:var(--ce-ink);text-align:left}
 .ce-listen-light .ce-listen-label{color:var(--ce-ink);font-weight:600}
 .ce-listen-light .ce-listen-list{justify-content:flex-start;flex-wrap:wrap}
@@ -504,16 +506,16 @@ a.ce-listen-logo:hover{transform:translateY(-1px);box-shadow:0 4px 12px rgba(16,
 
 .ce-vault-image video{display:block;width:100%;height:100%;object-fit:cover;background:#111}
 button.ce-btn{cursor:pointer;font-family:inherit}
-.ce-map-coverage{margin:.75rem 0 0;color:var(--ce-ink-2);font-size:1.05rem;line-height:1.55}
-.ce-map-status{margin:1.15rem 0 0;color:var(--ce-ink-2);font-size:1.05rem;line-height:1.55}
+.ce-map-coverage{margin:.75rem 0 0;color:var(--ce-ink-2);font-size:var(--ce-body-size);line-height:1.5}
+.ce-map-status{margin:1.15rem 0 0;color:var(--ce-ink-2);font-size:var(--ce-body-size);line-height:1.5}
 .ce-map-why{margin:1.75rem 0 0}
 .ce-map-why h2{margin:0;font-size:1.2rem;letter-spacing:-.02em;line-height:1.25}
-.ce-map-why p{margin:.65rem 0 0;color:var(--ce-ink-2);font-size:1.05rem;line-height:1.6}
+.ce-map-why p{margin:.65rem 0 0;color:var(--ce-ink-2);font-size:var(--ce-body-size);line-height:1.5}
 .ce-signup-dialog{border:0;border-radius:16px;padding:0;width:calc(100% - 2rem);max-width:28rem;background:#fff;color:var(--ce-ink);font-family:Inter,"Inter Fallback",system-ui,sans-serif;box-shadow:0 16px 50px rgba(0,0,0,.18)}
 .ce-signup-dialog::backdrop{background:rgba(10,16,20,.48)}
 .ce-signup-panel{padding:1.6rem 1.6rem 1.5rem}
 .ce-signup-panel h2{margin:0;font-size:1.45rem;letter-spacing:-.03em;line-height:1.2}
-.ce-signup-panel p{margin:.7rem 0 0;color:var(--ce-ink-2);font-size:1rem;line-height:1.55}
+.ce-signup-panel p{margin:.7rem 0 0;color:var(--ce-ink-2);font-size:var(--ce-body-size);line-height:1.5}
 .ce-signup-form{display:flex;flex-direction:column;gap:1rem;margin-top:1.25rem}
 .ce-signup-form .ce-field{margin:0}
 .ce-signup-consent{margin:0;color:var(--ce-muted);font-size:.85rem;line-height:1.45}
