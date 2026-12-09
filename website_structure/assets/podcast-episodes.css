@@ -90,7 +90,11 @@
   border: 1px solid var(--ce-line, #d9dfe2);
   border-radius: 10px;
   display: block;
+  height: clamp(4.25rem, 9vw, 6.75rem);
+  max-height: 6.75rem;
   object-fit: cover;
+  object-position: 50% 32%;
+  overflow: hidden;
   width: 100%;
 }
 
@@ -215,5 +219,10 @@
 
 @media (max-width: 480px) {
   .ce-episode-row { grid-template-columns: 1fr; }
-  .ce-episode-thumb { max-width: 13rem; }
+  .ce-episode-thumb {
+    aspect-ratio: 16 / 9;
+    height: auto;
+    max-height: 7.3rem;
+    max-width: 13rem;
+  }
 }

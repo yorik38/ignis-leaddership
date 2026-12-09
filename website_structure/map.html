@@ -25,7 +25,7 @@
   <style>@font-face{font-family:"Inter";font-style:normal;font-weight:400 700;font-display:swap;src:url("/assets/fonts/inter-latin.woff2") format("woff2")}@font-face{font-family:"Inter Fallback";src:local("Arial"),local("Liberation Sans"),local("Nimbus Sans");font-style:normal;font-weight:400 700;size-adjust:105.31%;ascent-override:92%;descent-override:22.91%;line-gap-override:0%}@font-face{font-family:"Source Serif 4";font-style:italic;font-weight:500;font-display:swap;src:url("/assets/fonts/source-serif-4-italic-latin.woff2") format("woff2")}</style>
   <link rel="stylesheet" href="/assets/capability.css?v=222">
   <link rel="stylesheet" href="/assets/site-chrome.css?v=54">
-  <link rel="stylesheet" href="/assets/ce-redesign-v2.css?v=20">
+  <link rel="stylesheet" href="/assets/ce-redesign-v2.css?v=21">
 <link rel="icon" href="/favicon.ico?v=2" sizes="any"><link rel="icon" href="/assets/img/ce-favicon.svg?v=2" type="image/svg+xml"><link rel="icon" href="/assets/img/ce-favicon-48.png?v=2" type="image/png" sizes="48x48"><link rel="icon" href="/assets/img/ce-favicon-32.png?v=2" type="image/png" sizes="32x32"><link rel="apple-touch-icon" href="/assets/img/ce-apple-touch-icon-180.png?v=2">
 </head>
 <body class="ce-page" data-header="light">
@@ -45,60 +45,71 @@
 
 <main id="main">
   <section class="ce-page-head" aria-labelledby="map-title">
-    <div class="ce-wrap ce-map-layout">
-      <div>
-        <h1 id="map-title">GB Energy App</h1>
+    <div class="ce-wrap">
+      <h1 id="map-title">GB Energy App</h1>
+      <div class="ce-map-layout">
+        <div>
         <p class="ce-lede ce-feature-line">See how Great Britain’s electricity system fits together.</p>
-        <p class="ce-lede">I started gathering data on generation, the grid and demand because I needed it to understand the system better myself. As the data grew, I turned it into an app so I could share it with anyone interested in the energy transition. The map and reports are free to use, so you can see what’s changing across the system and make better-informed decisions. The app also lets you download an image of the map view you’ve configured, using the Share map button, so you can share it with your network. Please credit Connecting Energy when you do.</p>
+        <p class="ce-lede">The app began with research I wanted to do myself. I needed one evidence base that connected generation, the grid and demand across Great Britain, rather than treating them as separate systems. I built the data, then turned it into a free app so others could explore the same relationships, test assumptions and back decisions with evidence.</p>
+        <p class="ce-lede">What started with Great Britain now connects projects, companies, networks, markets and demand. Use the map to see where the physical system sits, then open Intelligence for the reports, histories and comparisons behind it.</p>
         <div class="ce-hero-actions">
           <a class="ce-btn" href="https://app.connecting-energy.com/">Explore the app</a>
-          <a class="ce-btn ce-btn-ghost" href="/vault"><span>See the map cards</span><svg class="ce-arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
         </div>
-      </div>
-      <figure class="ce-map-figure">
-        <img src="/assets/img/gb-energy-app-map.png?v=2" alt="GB Energy App screenshot with the Connecting Energy header, operating projects across Great Britain and sixteen colour-coded technology filters" width="860" height="1616" decoding="async">
-        <figcaption>Operating generation and storage projects in the GB Energy App. <a href="https://app.connecting-energy.com/data-and-licences">Data and licences</a></figcaption>
-      </figure>
-    </div>
-  </section>
-  <section class="ce-section" style="padding-top:0" aria-labelledby="ce-app-feedback">
-    <div class="ce-wrap">
-      <div class="ce-work">
-        <div>
-          <h2 id="ce-app-feedback">Suggestions for the map?</h2>
-          <p>Tell me what would make the map more useful to you.</p>
         </div>
-        <a class="ce-btn ce-btn-ghost" href="mailto:yorik@ignisleadership.com?subject=GB%20Energy%20App%20map%20feedback">Get in touch</a>
+        <figure class="ce-map-figure">
+          <img src="/assets/img/gb-energy-app-map.png?v=2" alt="GB Energy App map showing generation, storage, grid and demand across Great Britain" width="860" height="1616" decoding="async">
+          <figcaption>Generation, storage, grid and demand in the GB Energy App. <a href="https://app.connecting-energy.com/data-and-licences">Data and licences</a></figcaption>
+        </figure>
       </div>
     </div>
   </section>
-
   <section class="ce-section" style="padding-top:0" aria-labelledby="ce-app-reports">
     <div class="ce-wrap">
       <div class="ce-section-head">
         <h2 id="ce-app-reports">What you can explore</h2>
       </div>
-      <div class="ce-offer-grid">
-        <article class="ce-card ce-offer">
-          <h3>Live power and carbon intensity</h3>
-          <p>See what’s generating electricity, how much Great Britain is importing or exporting, and how carbon intensity varies by region.</p>
-          <p><a class="ce-text-link" href="https://app.connecting-energy.com/static/live.html">GB power flow</a> · <a class="ce-text-link" href="https://app.connecting-energy.com/static/carbon-intensity.html">Carbon intensity</a></p>
+      <div class="ce-map-explore-grid">
+        <article class="ce-card ce-map-explore-card">
+          <div class="ce-map-explore-media ce-map-explore-media-map">
+            <img src="/assets/img/gb-energy-app-map.png?v=2" alt="GB Energy App map showing energy projects and infrastructure across Great Britain" width="860" height="1616" loading="lazy" decoding="async">
+          </div>
+          <div class="ce-map-explore-copy">
+            <p class="ce-eyebrow">Map</p>
+            <h3>See the physical energy system</h3>
+            <p>Layer generation and storage projects with transmission and distribution infrastructure, grid connections, data centres and other major sources of demand. Filter the view, inspect individual assets and share the map you have configured.</p>
+            <a class="ce-text-link" href="https://app.connecting-energy.com/">Open the map</a>
+          </div>
         </article>
-        <article class="ce-card ce-offer">
-          <h3>Projects and company portfolios</h3>
-          <p>Follow projects from planning through to operation and see which companies are developing, owning and operating them.</p>
-          <p><a class="ce-text-link" href="https://app.connecting-energy.com/static/projects.html">Projects</a> · <a class="ce-text-link" href="https://app.connecting-energy.com/static/developers.html">Company portfolios</a></p>
+        <article class="ce-card ce-map-explore-card">
+          <div class="ce-map-explore-media ce-map-explore-media-intelligence">
+            <img src="/assets/img/vault/vault-cfd-prices-540x675.webp" alt="Connecting Energy analysis of Contracts for Difference prices" width="540" height="675" loading="lazy" decoding="async">
+          </div>
+          <div class="ce-map-explore-copy">
+            <p class="ce-eyebrow">Intelligence</p>
+            <h3>Understand what sits behind the map</h3>
+            <p>Explore live power flows, wholesale prices and regional carbon intensity, then go deeper into CfD awards and costs, project timelines, company portfolios and ownership, grid connection changes and data centre intelligence.</p>
+            <ul class="ce-map-link-list">
+              <li><a href="https://app.connecting-energy.com/static/live.html">Power and prices</a></li>
+              <li><a href="https://app.connecting-energy.com/static/carbon-intensity.html">Carbon intensity</a></li>
+              <li><a href="https://app.connecting-energy.com/static/cfd.html">CfD intelligence</a></li>
+              <li><a href="https://app.connecting-energy.com/static/projects.html">Project intelligence</a></li>
+              <li><a href="https://app.connecting-energy.com/static/developers.html">Company portfolios</a></li>
+              <li><a href="https://app.connecting-energy.com/static/grid.html">Grid changes</a></li>
+            </ul>
+          </div>
         </article>
-        <article class="ce-card ce-offer">
-          <h3>Grid connection updates</h3>
-          <p>Track what’s changing in the transmission connection queue, which projects are affected and how their connection dates are moving.</p>
-          <p><a class="ce-text-link" href="https://app.connecting-energy.com/static/grid.html">See grid queue changes</a></p>
-        </article>
-        <article class="ce-card ce-offer">
-          <h3>Contracts for Difference</h3>
-          <p>See which projects won contracts, the prices they secured and what the contracts have paid out or returned so far.</p>
-          <p><a class="ce-text-link" href="https://app.connecting-energy.com/static/cfd.html">CfD awards and costs</a></p>
-        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="ce-section" style="padding-top:0" aria-labelledby="ce-app-feedback">
+    <div class="ce-wrap">
+      <div class="ce-work">
+        <div>
+          <h2 id="ce-app-feedback">What should the app connect next?</h2>
+          <p>Tell me which data, report or relationship would make the system easier to understand.</p>
+        </div>
+        <a class="ce-btn ce-btn-ghost" href="mailto:yorik@ignisleadership.com?subject=GB%20Energy%20App%20feedback">Get in touch</a>
       </div>
     </div>
   </section>

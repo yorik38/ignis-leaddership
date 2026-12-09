@@ -26,14 +26,23 @@ test('hero brand uses the stacked logo; the one-line lockup stays in the header'
   assert.doesNotMatch(brand, /horizontal/);
 });
 
-test('follow strip pills keep their names and carry brand-colour icon classes', () => {
+test('follow strip keeps the wider brand channels and leaves podcast platforms in the hero', () => {
   for (const page of ['index.html', 'podcast.html']) {
     const html = read(page);
     const strip = html.slice(html.indexOf('<ul class="ce-platforms">'), html.indexOf('</ul>', html.indexOf('<ul class="ce-platforms">')));
-    for (const [cls, name] of [['substack', 'Substack'], ['linkedin', 'LinkedIn'], ['x', 'X'], ['instagram', 'Instagram'], ['youtube', 'YouTube']]) {
+    for (const [cls, name] of [['substack', 'Substack'], ['linkedin', 'LinkedIn'], ['x', 'X'], ['instagram', 'Instagram']]) {
       assert.match(strip, new RegExp(`ce-brand-${cls}"[^>]*>[\\s\\S]*?<span>${name}</span>`), `${page} ${name}`);
     }
+    assert.doesNotMatch(strip, /ce-brand-(?:youtube|spotify|apple)/, `${page} repeats podcast platforms`);
   }
+});
+
+test('mobile episode preview uses a bounded photographic thumbnail', () => {
+  const podcast = read('podcast.html');
+  assert.match(podcast, /class="ce-episode-thumb" src="\/assets\/img\/yorik-green-portrait\.jpg"/);
+  const episodeCss = read('assets/podcast-episodes.css');
+  assert.match(episodeCss, /\.ce-episode-thumb\s*\{[\s\S]*?max-height:\s*6\.75rem/);
+  assert.match(episodeCss, /@media \(max-width: 480px\)[\s\S]*?\.ce-episode-thumb\s*\{[\s\S]*?max-height:\s*7\.3rem/);
 });
 
 test('homepage podcast section: compact card left, about text and listen links right', () => {
