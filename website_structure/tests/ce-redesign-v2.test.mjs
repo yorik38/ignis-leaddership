@@ -51,16 +51,16 @@ test('podcast buttons link to the published channels without launch placeholders
   }
 });
 
-test('vault page offers 18 cards, including one MP4, with downloads on disk', () => {
+test('vault page offers 19 cards, including one MP4, with downloads on disk', () => {
   const vault = read('vault.html');
-  assert.equal((vault.match(/class="ce-vault-item[ "]/g) || []).length, 18);
+  assert.equal((vault.match(/class="ce-vault-item[ "]/g) || []).length, 19);
   const png = [...vault.matchAll(/href="(\/assets\/img\/vault\/[^"]+-1080x1350\.png)" download=/g)].map((m) => m[1]);
-  assert.equal(new Set(png).size, 17);
+  assert.equal(new Set(png).size, 18);
   for (const href of png) assert.ok(existsSync(join(site, href)), href);
   assert.match(vault, /href="\/assets\/img\/vault\/vault-battery-decade\.mp4" download="connecting-energy-battery-decade\.mp4"/);
   assert.ok(existsSync(join(site, 'assets/img/vault/vault-battery-decade.mp4')));
   const thumbs = readdirSync(join(site, 'assets/img/vault')).filter((f) => f.endsWith('-540x675.webp'));
-  assert.equal(thumbs.length, 18);
+  assert.equal(thumbs.length, 19);
   for (const gone of ['vault-who-pays', 'vault-supply-risk', 'vault-ar8-offshore', 'vault-ijv']) {
     assert.equal(vault.includes(gone), false, gone);
     assert.equal(existsSync(join(site, `assets/img/vault/${gone}-1080x1350.png`)), false, gone);
