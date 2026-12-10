@@ -69,6 +69,7 @@ test('vault page offers 20 cards, including one MP4, with downloads on disk', ()
 
 test('map page describes the free GB Energy App and links to the live app', () => {
   const map = read('map.html');
+  const css = read('assets/ce-redesign-v2.css');
   assert.match(map, /<h1 id="map-title">GB Energy App<\/h1>/);
   assert.match(map, /The app began with research I wanted to do myself/);
   assert.match(map, /connected generation, the grid and demand across Great Britain/);
@@ -79,9 +80,13 @@ test('map page describes the free GB Energy App and links to the live app', () =
   assert.match(map, /gb-energy-app-map-desktop\.webp/);
   assert.match(map, /Generation[\s\S]*Grid layers[\s\S]*Live data[\s\S]*Carbon intensity/);
   assert.match(map, /See the physical energy system/);
-  assert.match(map, /Understand what sits behind the map/);
+  assert.match(map, /Follow power, prices and carbon/);
+  assert.match(map, /Connect portfolios to projects/);
+  assert.match(map, /Understand awards and costs/);
   assert.match(map, /data centres and other major sources of demand/);
-  assert.match(map, /CfD awards and costs, project timelines, company portfolios and ownership/);
+  assert.match(map, /GB power flow[\s\S]*Wholesale power prices[\s\S]*Carbon intensity/);
+  assert.match(map, /Project intelligence[\s\S]*Company portfolios[\s\S]*Grid changes/);
+  assert.match(css, /\.ce-map-explore-media img\{[^}]*object-fit:contain/);
   assert.doesNotMatch(map, /ce-back|class="ce-status"|Back to home/);
 });
 
