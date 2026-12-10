@@ -20,7 +20,7 @@ function walk(dir, files = []) {
 }
 
 const pages = walk(root).filter(path => path.endsWith(".html") && !path.includes("/partials/"));
-const capabilityPages = pages.filter(path => readFileSync(path, "utf8").includes("capability.js?v=24"));
+const capabilityPages = pages.filter(path => readFileSync(path, "utf8").includes("capability.js?v=25"));
 const signupPages = pages.filter(path => readFileSync(path, "utf8").includes('class="signal-signup-form"'));
 
 test("newsletter journey registers with the CRM before offering Substack confirmation", () => {
@@ -50,7 +50,7 @@ test("all capability pages load the journey first and retain the requested GA4 p
   for (const path of capabilityPages) {
     const html = readFileSync(path, "utf8");
     const journeyAt = html.indexOf("subscription-journey.js?v=2");
-    const capabilityAt = html.indexOf("capability.js?v=24");
+    const capabilityAt = html.indexOf("capability.js?v=25");
     assert.ok(journeyAt >= 0 && journeyAt < capabilityAt, relative(root, path));
   }
   assert.match(capability, /G-XVS1KT7XS8/);

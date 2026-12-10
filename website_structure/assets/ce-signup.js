@@ -86,6 +86,7 @@
             '<div class="form-honeypot" aria-hidden="true"><label>Company website<input type="text" name="company_website" tabindex="-1" autocomplete="off" aria-hidden="true"></label></div>' +
             '<div class="ce-field"><label for="ce-signup-email">Email</label><input id="ce-signup-email" name="email" type="email" inputmode="email" autocomplete="email" required></div>' +
             '<p class="ce-signup-consent">We\'ll use your email to keep you up to date. Read the <a href="/privacy">privacy policy</a>.</p>' +
+            '<div class="turnstile-slot" data-turnstile></div>' +
             '<p class="ce-signup-error" data-signup-error hidden></p>' +
             '<div class="ce-signup-actions">' +
               '<button type="submit" class="ce-btn" data-signup-submit>Continue</button>' +
@@ -169,6 +170,7 @@
     dialog.querySelector("[data-signup-form-state]").hidden = false;
     dialog.querySelector("[data-signup-thanks]").hidden = true;
     if (!dialog.open) dialog.showModal();
+    if (root.ignisMountTurnstile) root.ignisMountTurnstile();
     if (email && email.focus) email.focus();
   }
 
@@ -231,6 +233,7 @@
             : "That didn't go through. Please try again in a minute.";
           err.hidden = false;
         }
+        if (root.ignisResetTurnstile) root.ignisResetTurnstile(form);
         if (button) { button.disabled = false; button.textContent = label; }
         return;
       }
@@ -259,6 +262,7 @@
         err.textContent = "That didn't go through. Please try again in a minute.";
         err.hidden = false;
       }
+      if (root.ignisResetTurnstile) root.ignisResetTurnstile(form);
       if (button) { button.disabled = false; button.textContent = label; }
     });
   }
