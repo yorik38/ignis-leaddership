@@ -75,6 +75,9 @@ test('map page describes the free GB Energy App and links to the live app', () =
   assert.match(map, /href="https:\/\/app\.connecting-energy\.com\/">Explore the app<\/a>/);
   assert.doesNotMatch(map, /data-ce-signup="map_launch"|Get notified at launch/);
   assert.match(map, /class="ce-map-explore-grid"/);
+  assert.match(map, /class="ce-app-preview"/);
+  assert.match(map, /gb-energy-app-map-desktop\.webp/);
+  assert.match(map, /Generation[\s\S]*Grid layers[\s\S]*Live data[\s\S]*Carbon intensity/);
   assert.match(map, /See the physical energy system/);
   assert.match(map, /Understand what sits behind the map/);
   assert.match(map, /data centres and other major sources of demand/);

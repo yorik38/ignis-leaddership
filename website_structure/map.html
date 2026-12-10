@@ -25,7 +25,7 @@
   <style>@font-face{font-family:"Inter";font-style:normal;font-weight:400 700;font-display:swap;src:url("/assets/fonts/inter-latin.woff2") format("woff2")}@font-face{font-family:"Inter Fallback";src:local("Arial"),local("Liberation Sans"),local("Nimbus Sans");font-style:normal;font-weight:400 700;size-adjust:105.31%;ascent-override:92%;descent-override:22.91%;line-gap-override:0%}@font-face{font-family:"Source Serif 4";font-style:italic;font-weight:500;font-display:swap;src:url("/assets/fonts/source-serif-4-italic-latin.woff2") format("woff2")}</style>
   <link rel="stylesheet" href="/assets/capability.css?v=222">
   <link rel="stylesheet" href="/assets/site-chrome.css?v=54">
-  <link rel="stylesheet" href="/assets/ce-redesign-v2.css?v=21">
+  <link rel="stylesheet" href="/assets/ce-redesign-v2.css?v=22">
 <link rel="icon" href="/favicon.ico?v=2" sizes="any"><link rel="icon" href="/assets/img/ce-favicon.svg?v=2" type="image/svg+xml"><link rel="icon" href="/assets/img/ce-favicon-48.png?v=2" type="image/png" sizes="48x48"><link rel="icon" href="/assets/img/ce-favicon-32.png?v=2" type="image/png" sizes="32x32"><link rel="apple-touch-icon" href="/assets/img/ce-apple-touch-icon-180.png?v=2">
 </head>
 <body class="ce-page" data-header="light">
@@ -46,18 +46,40 @@
 <main id="main">
   <section class="ce-page-head" aria-labelledby="map-title">
     <div class="ce-wrap">
-      <h1 id="map-title">GB Energy App</h1>
       <div class="ce-map-layout">
         <div>
-        <p class="ce-lede ce-feature-line">See how Great Britain’s electricity system fits together.</p>
-        <p class="ce-lede">The app began with research I wanted to do myself. I needed one evidence base that connected generation, the grid and demand across Great Britain, rather than treating them as separate systems. I built the data, then turned it into a free app so others could explore the same relationships, test assumptions and back decisions with evidence.</p>
-        <p class="ce-lede">What started with Great Britain now connects projects, companies, networks, markets and demand. Use the map to see where the physical system sits, then open Intelligence for the reports, histories and comparisons behind it.</p>
-        <div class="ce-hero-actions">
-          <a class="ce-btn" href="https://app.connecting-energy.com/">Explore the app</a>
-        </div>
+          <h1 id="map-title">GB Energy App</h1>
+          <p class="ce-lede ce-feature-line">See how Great Britain’s electricity system fits together.</p>
+          <p class="ce-lede">The app began with research I wanted to do myself. I needed one evidence base that connected generation, the grid and demand across Great Britain, rather than treating them as separate systems. I built the data, then turned it into a free app so others could explore the same relationships, test assumptions and back decisions with evidence.</p>
+          <p class="ce-lede">What started with Great Britain now connects projects, companies, networks, markets and demand. Use the map to see where the physical system sits, then open Intelligence for the reports, histories and comparisons behind it.</p>
+          <div class="ce-hero-actions">
+            <a class="ce-btn" href="https://app.connecting-energy.com/">Explore the app</a>
+          </div>
         </div>
         <figure class="ce-map-figure">
-          <img src="/assets/img/gb-energy-app-map.png?v=2" alt="GB Energy App map showing generation, storage, grid and demand across Great Britain" width="860" height="1616" decoding="async">
+          <div class="ce-app-preview" role="img" aria-label="GB Energy App with project filters, the Great Britain map and Intelligence links">
+            <div class="ce-app-preview-bar">
+              <span>Connecting <strong>Energy</strong></span>
+              <span>Intelligence⌄</span>
+            </div>
+            <div class="ce-app-preview-body">
+              <div class="ce-app-preview-panel ce-app-preview-filters" aria-hidden="true">
+                <strong>Generation</strong>
+                <span>Battery storage</span>
+                <span>Solar</span>
+                <span>Onshore wind</span>
+                <strong>Grid layers</strong>
+                <span>Transmission</span>
+              </div>
+              <img src="/assets/img/gb-energy-app-map-desktop.webp?v=1" alt="" width="1120" height="945" decoding="async">
+              <div class="ce-app-preview-panel ce-app-preview-intelligence" aria-hidden="true">
+                <strong>Live data</strong>
+                <span>Power prices</span>
+                <span>GB power flow</span>
+                <span>Carbon intensity</span>
+              </div>
+            </div>
+          </div>
           <figcaption>Generation, storage, grid and demand in the GB Energy App. <a href="https://app.connecting-energy.com/data-and-licences">Data and licences</a></figcaption>
         </figure>
       </div>
