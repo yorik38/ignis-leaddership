@@ -421,6 +421,7 @@ a.ce-listen-logo:hover{border-color:var(--ce-ink);background:var(--ce-surface)}
 
 /* Enquiry form */
 .ce-guest-form{position:relative;display:flex;flex-direction:column;gap:1.1rem}
+.ce-guest-form[hidden],.ce-enquiry-promise[hidden]{display:none}
 .ce-field{display:flex;flex-direction:column;gap:.35rem;min-width:0}
 .ce-field-wide{grid-column:1 / -1}
 .ce-field label{font-size:.85rem;font-weight:600;color:var(--ce-ink)}

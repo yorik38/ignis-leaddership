@@ -60,6 +60,8 @@
         var done = false;
         if (res.status === 200 && res.data && res.data.ok) {
           form.hidden = true;
+          var promise = document.querySelector("[data-enquiry-promise]");
+          if (promise) promise.hidden = true;
           if (status) {
             status.hidden = false;
             if (status.focus) status.focus();
