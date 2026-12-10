@@ -22,6 +22,26 @@
   },
   "redirects": [
     {
+      "source": "/resources",
+      "destination": "/articles",
+      "permanent": true
+    },
+    {
+      "source": "/resources.html",
+      "destination": "/articles",
+      "permanent": true
+    },
+    {
+      "source": "/resources/:path*",
+      "destination": "/articles",
+      "permanent": true
+    },
+    {
+      "source": "/reports/:path*",
+      "destination": "/articles",
+      "permanent": true
+    },
+    {
       "source": "/",
       "has": [
         { "type": "host", "value": "(?:www\\.)?ignisleadership\\.com" }
@@ -69,67 +89,67 @@
     },
     {
       "source": "/reports",
-      "destination": "/resources",
+      "destination": "/articles",
       "permanent": true
     },
     {
       "source": "/reports.html",
-      "destination": "/resources",
+      "destination": "/articles",
       "permanent": true
     },
     {
       "source": "/white-papers",
-      "destination": "/resources",
+      "destination": "/articles",
       "permanent": true
     },
     {
       "source": "/white-papers.html",
-      "destination": "/resources",
+      "destination": "/articles",
       "permanent": true
     },
     {
       "source": "/guides",
-      "destination": "/resources",
+      "destination": "/articles",
       "permanent": true
     },
     {
       "source": "/guides/:path*",
-      "destination": "/resources",
+      "destination": "/articles",
       "permanent": true
     },
     {
       "source": "/resources/ai-augmented-bid-practice",
-      "destination": "/resources",
+      "destination": "/articles",
       "permanent": true
     },
     {
       "source": "/resources/bid-agent-maturity",
-      "destination": "/resources",
+      "destination": "/articles",
       "permanent": true
     },
     {
       "source": "/resources/choose-first-ai-bid-use-case",
-      "destination": "/resources",
+      "destination": "/articles",
       "permanent": true
     },
     {
       "source": "/rfp-software-vs-agentic-bid-system",
-      "destination": "/resources",
+      "destination": "/articles",
       "permanent": true
     },
     {
       "source": "/resources/guide-01-bids",
-      "destination": "/resources/route-to-market",
+      "destination": "/articles",
       "permanent": true
     },
     {
       "source": "/resources/bids-won-on-evidence",
-      "destination": "/resources/route-to-market",
+      "destination": "/articles",
       "permanent": true
     },
     {
       "source": "/resources/commercial-system-for-your-pipeline",
-      "destination": "/resources/procurement",
+      "destination": "/articles",
       "permanent": true
     },
     {

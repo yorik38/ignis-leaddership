@@ -23,7 +23,7 @@ test('Contact page uses the Connecting Energy enquiry form, not the old HubSpot 
     assert.ok(contact.includes(topic), topic);
   }
   assert.match(contact, /Yorik reads every message personally and replies within 2 working days/);
-  assert.match(contact, /talk it through in 30 minutes/);
+  assert.doesNotMatch(contact, /calendly|talk it through in 30 minutes/i);
   assert.match(contact, /id="enquiry-thanks"/);
   assert.doesNotMatch(contact, /id="hubspot-contact-form"|js-eu1\.hsforms\.net|hbspt\.forms\.create/);
   assert.doesNotMatch(contact, /Where does it hurt|class="page-hero|class="band band-dark home-community"/);

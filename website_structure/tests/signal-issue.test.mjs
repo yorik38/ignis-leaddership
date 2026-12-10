@@ -65,7 +65,7 @@ test("Signal Issue 2 publishes the approved Gate 2 article", () => {
   assert.match(gate, /signal-gate2-cover\.webp/);
   assert.match(gate, /<figcaption><strong>Figure 1\.<\/strong> <em>Where the Gate 2 process stands on 21 October 2026: Phase 1 offers are being issued, Phase 2 comes next, and the next application window has no date\.<\/em><\/figcaption>/);
   assert.match(gate, /signal-2-gate2-status-article-1600x900\.png 1600w, \/assets\/img\/signal-2-gate2-status-article-1600x900@2x\.png 3200w/);
-  assert.match(gate, /<figcaption><strong>Figure 2\.<\/strong> <em>Only 20\.8 GW of the 604 GW transmission queue carried a Gate 2 label on 16 October, partly because the label only appears once an agreement is countersigned\. From this month's <a href="https:\/\/connecting-energy\.com\/reports\/market-monitor-2026-10">Ignis Market Monitor: October 2026<\/a>, which covers the queue in more depth\.<\/em><\/figcaption>/);
+  assert.match(gate, /<figcaption><strong>Figure 2\.<\/strong> <em>Only 20\.8 GW of the 604 GW transmission queue carried a Gate 2 label on 16 October, partly because the label only appears once an agreement is countersigned\. From this month's Ignis Market Monitor: October 2026, which covers the queue in more depth\.<\/em><\/figcaption>/);
   assert.match(gate, /fig-monitor-tec-queue-gate\.png/);
   assert.match(gate, /<figcaption><strong>Figure 3\.<\/strong> <em>Gate 2 milestones M1 to M8 in plain words\. M1 to M3 carry termination risk\.<\/em><\/figcaption>/);
   assert.match(gate, /signal-2-gate2-milestones-article-1600x900@2x\.png/);

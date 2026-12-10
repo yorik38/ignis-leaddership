@@ -24,8 +24,11 @@ function tag(html, attribute, key) {
 const seenCanonical = new Set();
 const seenTitles = new Set();
 
+const retired = (name) => name === 'resources.html' || /^(resources|reports)\//.test(name);
+
 for (const file of pages(site)) {
   const name = relative(site, file);
+  if (retired(name)) continue;
   test(`${name} has consistent metadata`, () => {
     const html = readFileSync(file, 'utf8');
     const title = html.match(/<title>([^<]+)<\/title>/i)?.[1];

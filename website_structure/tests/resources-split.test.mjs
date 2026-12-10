@@ -228,28 +228,17 @@ test('Resources navigation and canonical routes point to the Research hub', () =
     assert.doesNotMatch(part, /href="\/(reports|white-papers|guides)"/);
   }
   const sitemap = read('sitemap.xml');
-  assert.match(sitemap, /<loc>https:\/\/connecting-energy\.com\/resources<\/loc>/);
-  assert.match(sitemap, /<loc>https:\/\/connecting-energy\.com\/resources\/agentic-transformation-for-energy-developers<\/loc>/);
-  assert.match(sitemap, /<loc>https:\/\/connecting-energy\.com\/reports\/market-monitor-2026-10<\/loc>/);
-  assert.doesNotMatch(sitemap, /<loc>https:\/\/connecting-energy\.com\/(reports|white-papers)<\/loc>/);
-  const llms = read('llms.txt');
-  assert.match(llms, /\[Research\]\(https:\/\/connecting-energy\.com\/resources\)/);
-  assert.match(llms, /resources\/agentic-transformation-for-energy-developers/);
-  assert.doesNotMatch(llms, /ignisleadership\.com\/(white-papers|reports)\)/);
+  assert.doesNotMatch(sitemap, /<loc>https:\/\/connecting-energy\.com\/(resources|reports|white-papers|guides)[^<]*<\/loc>/);
+  assert.doesNotMatch(read('llms.txt'), /connecting-energy\.com\/(resources|reports)/);
   const redirects = JSON.parse(read('vercel.json')).redirects;
   const to = (source) => redirects.find((rule) => rule.source === source)?.destination;
-  assert.equal(to('/resources'), undefined, '/resources is now a page');
-  for (const source of ['/reports', '/reports.html', '/white-papers', '/white-papers.html', '/guides', '/guides/:path*',
-    '/resources/ai-augmented-bid-practice', '/resources/bid-agent-maturity', '/resources/choose-first-ai-bid-use-case',
-    '/rfp-software-vs-agentic-bid-system']) assert.equal(to(source), '/resources', source);
-  assert.equal(to('/resources/guide-01-bids'), '/resources/route-to-market');
-  assert.equal(to('/resources/bids-won-on-evidence'), '/resources/route-to-market');
-  assert.equal(to('/resources/commercial-system-for-your-pipeline'), '/resources/procurement');
+  for (const source of ['/resources', '/resources.html', '/resources/:path*', '/reports/:path*', '/reports', '/reports.html',
+    '/white-papers', '/white-papers.html', '/guides', '/guides/:path*', '/rfp-software-vs-agentic-bid-system',
+    '/resources/bids-won-on-evidence', '/resources/commercial-system-for-your-pipeline']) assert.equal(to(source), '/articles', source);
   const catchAll = redirects.findIndex((rule) => rule.source === '/:path*.html');
-  for (const source of ['/reports.html', '/white-papers.html']) {
+  for (const source of ['/resources.html', '/reports.html', '/white-papers.html']) {
     assert.ok(redirects.findIndex((rule) => rule.source === source) < catchAll, `${source} must win over the .html catch-all`);
   }
-  assert.ok(!redirects.some((rule) => /^\/reports\/|^\/resources\/agentic/.test(rule.source)), 'live item URLs keep working');
 });
 
 test('Research hub loads shared chrome after the legacy page styles', () => {

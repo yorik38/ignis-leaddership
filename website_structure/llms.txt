@@ -26,17 +26,8 @@ Commercial and transformation leaders who want to redesign existing work or deve
 - [Governed agentic system brochure](https://connecting-energy.com/assets/downloads/ignis-governed-agentic-system-brochure.pdf): a free, ungated overview of how people, agents, knowledge and controls work together across bids and tenders.
 
 
-## Research
-
-- [Research](https://connecting-energy.com/resources): guides, white papers and monthly reports on taking energy projects from early stage development to financial close.
-- [Agentic Transformation for Energy Developers](https://connecting-energy.com/resources/agentic-transformation-for-energy-developers): a practical guide to introducing agents at onshore and offshore developers in the UK and Europe, from early stage development to financial close. Free PDF with an email.
-- [Route to Market for Energy Developers](https://connecting-energy.com/resources/route-to-market): CfD rounds, merchant, corporate PPAs and private wire, for onshore and offshore projects in the UK and Europe. Rounds are crowded. Winners pick their route early and arrive with the case built.
-- [Procurement for Energy Developers](https://connecting-energy.com/resources/procurement): How developers fast-track supplier choice, contracts and the lender pack, onshore and offshore, with the team they have.
-- [Ignis Market Monitor: October 2026](https://connecting-energy.com/reports/market-monitor-2026-10): What moved in power, offshore wind and onshore renewables this month, and what is due next.
-
 ## Practical insights
 
-- [RFP software or a bespoke agentic bid workflow?](https://connecting-energy.com/resources): a buyer guide comparing established proposal-response software with a governed workflow designed around complex bid work, including when the right answer is both.
 - [Why do unclear tenders produce incomparable bids?](https://connecting-energy.com/insights/why-do-unclear-tenders-produce-incomparable-bids): how unclear requirements, interfaces and evaluation methods cause suppliers to answer different versions of the tender.
 - [When do tender clarifications become a second specification?](https://connecting-energy.com/insights/when-do-tender-clarifications-become-a-second-specification): when clarification answers alter scope, risk or evidence, the log becomes part of the controlled commercial baseline.
 - [Is commercial work too judgement-heavy for AI agents?](https://connecting-energy.com/insights/is-commercial-work-too-judgement-heavy-for-ai-agents): why the work surrounding commercial decisions suits governed agents precisely because the decisions must remain human.

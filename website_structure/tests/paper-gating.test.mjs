@@ -330,7 +330,7 @@ test("download PDFs revalidate, and only the guide PDF is noindex", () => {
   assert.ok(vercel.redirects.some((rule) => rule.source === "/how-ignis-works" && rule.destination === "/services"));
 });
 
-test("llms.txt points at the paper pages and not their PDFs", () => {
+test("llms.txt leaves out the retired download pages and their PDFs", () => {
   const llms = readFileSync(join(root, "llms.txt"), "utf8");
   const brochure = "- [Governed agentic system brochure](https://connecting-energy.com/assets/downloads/ignis-governed-agentic-system-brochure.pdf): a free, ungated overview of how people, agents, knowledge and controls work together across bids and tenders.";
   assert.ok(llms.includes(brochure));
@@ -344,10 +344,7 @@ test("llms.txt points at the paper pages and not their PDFs", () => {
   ]) {
     assert.equal(llms.includes(name), false, name);
   }
-  assert.match(llms, /\/resources\/route-to-market\)/);
-  assert.match(llms, /\/resources\/procurement\)/);
-  assert.match(llms, /\/reports\/market-monitor-2026-10\)/);
-  assert.match(llms, /\/resources\/agentic-transformation-for-energy-developers\)/);
+  assert.doesNotMatch(llms, /connecting-energy\.com\/(resources|reports)/, "retired download pages stay out of llms.txt");
   const vercel = JSON.parse(readFileSync(join(root, "vercel.json"), "utf8"));
   const redirectSources = new Set(vercel.redirects
     .filter((rule) => (rule.has || []).every((condition) =>
