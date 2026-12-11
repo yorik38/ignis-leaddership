@@ -52,6 +52,69 @@
     svg.appendChild(path); a.appendChild(svg);
     li.appendChild(a); return li;
   }
+  var vaultCategories = {
+    "suppliers-post-ovo": { label: "Markets & bills", topics: ["markets"] },
+    "suppliers": { label: "Markets & bills", topics: ["markets"] },
+    "scotwind-grid": { label: "Offshore wind", topics: ["offshore-wind", "grid"] },
+    "europe-ev-uptake": { label: "Energy system", topics: ["energy-system"] },
+    "ed3-distribution": { label: "Grid", topics: ["grid"] },
+    "battery-value": { label: "Batteries", topics: ["batteries", "markets"] },
+    "energy-mix": { label: "Energy system", topics: ["energy-system"] },
+    "grid-build": { label: "Grid", topics: ["grid"] },
+    "renewables-china": { label: "Energy system", topics: ["energy-system"] },
+    "neso-12-zones": { label: "Grid", topics: ["grid"] },
+    "fusion-treemap": { label: "Nuclear", topics: ["nuclear"] },
+    "smr": { label: "Nuclear", topics: ["nuclear"] },
+    "price-cap-38p": { label: "Markets & bills", topics: ["markets"] },
+    "ar8-eligible": { label: "Offshore wind", topics: ["offshore-wind"] },
+    "cfd-industry": { label: "Offshore wind", topics: ["offshore-wind"] },
+    "days-of-pay": { label: "Markets & bills", topics: ["markets"] },
+    "battery-decade": { label: "Batteries", topics: ["batteries"] },
+    "grid-queue": { label: "Grid", topics: ["grid"] },
+    "morgan": { label: "Offshore wind", topics: ["offshore-wind"] },
+    "batteries-11gw": { label: "Batteries", topics: ["batteries"] },
+    "offshore-43gw": { label: "Offshore wind", topics: ["offshore-wind"] },
+    "consented-68gw": { label: "Batteries", topics: ["batteries"] },
+    "germany-handback": { label: "Offshore wind", topics: ["offshore-wind"] },
+    "offshore-ownership": { label: "Offshore wind", topics: ["offshore-wind"] },
+    "queue-six-in-ten": { label: "Batteries", topics: ["batteries", "grid"] },
+    "cfd-prices": { label: "Offshore wind", topics: ["offshore-wind", "markets"] }
+  };
+  var vaultItems = Array.prototype.slice.call(document.querySelectorAll(".ce-vault-item"));
+  var vaultFilterButtons = Array.prototype.slice.call(document.querySelectorAll("[data-vault-filter]"));
+  if (vaultItems.length && vaultFilterButtons.length) {
+    vaultItems.forEach(function (item) {
+      var download = item.querySelector("[data-ce-card]");
+      var category = download && vaultCategories[download.getAttribute("data-ce-card")];
+      if (!category) return;
+      item.setAttribute("data-vault-topics", category.topics.join(" "));
+      var body = item.querySelector(".ce-vault-body");
+      if (body) body.insertBefore(el("span", "ce-vault-topic", category.label), body.firstChild);
+    });
+    vaultFilterButtons.forEach(function (button) {
+      var filter = button.getAttribute("data-vault-filter");
+      var count = filter === "all" ? vaultItems.length : vaultItems.filter(function (item) {
+        return (item.getAttribute("data-vault-topics") || "").split(" ").indexOf(filter) !== -1;
+      }).length;
+      var countNode = button.querySelector("[data-filter-count]");
+      if (countNode) countNode.textContent = String(count);
+      button.addEventListener("click", function () {
+        vaultItems.forEach(function (item) {
+          var topics = (item.getAttribute("data-vault-topics") || "").split(" ");
+          item.hidden = filter !== "all" && topics.indexOf(filter) === -1;
+        });
+        vaultFilterButtons.forEach(function (other) {
+          var active = other === button;
+          other.classList.toggle("is-active", active);
+          other.setAttribute("aria-pressed", active ? "true" : "false");
+        });
+        var status = document.querySelector("[data-vault-filter-status]");
+        if (status) status.textContent = filter === "all" ? "Showing all " + count + " cards" : "Showing " + count + " " + button.childNodes[0].textContent.trim() + " cards";
+      });
+    });
+    var initialStatus = document.querySelector("[data-vault-filter-status]");
+    if (initialStatus) initialStatus.textContent = "Showing all " + vaultItems.length + " cards";
+  }
   var lists = document.querySelectorAll("[data-ce-feed]");
   if (!lists.length || !window.fetch) return;
   var cache = {};

@@ -67,6 +67,21 @@ test('vault page offers 26 cards, including one MP4, with downloads on disk', ()
   }
 });
 
+test('vault filters cover every card and expose accessible category controls', () => {
+  const vault = read('vault.html');
+  const script = read('assets/ce-redesign-v2.js');
+  for (const filter of ['all', 'grid', 'offshore-wind', 'batteries', 'markets', 'nuclear', 'energy-system']) {
+    assert.match(vault, new RegExp(`data-vault-filter="${filter}"`));
+  }
+  assert.match(vault, /role="group" aria-label="Filter Vault cards"/);
+  assert.match(vault, /data-vault-filter-status aria-live="polite"/);
+  const slugs = [...vault.matchAll(/data-ce-card="([^"]+)"/g)].map((match) => match[1]);
+  assert.equal(slugs.length, 26);
+  for (const slug of slugs) assert.match(script, new RegExp(`"${slug}"\\s*:`), slug);
+  assert.match(script, /ce-vault-topic/);
+  assert.match(script, /item\.hidden = filter !== "all"/);
+});
+
 test('map page describes the free GB Energy App and links to the live app', () => {
   const map = read('map.html');
   const css = read('assets/ce-redesign-v2.css');

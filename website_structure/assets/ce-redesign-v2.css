@@ -294,11 +294,20 @@ a.ce-listen-item:hover{border-color:#fff}
 .ce-page-head h1{margin:0;font-size:clamp(2.4rem,5.4vw,4.4rem);line-height:1.03;letter-spacing:-.045em}
 
 /* Vault grid */
+.ce-vault-filters{display:flex;flex-wrap:wrap;gap:.65rem;margin-top:clamp(1.5rem,3vw,2.25rem)}
+.ce-vault-filters button{display:inline-flex;align-items:center;gap:.45rem;padding:.65rem .9rem;border:1px solid var(--ce-line-2);border-radius:999px;color:var(--ce-ink);background:#fff;font:650 .82rem/1 Inter,sans-serif;cursor:pointer;transition:border-color .18s ease,background .18s ease,color .18s ease}
+.ce-vault-filters button:hover{border-color:var(--ce-accent)}
+.ce-vault-filters button.is-active{border-color:var(--ce-accent);color:#fff;background:var(--ce-accent)}
+.ce-vault-filter-count{display:inline-grid;place-items:center;min-width:1.35rem;height:1.35rem;padding:0 .25rem;border-radius:999px;color:var(--ce-muted);background:var(--ce-surface);font-size:.7rem;line-height:1}
+.ce-vault-filters button.is-active .ce-vault-filter-count{color:var(--ce-accent);background:#fff}
+.ce-vault-filter-status{margin:.8rem 0 0;color:var(--ce-muted);font-size:.8rem}
 .ce-vault-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(1.25rem,2.5vw,2rem)}
 .ce-vault-item{display:flex;flex-direction:column;background:#fff;border:1px solid var(--ce-line);border-radius:16px;overflow:hidden}
+.ce-vault-item[hidden]{display:none}
 .ce-vault-image{display:block;aspect-ratio:4/5;background:var(--ce-surface)}
 .ce-vault-image img{display:block;width:100%;height:100%;object-fit:cover}
 .ce-vault-body{display:flex;flex-direction:column;gap:.6rem;padding:1.1rem 1.2rem 1.25rem;flex:1}
+.ce-vault-topic{align-self:flex-start;padding:.32rem .55rem;border-radius:999px;color:#066f67;background:#e2f4f2;font-size:.68rem;font-weight:700;letter-spacing:.035em;line-height:1;text-transform:uppercase}
 .ce-vault-date{color:var(--ce-muted);font-size:.8rem;font-weight:500}
 .ce-vault-label{margin:-.35rem 0 -.15rem;color:var(--ce-accent);font-size:.75rem;font-weight:500;line-height:1.35}
 .ce-vault-title{margin:0;font-size:1.05rem;font-weight:600;letter-spacing:-.02em;line-height:1.3}

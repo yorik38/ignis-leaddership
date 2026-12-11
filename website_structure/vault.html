@@ -48,6 +48,16 @@
     <div class="ce-wrap">
       <h1 id="vault-title">The vault.</h1>
       <p class="ce-lede">Infographics I made to explain one part of the energy transition in a single, clear picture. Each started on social media, and some have reached thousands of people. Download them for free, use them in your own work and share them. All I ask is that you credit Connecting Energy. You can also capture a view of the <a href="/map">GB Energy App map</a> in a ready-made template, so you can share it and help others understand the system too.</p>
+      <div class="ce-vault-filters" role="group" aria-label="Filter Vault cards">
+        <button type="button" class="is-active" data-vault-filter="all" aria-pressed="true">All <span class="ce-vault-filter-count" data-filter-count></span></button>
+        <button type="button" data-vault-filter="grid" aria-pressed="false">Grid <span class="ce-vault-filter-count" data-filter-count></span></button>
+        <button type="button" data-vault-filter="offshore-wind" aria-pressed="false">Offshore wind <span class="ce-vault-filter-count" data-filter-count></span></button>
+        <button type="button" data-vault-filter="batteries" aria-pressed="false">Batteries <span class="ce-vault-filter-count" data-filter-count></span></button>
+        <button type="button" data-vault-filter="markets" aria-pressed="false">Markets &amp; bills <span class="ce-vault-filter-count" data-filter-count></span></button>
+        <button type="button" data-vault-filter="nuclear" aria-pressed="false">Nuclear <span class="ce-vault-filter-count" data-filter-count></span></button>
+        <button type="button" data-vault-filter="energy-system" aria-pressed="false">Energy system <span class="ce-vault-filter-count" data-filter-count></span></button>
+      </div>
+      <p class="ce-vault-filter-status" data-vault-filter-status aria-live="polite">Showing all cards</p>
     </div>
   </section>
   <section class="ce-section" style="padding-top:0" aria-label="Energy transition infographics">
@@ -307,6 +317,6 @@
   <script src="/assets/subscription-journey.js?v=2" defer></script>
   <script src="/assets/capability.js?v=25" defer></script>
   <script src="/assets/ce-signup.js?v=4" defer></script>
-  <script src="/assets/ce-redesign-v2.js?v=3" defer></script>
+  <script src="/assets/ce-redesign-v2.js?v=4" defer></script>
 </body>
 </html>
