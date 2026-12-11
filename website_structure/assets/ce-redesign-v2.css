@@ -296,7 +296,7 @@ a.ce-listen-item:hover{border-color:#fff}
 /* Vault grid */
 .ce-vault-filter-block{margin-top:clamp(2.75rem,5vw,4rem)}
 .ce-vault-filter-heading{margin:0 0 1rem;color:var(--ce-ink);font-size:.78rem;font-weight:750;letter-spacing:.065em;line-height:1;text-transform:uppercase}
-.ce-vault-filters{display:flex;flex-wrap:wrap;column-gap:.55rem;row-gap:.9rem}
+.ce-vault-filters{display:flex;flex-wrap:wrap;column-gap:.4rem;row-gap:.55rem}
 .ce-vault-filters button{position:relative;z-index:1;display:inline-flex;align-items:center;padding:.48rem .68rem;border:1px solid var(--ce-ink);border-radius:4px;color:var(--ce-ink);background:#fff;font:700 .72rem/1 Inter,sans-serif;cursor:pointer;pointer-events:auto;transition:background .18s ease,color .18s ease,transform .18s ease}
 .ce-vault-filters button:hover{color:#fff;background:var(--ce-ink);transform:translateY(-1px)}
 .ce-vault-filters button:focus-visible{outline:3px solid rgba(20,145,155,.3);outline-offset:3px}
@@ -363,6 +363,8 @@ a.ce-listen-item:hover{border-color:#fff}
   .ce-vault-grid{grid-template-columns:1fr 1fr;gap:1rem}
   .ce-vault-body{padding:.9rem}
   .ce-vault-title{font-size:.95rem}
+  .ce-vault-filters{column-gap:.32rem;row-gap:.45rem}
+  .ce-vault-topic{padding:.24rem .38rem;font-size:.54rem;letter-spacing:.05em}
   .ce-map-explore-grid{grid-template-columns:1fr}
   .ce-map-explore-card{grid-template-rows:14rem auto}
   .ce-app-preview-body{grid-template-columns:23% minmax(0,1fr) 23%;height:15.5rem}
