@@ -53,22 +53,22 @@
     li.appendChild(a); return li;
   }
   var vaultCategories = {
-    "suppliers-post-ovo": { label: "Markets & bills", topics: ["markets"] },
-    "suppliers": { label: "Markets & bills", topics: ["markets"] },
+    "suppliers-post-ovo": { label: "Energy market", topics: ["energy-market"] },
+    "suppliers": { label: "Energy market", topics: ["energy-market"] },
     "scotwind-grid": { label: "Offshore wind", topics: ["offshore-wind", "grid"] },
     "europe-ev-uptake": { label: "Energy system", topics: ["energy-system"] },
     "ed3-distribution": { label: "Grid", topics: ["grid"] },
-    "battery-value": { label: "Batteries", topics: ["batteries", "markets"] },
+    "battery-value": { label: "Batteries", topics: ["batteries", "energy-market"] },
     "energy-mix": { label: "Energy system", topics: ["energy-system"] },
     "grid-build": { label: "Grid", topics: ["grid"] },
     "renewables-china": { label: "Energy system", topics: ["energy-system"] },
     "neso-12-zones": { label: "Grid", topics: ["grid"] },
     "fusion-treemap": { label: "Nuclear", topics: ["nuclear"] },
     "smr": { label: "Nuclear", topics: ["nuclear"] },
-    "price-cap-38p": { label: "Markets & bills", topics: ["markets"] },
+    "price-cap-38p": { label: "Energy market", topics: ["energy-market"] },
     "ar8-eligible": { label: "Offshore wind", topics: ["offshore-wind"] },
     "cfd-industry": { label: "Offshore wind", topics: ["offshore-wind"] },
-    "days-of-pay": { label: "Markets & bills", topics: ["markets"] },
+    "days-of-pay": { label: "Energy market", topics: ["energy-market"] },
     "battery-decade": { label: "Batteries", topics: ["batteries"] },
     "grid-queue": { label: "Grid", topics: ["grid"] },
     "morgan": { label: "Offshore wind", topics: ["offshore-wind"] },
@@ -78,7 +78,7 @@
     "germany-handback": { label: "Offshore wind", topics: ["offshore-wind"] },
     "offshore-ownership": { label: "Offshore wind", topics: ["offshore-wind"] },
     "queue-six-in-ten": { label: "Batteries", topics: ["batteries", "grid"] },
-    "cfd-prices": { label: "Offshore wind", topics: ["offshore-wind", "markets"] }
+    "cfd-prices": { label: "Offshore wind", topics: ["offshore-wind", "energy-market"] }
   };
   var vaultItems = Array.prototype.slice.call(document.querySelectorAll(".ce-vault-item"));
   var vaultFilterButtons = Array.prototype.slice.call(document.querySelectorAll("[data-vault-filter]"));
@@ -89,7 +89,10 @@
       if (!category) return;
       item.setAttribute("data-vault-topics", category.topics.join(" "));
       var body = item.querySelector(".ce-vault-body");
-      if (body) body.insertBefore(el("span", "ce-vault-topic", category.label), body.firstChild);
+      var title = body && body.querySelector(".ce-vault-title");
+      var topic = el("span", "ce-vault-topic", category.label);
+      if (title) title.insertAdjacentElement("afterend", topic);
+      else if (body) body.insertBefore(topic, body.firstChild);
     });
     vaultFilterButtons.forEach(function (button) {
       var filter = button.getAttribute("data-vault-filter");
@@ -98,10 +101,14 @@
       }).length;
       var countNode = button.querySelector("[data-filter-count]");
       if (countNode) countNode.textContent = String(count);
-      button.addEventListener("click", function () {
+      button.addEventListener("click", function (event) {
+        event.preventDefault();
         vaultItems.forEach(function (item) {
           var topics = (item.getAttribute("data-vault-topics") || "").split(" ");
-          item.hidden = filter !== "all" && topics.indexOf(filter) === -1;
+          var filteredOut = filter !== "all" && topics.indexOf(filter) === -1;
+          item.hidden = filteredOut;
+          item.classList.toggle("is-filtered-out", filteredOut);
+          item.setAttribute("aria-hidden", filteredOut ? "true" : "false");
         });
         vaultFilterButtons.forEach(function (other) {
           var active = other === button;
@@ -109,7 +116,8 @@
           other.setAttribute("aria-pressed", active ? "true" : "false");
         });
         var status = document.querySelector("[data-vault-filter-status]");
-        if (status) status.textContent = filter === "all" ? "Showing all " + count + " cards" : "Showing " + count + " " + button.childNodes[0].textContent.trim() + " cards";
+        var label = button.childNodes[0].textContent.replace(/\s*\($/, "").trim();
+        if (status) status.textContent = filter === "all" ? "Showing all " + count + " cards" : "Showing " + count + " cards for " + label;
       });
     });
     var initialStatus = document.querySelector("[data-vault-filter-status]");

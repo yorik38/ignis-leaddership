@@ -25,7 +25,7 @@
   <style>@font-face{font-family:"Inter";font-style:normal;font-weight:400 700;font-display:swap;src:url("/assets/fonts/inter-latin.woff2") format("woff2")}@font-face{font-family:"Inter Fallback";src:local("Arial"),local("Liberation Sans"),local("Nimbus Sans");font-style:normal;font-weight:400 700;size-adjust:105.31%;ascent-override:92%;descent-override:22.91%;line-gap-override:0%}@font-face{font-family:"Source Serif 4";font-style:italic;font-weight:500;font-display:swap;src:url("/assets/fonts/source-serif-4-italic-latin.woff2") format("woff2")}</style>
   <link rel="stylesheet" href="/assets/capability.css?v=222">
   <link rel="stylesheet" href="/assets/site-chrome.css?v=54">
-  <link rel="stylesheet" href="/assets/ce-redesign-v2.css?v=25">
+  <link rel="stylesheet" href="/assets/ce-redesign-v2.css?v=26">
 <link rel="icon" href="/favicon.ico?v=2" sizes="any"><link rel="icon" href="/assets/img/ce-favicon.svg?v=2" type="image/svg+xml"><link rel="icon" href="/assets/img/ce-favicon-48.png?v=2" type="image/png" sizes="48x48"><link rel="icon" href="/assets/img/ce-favicon-32.png?v=2" type="image/png" sizes="32x32"><link rel="apple-touch-icon" href="/assets/img/ce-apple-touch-icon-180.png?v=2">
 </head>
 <body class="ce-page" data-header="light">
@@ -48,21 +48,24 @@
     <div class="ce-wrap">
       <h1 id="vault-title">The vault.</h1>
       <p class="ce-lede">Infographics I made to explain one part of the energy transition in a single, clear picture. Each started on social media, and some have reached thousands of people. Download them for free, use them in your own work and share them. All I ask is that you credit Connecting Energy. You can also capture a view of the <a href="/map">GB Energy App map</a> in a ready-made template, so you can share it and help others understand the system too.</p>
-      <div class="ce-vault-filters" role="group" aria-label="Filter Vault cards">
-        <button type="button" class="is-active" data-vault-filter="all" aria-pressed="true">All <span class="ce-vault-filter-count" data-filter-count></span></button>
-        <button type="button" data-vault-filter="grid" aria-pressed="false">Grid <span class="ce-vault-filter-count" data-filter-count></span></button>
-        <button type="button" data-vault-filter="offshore-wind" aria-pressed="false">Offshore wind <span class="ce-vault-filter-count" data-filter-count></span></button>
-        <button type="button" data-vault-filter="batteries" aria-pressed="false">Batteries <span class="ce-vault-filter-count" data-filter-count></span></button>
-        <button type="button" data-vault-filter="markets" aria-pressed="false">Markets &amp; bills <span class="ce-vault-filter-count" data-filter-count></span></button>
-        <button type="button" data-vault-filter="nuclear" aria-pressed="false">Nuclear <span class="ce-vault-filter-count" data-filter-count></span></button>
-        <button type="button" data-vault-filter="energy-system" aria-pressed="false">Energy system <span class="ce-vault-filter-count" data-filter-count></span></button>
+      <div class="ce-vault-filter-block">
+        <p class="ce-vault-filter-heading" id="vault-filter-heading">Filter by topic</p>
+        <div class="ce-vault-filters" role="group" aria-labelledby="vault-filter-heading">
+          <button type="button" class="is-active" data-vault-filter="all" aria-pressed="true" aria-controls="vault-grid">All (<span data-filter-count></span>)</button>
+          <button type="button" data-vault-filter="grid" aria-pressed="false" aria-controls="vault-grid">Grid (<span data-filter-count></span>)</button>
+          <button type="button" data-vault-filter="offshore-wind" aria-pressed="false" aria-controls="vault-grid">Offshore wind (<span data-filter-count></span>)</button>
+          <button type="button" data-vault-filter="batteries" aria-pressed="false" aria-controls="vault-grid">Batteries (<span data-filter-count></span>)</button>
+          <button type="button" data-vault-filter="energy-market" aria-pressed="false" aria-controls="vault-grid">Energy market (<span data-filter-count></span>)</button>
+          <button type="button" data-vault-filter="nuclear" aria-pressed="false" aria-controls="vault-grid">Nuclear (<span data-filter-count></span>)</button>
+          <button type="button" data-vault-filter="energy-system" aria-pressed="false" aria-controls="vault-grid">Energy system (<span data-filter-count></span>)</button>
+        </div>
+        <p class="ce-vault-filter-status" data-vault-filter-status aria-live="polite">Showing all cards</p>
       </div>
-      <p class="ce-vault-filter-status" data-vault-filter-status aria-live="polite">Showing all cards</p>
     </div>
   </section>
   <section class="ce-section" style="padding-top:0" aria-label="Energy transition infographics">
     <div class="ce-wrap">
-      <div class="ce-vault-grid">
+      <div class="ce-vault-grid" id="vault-grid">
       <article class="ce-vault-item">
         <a class="ce-vault-image" href="/assets/img/vault/vault-suppliers-post-ovo-1080x1350.png" target="_blank" rel="noopener"><img src="/assets/img/vault/vault-suppliers-post-ovo-540x675.webp" alt="Treemap of GB household electricity supplier shares, Q2 2026, with E.ON and OVO combined into one tile at 26.6%." width="540" height="675" loading="lazy" decoding="async"></a>
         <div class="ce-vault-body">
@@ -317,6 +320,6 @@
   <script src="/assets/subscription-journey.js?v=2" defer></script>
   <script src="/assets/capability.js?v=25" defer></script>
   <script src="/assets/ce-signup.js?v=4" defer></script>
-  <script src="/assets/ce-redesign-v2.js?v=4" defer></script>
+  <script src="/assets/ce-redesign-v2.js?v=5" defer></script>
 </body>
 </html>
