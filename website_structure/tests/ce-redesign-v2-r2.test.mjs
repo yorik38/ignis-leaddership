@@ -28,7 +28,7 @@ test('header and menu use the horizontal Connecting Energy logo', () => {
   }
 });
 
-test('desktop and mobile menus put Europe Energy Map and Intel before Vault', () => {
+test('desktop and mobile menus put the free Energy App before Vault', () => {
   for (const page of pages) {
     const html = read(page);
     const nav = overlayNav(html);
@@ -40,7 +40,7 @@ test('desktop and mobile menus put Europe Energy Map and Intel before Vault', ()
     assert.match(nav, />Podcast</);
     assert.match(nav, />Articles</);
     assert.match(nav, />Vault</);
-    assert.match(nav, />Europe Energy Map &amp; Intel \[FREE\]</);
+    assert.match(nav, />Energy App \[FREE\]</);
     assert.match(nav, />Work with me</);
     assert.match(nav, /class="ce-overlay-contact ce-overlay-btn" href="\/contact"(?: aria-current="page")?>Get in touch</);
   }
