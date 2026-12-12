@@ -92,7 +92,7 @@ test('map page describes the free Europe Energy Map and Intel and links to the l
   assert.match(map, /<h1 id="map-title">Europe Energy Map &amp; Intel <span>\[FREE\]<\/span><\/h1>/);
   assert.match(map, /The project began with research I wanted to do myself/);
   assert.match(map, /connecting generation, the grid and demand across Great Britain/);
-  assert.match(map, /href="https:\/\/app\.connecting-energy\.com\/">Explore the free map<\/a>/);
+  assert.match(map, /href="https:\/\/app\.connecting-energy\.com\/">Explore the free app<\/a>/);
   assert.doesNotMatch(map, /data-ce-signup="map_launch"|Get notified at launch/);
   assert.match(map, /class="ce-map-explore-grid"/);
   assert.match(map, /class="ce-app-preview"/);
