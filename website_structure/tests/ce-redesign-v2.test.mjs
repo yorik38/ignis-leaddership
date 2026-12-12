@@ -20,9 +20,9 @@ test('Connecting Energy homepage runs hero, follow strip, podcast card, value bl
   assert.match(home, /yorik-green-portrait\.jpg/);
   assert.match(home, /class="ce-podcast-title">Making the transition<br> <span class="ce-podcast-tagline-line"><u>work<\/u> faster, together!</);
   assert.match(home, /class="ce-value-grid"/);
-  for (const label of ['Latest long reads', 'GB Energy App', 'The vault', 'Latest news']) assert.ok(home.includes(label), label);
+  for (const label of ['Latest long reads', 'Europe Energy Map &amp; Intel', 'The vault', 'Latest news']) assert.ok(home.includes(label), label);
   assert.match(home, /href="\/map"/);
-  assert.match(home, /class="ce-card ce-side-card ce-link-card" href="https:\/\/app\.connecting-energy\.com\/">\s*<div>\s*<h3>GB Energy App<\/h3>/);
+  assert.match(home, /class="ce-card ce-side-card ce-link-card" href="https:\/\/app\.connecting-energy\.com\/">\s*<div>\s*<h3>Europe Energy Map &amp; Intel <span>\[FREE\]<\/span><\/h3>/);
   assert.match(home, /href="\/vault"/);
 });
 
@@ -86,13 +86,13 @@ test('vault filters cover every card and expose accessible category controls', (
   assert.match(script, /replace\(\/\\s\*\\\(\$\/[^;]+\.trim\(\)/);
 });
 
-test('map page describes the free GB Energy App and links to the live app', () => {
+test('map page describes the free Europe Energy Map and Intel and links to the live app', () => {
   const map = read('map.html');
   const css = read('assets/ce-redesign-v2.css');
-  assert.match(map, /<h1 id="map-title">GB Energy App<\/h1>/);
-  assert.match(map, /The app began with research I wanted to do myself/);
-  assert.match(map, /connected generation, the grid and demand across Great Britain/);
-  assert.match(map, /href="https:\/\/app\.connecting-energy\.com\/">Explore the app<\/a>/);
+  assert.match(map, /<h1 id="map-title">Europe Energy Map &amp; Intel <span>\[FREE\]<\/span><\/h1>/);
+  assert.match(map, /The project began with research I wanted to do myself/);
+  assert.match(map, /connecting generation, the grid and demand across Great Britain/);
+  assert.match(map, /href="https:\/\/app\.connecting-energy\.com\/">Explore the free map<\/a>/);
   assert.doesNotMatch(map, /data-ce-signup="map_launch"|Get notified at launch/);
   assert.match(map, /class="ce-map-explore-grid"/);
   assert.match(map, /class="ce-app-preview"/);
