@@ -52,6 +52,28 @@
     svg.appendChild(path); a.appendChild(svg);
     li.appendChild(a); return li;
   }
+  function relatedItem(item) {
+    var href = safeHref(item.url);
+    var currentPath = window.location.pathname.replace(/\.html$|\/$/g, "");
+    if (!href || href.indexOf("/insights/") !== 0 || href === currentPath || !item.title) return null;
+    var card = el("a", "continue-card");
+    var media = el("span", "continue-card-media");
+    var cover = el("img"), copy = el("span", "continue-card-copy");
+    card.href = href;
+    cover.src = "/assets/img/ce-share-card-1200x630.png";
+    cover.alt = "";
+    cover.width = 1200;
+    cover.height = 630;
+    cover.loading = "lazy";
+    cover.decoding = "async";
+    media.appendChild(cover);
+    copy.appendChild(el("span", "continue-card-kicker", "Connecting Energy · " + fmt(item.date, false)));
+    copy.appendChild(el("strong", "", item.title));
+    if (item.summary) copy.appendChild(el("span", "continue-card-text", item.summary));
+    card.appendChild(media);
+    card.appendChild(copy);
+    return card;
+  }
   var vaultCategories = {
     "suppliers-post-ovo": { label: "Energy market", topics: ["energy-market"] },
     "suppliers": { label: "Energy market", topics: ["energy-market"] },
@@ -137,8 +159,9 @@
     load(kind).then(function (data) {
       if (!data || !data.ok || !data.items || !data.items.length) return;
       var make = mode === "articles" ? articleItem : (kind === "all" ? newsItem : readItem);
+      if (mode === "related") make = relatedItem;
       var nodes = data.items.map(make).filter(Boolean).slice(0, limit);
-      if (!nodes.length) return;
+      if (!nodes.length || (mode === "related" && nodes.length < limit)) return;
       list.textContent = "";
       nodes.forEach(function (n) { list.appendChild(n); });
       list.setAttribute("data-feed-state", "live");

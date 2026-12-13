@@ -74,6 +74,13 @@ test("every page ends with the homepage call, the shared signup, then the shared
       : 'class="button button-teal" href="/contact">Talk it through';
     const book = html.indexOf(bookLabel, call);
     const footer = Math.max(html.indexOf('<footer class="site-footer">'), html.indexOf('<footer class="ce-footer">'));
+    if (html.includes('data-article-publication="connecting-energy"')) {
+      const inbox = html.indexOf('id="connecting-energy-inbox-title"');
+      const recommendations = html.indexOf('class="continue-reading"');
+      assert.ok(inbox !== -1 && inbox < recommendations && recommendations < footer, `Connecting Energy article ending: ${file}`);
+      assert.equal(call, -1, `Connecting Energy article has no advisory CTA: ${file}`);
+      continue;
+    }
     assert.equal(html.split('id="close-call-title"').length - 1, 1, `CTA count: ${file}`);
     if (file.endsWith("resources/agentic-transformation-for-energy-developers.html")) {
       assert.equal(html.split('class="signal-signup-form"').length - 1, 0, `Guide keeps only the gate opt-in: ${file}`);

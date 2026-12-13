@@ -7,6 +7,9 @@ import {fileURLToPath} from "node:url";
 const root = new URL("../", import.meta.url);
 const issue = readFileSync(new URL("insights/ao10-france-has-put-a-price-on-proof.html", root), "utf8");
 const paper = readFileSync(new URL("resources/bids-won-on-evidence.html", root), "utf8");
+const archive = readFileSync(new URL("articles.html", root), "utf8");
+const archiveLinks = Array.from(archive.matchAll(/<li class="ce-article"><a href="(\/insights\/[^"]+)"/g), (match) => match[1]);
+const latestArticleHrefs = archiveLinks.slice(0, 3).map((href) => `href="${href}"`);
 function order(html, markers) {
   let cursor = 0;
   for (const marker of markers) {
@@ -15,6 +18,19 @@ function order(html, markers) {
     cursor = at;
   }
 }
+
+test("article recommendations use the Articles archive without linking to the current page", () => {
+  assert.ok(archiveLinks.length >= 4);
+  for (const path of archiveLinks) {
+    const article = readFileSync(new URL(`${path.slice(1)}.html`, root), "utf8");
+    const reading = article.match(/<section class="continue-reading"[^>]*>[\s\S]*?<\/section>/)[0];
+    assert.match(reading, /data-ce-feed="related" data-limit="3"/);
+    const recommendations = Array.from(reading.matchAll(/<a class="continue-card" href="([^"]+)"/g), (match) => match[1]);
+    assert.deepEqual(recommendations, archiveLinks.filter((link) => link !== path).slice(0, 3), path);
+    assert.match(reading, /href="\/articles">Browse all articles/);
+    assert.doesNotMatch(reading, /Signal · Issue/);
+  }
+});
 
 test("Signal Issue 1 ends with continue reading, the call, then the shared signup", () => {
   assert.match(issue, /Signal · Issue 1/);
@@ -28,9 +44,7 @@ test("Signal Issue 1 ends with continue reading, the call, then the shared signu
     'class="issue-disclaimer"',
     '</article>',
     'id="continue-reading-title">Continue reading',
-    'href="/insights/fastest-megawatt-already-wired"',
-    'href="/insights/pause-before-ar9"',
-    'href="/insights/who-powers-the-next-data-centre"',
+    ...latestArticleHrefs,
     'id="close-call-title">Need a trusted adviser on your next big move?',
     'class="button button-teal" href="/contact">Talk it through',
     '<footer class="ce-footer">'
@@ -43,9 +57,6 @@ test("Signal Issue 1 ends with continue reading, the call, then the shared signu
   assert.match(issue, /class="signal-signup-form"[^>]*data-community-form/);
   assert.match(issue, /class="signal-signup-success"[^>]*tabindex="-1"[^>]*>[\s\S]*Taking you to Substack to confirm your subscription\./);
   assert.doesNotMatch(issue, /Thanks, you're subscribed\.|Subscription confirmed/);
-  assert.match(reading, /<span class="continue-card-kicker">Signal · Issue 5<\/span>/);
-  assert.match(reading, /<span class="continue-card-kicker">Signal · Issue 4<\/span>/);
-  assert.match(reading, /<span class="continue-card-kicker">Signal · Issue 3<\/span>/);
   assert.doesNotMatch(issue, /Signal: practical notes on moving energy projects/);
   assert.doesNotMatch(issue, /class="home-newsletter"|class="issue-sidebar-form"|Coming soon/);
   assert.match(issue, /aspect-ratio|continue-card/);
@@ -82,22 +93,13 @@ test("Signal Issue 2 publishes the approved Gate 2 article", () => {
     'id="gate2-sources"',
     '</article>',
     'id="continue-reading-title">Continue reading',
-    'href="/insights/fastest-megawatt-already-wired"',
-    'href="/insights/pause-before-ar9"',
-    'href="/insights/who-powers-the-next-data-centre"',
+    ...latestArticleHrefs,
     'id="close-call-title">Need a trusted adviser on your next big move?',
     'class="button button-teal" href="/contact">Talk it through',
     '<footer class="ce-footer">'
   ]);
   const reading = gate.slice(gate.indexOf('class="continue-reading"'), gate.indexOf('class="band band-dark close-call"'));
   assert.equal((reading.match(/class="continue-card"/g) || []).length, 3);
-  assert.match(reading, /href="\/insights\/fastest-megawatt-already-wired"/);
-  assert.match(reading, /href="\/insights\/pause-before-ar9"/);
-  assert.match(reading, /href="\/insights\/who-powers-the-next-data-centre"/);
-  assert.match(reading, /<span class="continue-card-kicker">Signal · Issue 5<\/span>/);
-  assert.match(reading, /<span class="continue-card-kicker">Signal · Issue 4<\/span>/);
-  assert.match(reading, /<span class="continue-card-kicker">Signal · Issue 3<\/span>/);
-  assert.doesNotMatch(reading, /href="\/insights\/what-gate-2-is-really-about"/);
   assert.doesNotMatch(reading, /bids-won-on-evidence|Bids are now won on evidence/);
   assert.equal((gate.match(/class="continue-card"/g) || []).length, 3);
   assert.match(gate, /class="signal-signup-form"[^>]*data-community-form/);
@@ -190,9 +192,7 @@ test("Signal Issue 4 publishes the approved AR9 article", () => {
     'id="issue-4-sources"',
     "</article>",
     'id="continue-reading-title">Continue reading',
-    'href="/insights/fastest-megawatt-already-wired"',
-    'href="/insights/who-powers-the-next-data-centre"',
-    'href="/insights/what-gate-2-is-really-about"',
+    ...latestArticleHrefs,
     'id="close-call-title">Need a trusted adviser on your next big move?',
     'class="button button-teal" href="/contact">Talk it through',
     '<footer class="ce-footer">'
@@ -236,9 +236,7 @@ test("Signal Issue 5 publishes the approved grid article", () => {
     'id="issue-5-sources"',
     "</article>",
     'id="continue-reading-title">Continue reading',
-    'href="/insights/pause-before-ar9"',
-    'href="/insights/who-powers-the-next-data-centre"',
-    'href="/insights/what-gate-2-is-really-about"',
+    ...latestArticleHrefs,
     'id="close-call-title">Need a trusted adviser on your next big move?',
     'class="button button-teal" href="/contact">Talk it through',
     '<footer class="ce-footer">'
