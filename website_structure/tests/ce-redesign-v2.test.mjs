@@ -88,8 +88,8 @@ test('vault filters cover every card and expose accessible category controls', (
 
 test('app page presents Live, Europe and Great Britain and links to the live product', () => {
   const app = read('app.html');
-  assert.match(app, /<h1 id="map-title">Europe Energy Map <span class="ce-app-free">\[FREE\]<\/span><\/h1>/);
-  assert.match(app, /Explore Europe’s electricity system, with deeper intelligence for Great Britain/);
+  assert.match(app, /<h1 id="app-title">Europe Energy App <span class="ce-app-free">\[FREE\]<\/span><\/h1>/);
+  assert.match(app, /Explore Europe’s changing energy system, with deeper intelligence for Great Britain/);
   assert.match(app, /href="https:\/\/app\.connecting-energy\.com\/">Explore the app<\/a>/);
   assert.doesNotMatch(app, /data-ce-signup="map_launch"|Get notified at launch/);
   assert.match(app, /class="ce-app-entry-grid"/);
