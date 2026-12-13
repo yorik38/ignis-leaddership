@@ -8,6 +8,15 @@ const MAX_ITEMS = 6;
 // Posts with no local page keep their Substack link.
 const LOCAL_ARTICLES = [
   {
+    title: "What keeps Britain’s lights on when the wind drops?",
+    url: "https://connecting-energy.com/insights/what-keeps-britains-lights-on-when-the-wind-drops",
+    summary: "December showed how exposed we are when the wind drops. A broader mix of renewables and longer-duration storage could carry us further into a lull.",
+    date: "2026-12-13T00:00:00.000Z",
+    image: "",
+    substackSlugs: ["what-keeps-britains-lights-on-when"],
+    longRead: true
+  },
+  {
     title: "What does a truly flexible energy system look like?",
     url: "https://connecting-energy.com/insights/what-does-a-truly-flexible-energy-system-look-like",
     summary: "Beyond batteries, baseload and our dependence on gas: building an energy system that works for society.",
