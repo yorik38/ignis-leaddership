@@ -6,8 +6,8 @@ import { fileURLToPath } from 'node:url';
 
 const site = join(dirname(fileURLToPath(import.meta.url)), '..');
 const read = (name) => readFileSync(join(site, name), 'utf8');
-const pages = ['index.html', 'podcast.html', 'articles.html', 'vault.html', 'map.html', 'work-with-me.html', 'contact.html'];
-const menuLinks = ['/podcast', '/articles', '/map', '/vault', '/work-with-me', '/contact'];
+const pages = ['index.html', 'podcast.html', 'articles.html', 'vault.html', 'app.html', 'work-with-me.html', 'contact.html'];
+const menuLinks = ['/podcast', '/articles', '/app', '/vault', '/work-with-me', '/contact'];
 
 function overlayNav(html) {
   const start = html.indexOf('<nav class="overlay-nav');

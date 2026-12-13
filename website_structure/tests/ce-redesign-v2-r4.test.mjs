@@ -8,7 +8,7 @@ import { fileURLToPath } from 'node:url';
 const require = createRequire(import.meta.url);
 const site = join(dirname(fileURLToPath(import.meta.url)), '..');
 const read = (name) => readFileSync(join(site, name), 'utf8');
-const pages = ['index.html', 'podcast.html', 'articles.html', 'vault.html', 'map.html', 'work-with-me.html', 'contact.html'];
+const pages = ['index.html', 'podcast.html', 'articles.html', 'vault.html', 'app.html', 'work-with-me.html', 'contact.html'];
 const assets = [
   'assets/ce-redesign-v2.css',
   'assets/ce-redesign-v2.js',

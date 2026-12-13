@@ -83,6 +83,16 @@
       "permanent": true
     },
     {
+      "source": "/map",
+      "destination": "/app",
+      "permanent": true
+    },
+    {
+      "source": "/map.html",
+      "destination": "/app",
+      "permanent": true
+    },
+    {
       "source": "/newsletter/:slug",
       "destination": "/insights/:slug",
       "permanent": true

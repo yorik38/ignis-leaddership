@@ -11,7 +11,7 @@ const pages = [
   {file: 'podcast.html', path: '/podcast'},
   {file: 'articles.html', path: '/articles'},
   {file: 'vault.html', path: '/vault'},
-  {file: 'map.html', path: '/map'},
+  {file: 'app.html', path: '/app'},
   {file: 'work-with-me.html', path: '/work-with-me'},
   {file: 'contact.html', path: '/contact'}
 ];
@@ -46,7 +46,7 @@ test('every redesign page has unique Connecting Energy metadata, the new share c
   const sitemap = read('sitemap.xml');
   const robots = read('robots.txt');
   assert.match(robots, /Sitemap: https:\/\/connecting-energy\.com\/sitemap\.xml/);
-  assert.doesNotMatch(robots, /Disallow: \/podcast|Disallow: \/vault|Disallow: \/map|Disallow: \/articles|Disallow: \/work-with-me|Disallow: \/contact/);
+  assert.doesNotMatch(robots, /Disallow: \/podcast|Disallow: \/vault|Disallow: \/app|Disallow: \/articles|Disallow: \/work-with-me|Disallow: \/contact/);
   const titles = new Set();
   for (const page of pages) {
     const html = read(page.file);
