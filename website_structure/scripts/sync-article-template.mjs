@@ -11,6 +11,9 @@ if (!rail.includes('action="/api/subscribe"') || !rail.includes('name="content_s
 }
 if (!bio.includes("About the author")) throw new Error("Article author partial is empty");
 
+const connectingEnergyRail = (await readFile(new URL("partials/article-connecting-energy-rail.html", root), "utf8")).trim();
+const connectingEnergyBio = (await readFile(new URL("partials/article-connecting-energy-bio.html", root), "utf8")).trim();
+
 function replaceElement(html, startTag, replacement) {
   const start = html.indexOf(startTag);
   if (start < 0) return null;
@@ -53,7 +56,7 @@ function stripBottomSignup(html) {
   return html.slice(0, start) + html.slice(next);
 }
 
-function wrapReadingStage(html) {
+function wrapReadingStage(html, articleRail) {
   const bodyStart = html.indexOf('<div class="issue-body">');
   const sources = html.indexOf('<section class="issue-sources"', bodyStart);
   if (bodyStart < 0 || sources < 0) throw new Error("Article is missing the body or sources block");
@@ -65,7 +68,7 @@ function wrapReadingStage(html) {
     opening,
     '<div class="issue-body"><div class="issue-read-stage"><div class="issue-shell">',
   );
-  const bridge = `</div></div>\n${rail}\n</div>\n<div class="issue-shell issue-endmatter"><div class="issue-article-content">\n`;
+  const bridge = `</div></div>\n${articleRail}\n</div>\n<div class="issue-shell issue-endmatter"><div class="issue-article-content">\n`;
   return html.slice(0, bodyStart) + reading + bridge + html.slice(sources);
 }
 
@@ -76,19 +79,23 @@ for (const name of files) {
   const url = new URL(name, insightsDir);
   let html = await readFile(url, "utf8");
   if (!html.includes("insight-article-page")) throw new Error(`${name} is not an article page`);
+  const isConnectingEnergy = html.includes('data-article-publication="connecting-energy"');
+  const articleRail = isConnectingEnergy ? connectingEnergyRail : rail;
+  const articleBio = isConnectingEnergy ? connectingEnergyBio : bio;
   html = footnote(html);
-  html = replaceElement(html, '<div class="issue-author-bio">', bio) ?? (() => { throw new Error(`${name} has no author bio`); })();
+  html = replaceElement(html, '<div class="issue-author-bio">', articleBio) ?? (() => { throw new Error(`${name} has no author bio`); })();
   if (html.includes("article-signal-rail")) {
     const railStart = html.includes('<aside class="signal-inbox article-signal-rail')
       ? '<aside class="signal-inbox article-signal-rail'
       : '<aside class="article-signal-rail';
-    html = replaceElement(html, railStart, rail);
+    html = replaceElement(html, railStart, articleRail);
   } else {
     html = stripBottomSignup(html);
-    html = wrapReadingStage(html);
+    html = wrapReadingStage(html, articleRail);
   }
-  if ((html.match(/class="signal-signup-form"/g) || []).length !== 1) {
-    throw new Error(`${name} does not have exactly one Signal form`);
+  const signalFormCount = (html.match(/class="signal-signup-form"/g) || []).length;
+  if (signalFormCount !== (isConnectingEnergy ? 0 : 1)) {
+    throw new Error(`${name} has an unexpected Signal form count`);
   }
   html = html.replaceAll("signal-reading.css?v=2", "signal-reading.css?v=4");
   html = html.replaceAll("signal-reading.css?v=3", "signal-reading.css?v=4");
