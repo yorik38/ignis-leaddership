@@ -12,13 +12,18 @@
   var CONSENT_DAYS = 180;
   var GA4_ID = "G-XVS1KT7XS8";
   var HUBSPOT_SRC = "https://js-eu1.hs-scripts.com/149324702.js";
+  var ANALYTICS_EVENTS_SRC = "/assets/analytics-events.js?v=1";
   var TRACKING_COOKIES = ["__hstc", "hubspotutk", "__hssc", "__hssrc", "_ga", "_ga_" + GA4_ID.slice(2), "_ga_F5LV9CKKTS"];
   var EXPIRED = "Thu, 01 Jan 1970 00:00:00 GMT";
   var BANNER_HTML = '<div class="cookie-inner"><p class="cookie-text">We use a small number of cookies to understand how this site is used. Essential cookies are always on; analytics cookies only run if you accept. See our <a href="/privacy">Privacy Policy</a> for details.</p><div class="cookie-actions"><button class="cookie-btn decline" id="cookie-decline" type="button">Reject non-essential</button><button class="cookie-btn accept" id="cookie-accept" type="button">Accept</button></div></div>';
 
   function consentCookie(value, now) {
     var expires = new Date((now || Date.now()) + CONSENT_DAYS * 86400000);
-    return CONSENT_NAME + "=" + encodeURIComponent(value) + "; expires=" + expires.toUTCString() + "; path=/; SameSite=Lax; Secure";
+    var domain = "";
+    if (typeof location !== "undefined" && /(^|\.)connecting-energy\.com$/i.test(location.hostname)) {
+      domain = "; domain=.connecting-energy.com";
+    }
+    return CONSENT_NAME + "=" + encodeURIComponent(value) + "; expires=" + expires.toUTCString() + "; path=/" + domain + "; SameSite=Lax; Secure";
   }
 
   function clearDirectives(hostname) {
@@ -87,17 +92,39 @@
       ad_personalization: "denied"
     });
 
+    function loadEventTracking() {
+      if (windowRef.__ceAnalyticsEventsLoaded || doc.querySelector('script[src*="analytics-events.js"]')) return;
+      windowRef.__ceAnalyticsEventsLoaded = true;
+      var script = doc.createElement("script");
+      script.async = true;
+      script.src = ANALYTICS_EVENTS_SRC;
+      doc.head.appendChild(script);
+    }
+
+    function publishConsent(value) {
+      windowRef.ceAnalyticsConsent = value;
+      try {
+        doc.dispatchEvent(new windowRef.CustomEvent("ce:consent", {detail: {value: value}}));
+      } catch (error) { /* CustomEvent is unavailable only in legacy browsers. */ }
+    }
+
+    loadEventTracking();
+
     function loadGA4() {
       if (readCookie(CONSENT_NAME) !== "accepted") return;
       if (windowRef.__ga4Loaded) return;
       windowRef.__ga4Loaded = true;
+      publishConsent("accepted");
       ensureGtag()("consent", "update", {analytics_storage: "granted"});
       var script = doc.createElement("script");
       script.async = true;
       script.src = "https://www.googletagmanager.com/gtag/js?id=" + GA4_ID;
       doc.head.appendChild(script);
       windowRef.gtag("js", new Date());
-      windowRef.gtag("config", GA4_ID);
+      windowRef.gtag("config", GA4_ID, {
+        cookie_domain: "connecting-energy.com",
+        linker: {domains: ["connecting-energy.com", "app.connecting-energy.com"]}
+      });
     }
 
     function loadHubSpot() {
@@ -125,6 +152,7 @@
         hsq: hsq,
         gtag: ensureGtag()
       });
+      publishConsent("declined");
     }
 
     function ensureBanner() {
@@ -171,6 +199,7 @@
     });
 
     var consent = readCookie(CONSENT_NAME);
+    publishConsent(consent || "unset");
     if (consent === "accepted") {
       loadGA4();
       loadHubSpot();
