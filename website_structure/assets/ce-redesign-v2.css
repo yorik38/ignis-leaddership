@@ -580,8 +580,23 @@ button.ce-btn{cursor:pointer;font-family:inherit}
 .ce-signup-close{appearance:none;background:none;border:0;padding:0;color:var(--ce-ink-2);font:inherit;font-size:.95rem;cursor:pointer;text-decoration:underline;text-underline-offset:2px}
 .ce-signup-close:hover{color:var(--ce-ink)}
 .ce-signup-error{margin:0;color:#8a1f11;font-size:.9rem}
-.ce-signup-follow{display:flex;flex-direction:column;gap:.55rem;margin:1.2rem 0 0;padding:0;list-style:none}
-.ce-signup-follow a{color:var(--ce-ink);font-weight:500;text-underline-offset:2px}
+.ce-signup-brand-logo{display:block;width:min(14rem,72%);height:auto;margin:0 0 1.25rem}
+.ce-signup-optional{font-size:.92rem!important}
+.ce-signup-follow{display:flex;gap:.7rem;margin:1rem 0 0;padding:0;list-style:none}
+.ce-signup-newsletter{display:block}
+.ce-signup-follow-link{display:inline-flex;align-items:center;justify-content:center;color:var(--ce-ink);text-decoration:none}
+.ce-signup-newsletter .ce-signup-follow-link{gap:.7rem;min-height:3rem;padding:.7rem 1rem;border:1px solid #d5dcdf;border-radius:10px;font-weight:750}
+.ce-signup-newsletter .ce-signup-follow-link:hover,.ce-signup-newsletter .ce-signup-follow-link:focus-visible{border-color:#ff6719;background:#fff7f2}
+.ce-signup-brand-icon{display:block;width:1.55rem;height:1.55rem;fill:currentColor}
+.ce-signup-newsletter .ce-signup-brand-icon{color:#ff6719}
+.ce-signup-podcast-heading{margin-top:1.25rem!important;font-weight:750;color:var(--ce-ink)!important}
+.ce-signup-podcast-links{flex-direction:row;align-items:center;margin-top:.7rem}
+.ce-signup-podcast-links .ce-signup-follow-link{width:3rem;height:3rem;border:1px solid #d5dcdf;border-radius:50%}
+.ce-signup-podcast-links .ce-signup-follow-link:hover,.ce-signup-podcast-links .ce-signup-follow-link:focus-visible{border-color:#14919b;background:#eef9fa;transform:translateY(-1px)}
+.ce-signup-podcast-links [data-follow-kind="podcast"]:nth-child(1) .ce-signup-follow-link{color:#ff0000}
+.ce-signup-podcast-links [data-follow-kind="podcast"]:nth-child(2) .ce-signup-follow-link{color:#872ec4}
+.ce-signup-podcast-links [data-follow-kind="podcast"]:nth-child(3) .ce-signup-follow-link{color:#1db954}
+.ce-signup-podcast-links+.ce-signup-actions{margin-top:1.35rem!important}
 .ce-signup-dialog:focus{outline:none}
 .ce-enquiry-promise{margin:1.25rem 0 0;color:var(--ce-ink-2);font-size:.95rem;line-height:1.55}
 .ce-enquiry-thanks{margin-top:1.5rem}

@@ -68,7 +68,10 @@ test('signup modal gates Vault downloads without opening on page load', () => {
   assert.match(client, /newsletter_signup/);
   assert.match(client, /It does not subscribe you to emails/);
   assert.match(client, /download any infographic in the Vault on this device/);
-  assert.match(client, /Subscribe to Signal on Substack/);
+  assert.match(client, /Subscribe to my newsletter/);
+  assert.match(client, /connecting-energy-logo-horizontal\.svg/);
+  assert.match(client, /Follow or listen to the podcast/);
+  assert.match(client, /ce-signup-podcast-links/);
   assert.match(client, /podcast_click/);
   assert.match(client, /open\.spotify\.com\/show\/18I4TQdVF2LiZjsyaVVILN/);
   assert.match(client, /podcasts\.apple\.com\/gb\/podcast\/connecting-energy\/id6844244317/);

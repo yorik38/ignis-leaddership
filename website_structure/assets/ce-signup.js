@@ -58,11 +58,21 @@
 
   function followLinks() {
     return [
-      {href: "https://connectingenergy.substack.com/subscribe", label: "Subscribe to Signal on Substack", platform: "substack", kind: "newsletter"},
-      {href: "https://open.spotify.com/show/18I4TQdVF2LiZjsyaVVILN", label: "Spotify", platform: "spotify"},
-      {href: "https://podcasts.apple.com/gb/podcast/connecting-energy/id6844244317", label: "Apple Podcasts", platform: "apple_podcasts"},
-      {href: "https://www.youtube.com/@ConnectingEnergyPodcast", label: "YouTube", platform: "youtube"}
+      {href: "https://connectingenergy.substack.com/subscribe", label: "Subscribe to my newsletter", platform: "substack", kind: "newsletter"},
+      {href: "https://www.youtube.com/@ConnectingEnergyPodcast", label: "YouTube", platform: "youtube", kind: "podcast"},
+      {href: "https://podcasts.apple.com/gb/podcast/connecting-energy/id6844244317", label: "Apple Podcasts", platform: "apple_podcasts", kind: "podcast"},
+      {href: "https://open.spotify.com/show/18I4TQdVF2LiZjsyaVVILN", label: "Spotify", platform: "spotify", kind: "podcast"}
     ];
+  }
+
+  function brandIcon(platform) {
+    var paths = {
+      substack: '<path d="M22.539 8.242H1.46V5.406h21.08v2.836zM1.46 10.812V24L12 18.11 22.54 24V10.812H1.46zM22.54 0H1.46v2.836h21.08V0z"/>',
+      youtube: '<path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>',
+      spotify: '<path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"/>',
+      apple_podcasts: '<path d="M12 2a10 10 0 0 0-3.82 19.24l.48-2.04a7.9 7.9 0 1 1 6.68 0l.48 2.04A10 10 0 0 0 12 2zm0 3.25a6.75 6.75 0 0 0-2.55 13l.48-2.05a4.65 4.65 0 1 1 4.14 0l.48 2.05A6.75 6.75 0 0 0 12 5.25zm0 3.25a2.25 2.25 0 1 0 0 4.5 2.25 2.25 0 0 0 0-4.5zm0 5.5c-1.08 0-1.82.69-1.66 1.58l.88 5.08c.08.48.36.84.78.84s.7-.36.78-.84l.88-5.08C13.82 14.69 13.08 14 12 14z"/>'
+    };
+    return '<svg class="ce-signup-brand-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">' + (paths[platform] || "") + '</svg>';
   }
 
   function ensureDialog() {
@@ -96,20 +106,25 @@
           '</form>' +
         '</div>' +
         '<div data-signup-thanks hidden>' +
+          '<img class="ce-signup-brand-logo" src="/assets/img/connecting-energy-logo-horizontal.svg" alt="Connecting Energy">' +
           '<h2 id="ce-signup-thanks-title" tabindex="-1">Vault unlocked.</h2>' +
           '<p id="ce-signup-thanks-body"></p>' +
-          '<p data-signup-follow-intro>Want more from Connecting Energy? These links are optional.</p>' +
-          '<ul class="ce-signup-follow" data-signup-follow></ul>' +
+          '<p class="ce-signup-optional" data-signup-follow-intro>Stay connected if you would like to. These links are optional.</p>' +
+          '<ul class="ce-signup-follow ce-signup-newsletter" data-signup-newsletter></ul>' +
+          '<p class="ce-signup-podcast-heading">Follow or listen to the podcast</p>' +
+          '<ul class="ce-signup-follow ce-signup-podcast-links" data-signup-podcast></ul>' +
           '<p class="ce-signup-actions"><button type="button" class="ce-btn" data-signup-done>Done</button></p>' +
         '</div>' +
       '</div>';
-    var list = dialog.querySelector("[data-signup-follow]");
     followLinks().forEach(function (item) {
       var li = document.createElement("li");
       li.setAttribute("data-follow-kind", item.kind || "podcast");
-      var a = el("a", "", item.label);
+      var a = el("a", "ce-signup-follow-link");
       a.href = item.href;
       a.target = "_blank";
+      a.setAttribute("aria-label", item.label);
+      a.title = item.label;
+      a.innerHTML = brandIcon(item.platform) + (item.kind === "newsletter" ? '<span>Subscribe to my newsletter</span>' : '');
       if (item.href.indexOf("http") === 0) a.rel = "noopener";
       a.addEventListener("click", function () {
         if (item.kind === "newsletter") {
@@ -127,7 +142,7 @@
         });
       });
       li.appendChild(a);
-      list.appendChild(li);
+      dialog.querySelector(item.kind === "newsletter" ? "[data-signup-newsletter]" : "[data-signup-podcast]").appendChild(li);
     });
     document.body.appendChild(dialog);
     dialog.querySelector("[data-signup-cancel]").addEventListener("click", function () { closeDialog(); });
