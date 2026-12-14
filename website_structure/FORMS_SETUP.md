@@ -141,21 +141,13 @@ Files under `/assets/downloads/*.pdf` send `Cache-Control: public, max-age=0, mu
 Copy the October report page, including both "Get the PDF" links. On the dialog, change `data-paper` to the new slug and leave the rest of the pop-up markup as it is. Do not put the PDF path in the page. Add that slug to `papers()` with `gated: true`, `presentation: "popup"`, its PDF path and its form id. Add the slug to the HubSpot `content_source` property before relying on it. The October PDF path and report copy stay as they are.
 
 
-## Connecting Energy welcome email (approved copy, not built)
+## Connecting Energy welcome email (map launch only, not built)
 
 Yorik approved this copy on 4 December 2026. Do not create or activate a HubSpot workflow from this repo. When a workflow is set up in HubSpot, use this text as it stands.
 
-A workflow would choose the opener from the contact's first source (`ce_lead_source`): the vault opener when it is `vault_download`, the map opener when it is `map_launch`. If a different line is later wanted for people who used both, look at `ce_lead_sources` as well.
+A Vault unlock records the contact and selected card but does not subscribe the contact to Signal or trigger a welcome email. The Vault thank-you panel offers optional links to Signal on Substack and the podcast. A future workflow may use the map opener only when `ce_lead_source` or `ce_lead_sources` contains `map_launch` and the contact has explicitly subscribed.
 
 The full approved copy also lives in `CE_WELCOME_EMAIL.md` in this folder.
-
-### Vault
-
-Subject: Here's your card
-
-Opener:
-
-Here's your card, and I'll send the next ones too.
 
 ### Map
 

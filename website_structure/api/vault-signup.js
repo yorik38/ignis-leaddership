@@ -1,5 +1,6 @@
-// Shared Connecting Energy signup for vault downloads and the map launch.
-// Posts to the existing Signal form. Tags the contact with ce_lead_source
+// Shared Connecting Energy capture for vault downloads and the map launch.
+// A Vault email records access but does not subscribe the contact to Signal.
+// A map-launch signup retains the explicit Signal subscription flow. Tags the contact with ce_lead_source
 // (first source only, when a private app token can read the contact) and
 // ce_lead_sources (every source). Vault submissions also record the card slug
 // in ce_vault_cards. No new HubSpot form or required Vercel env var.
@@ -101,12 +102,16 @@ module.exports = async function vaultSignup(request, response) {
   );
 
   try {
-    await submitWithFallback(signalFormId(), {
+    const payload = {
       submittedAt: Date.now(),
       fields: buildVaultSignupFields({email, leadSource, card}),
-      context,
-      legalConsentOptions: {consent: signalConsent(CONNECTING_ENERGY_CONSENT)}
-    }, SIGNAL_EXTRA_FIELDS);
+      context
+    };
+    if (leadSource === "map_launch") {
+      payload.legalConsentOptions = {consent: signalConsent(CONNECTING_ENERGY_CONSENT)};
+    }
+    const vaultFormId = String(process.env.HUBSPOT_VAULT_FORM_ID || process.env.HUBSPOT_RESOURCE_DOWNLOAD_FORM_ID || "").trim();
+    await submitWithFallback(leadSource === "vault_download" && vaultFormId ? vaultFormId : signalFormId(), payload, SIGNAL_EXTRA_FIELDS);
     if (privateAppToken()) {
       try {
         await mergeLeadTags({email, leadSource, card});
@@ -120,7 +125,7 @@ module.exports = async function vaultSignup(request, response) {
       card: card || undefined,
       crmStatus: "registered",
       duplicateHandling: "email",
-      newsletterStatus: "confirmation_required"
+      newsletterStatus: leadSource === "map_launch" ? "confirmation_required" : "not_subscribed"
     });
   } catch (error) {
     if (error && error.emailRejected) {

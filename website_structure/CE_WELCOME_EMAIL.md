@@ -1,18 +1,10 @@
 # Connecting Energy welcome email
 
-Yorik approved this copy on 4 December 2026. It is kept here as a note for a future HubSpot workflow. Do not create or activate that workflow from this file.
+Yorik approved the map-launch copy on 4 December 2026. It is kept here as a note for a future HubSpot workflow. Do not create or activate that workflow from this file.
 
-A workflow would choose the opener from the contact's first source (`ce_lead_source`): the vault opener when it is `vault_download`, the map opener when it is `map_launch`. If a different line is later wanted for people who used both, look at `ce_lead_sources` as well.
+A Vault unlock must not trigger this email. Entering an email in the Vault unlocks every infographic on that device but does not subscribe the contact. Signal and podcast links are offered separately after the first download begins.
 
 ## Subject and opener
-
-### Vault
-
-Subject: Here's your card
-
-Opener:
-
-Here's your card, and I'll send the next ones too.
 
 ### Map
 

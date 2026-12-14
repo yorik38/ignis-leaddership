@@ -22,9 +22,9 @@
   var API = "/api/vault-signup";
   var COPY = {
     vault_download: {
-      heading: "Free to download.",
-      body: "Enter your email and we'll send you the next ones too.",
-      submit: "Continue"
+      heading: "Unlock the Vault.",
+      body: "Enter your email once to download any infographic in the Vault on this device.",
+      submit: "Unlock and download"
     },
     map_launch: {
       heading: "Keep up to date with Yorik",
@@ -58,6 +58,7 @@
 
   function followLinks() {
     return [
+      {href: "https://connectingenergy.substack.com/subscribe", label: "Subscribe to Signal on Substack", platform: "substack", kind: "newsletter"},
       {href: "https://open.spotify.com/show/18I4TQdVF2LiZjsyaVVILN", label: "Spotify", platform: "spotify"},
       {href: "https://podcasts.apple.com/gb/podcast/connecting-energy/id6844244317", label: "Apple Podcasts", platform: "apple_podcasts"},
       {href: "https://www.youtube.com/@ConnectingEnergyPodcast", label: "YouTube", platform: "youtube"}
@@ -85,7 +86,7 @@
             '<input type="hidden" name="page_url" value="">' +
             '<div class="form-honeypot" aria-hidden="true"><label>Company website<input type="text" name="company_website" tabindex="-1" autocomplete="off" aria-hidden="true"></label></div>' +
             '<div class="ce-field"><label for="ce-signup-email">Email</label><input id="ce-signup-email" name="email" type="email" inputmode="email" autocomplete="email" required></div>' +
-            '<p class="ce-signup-consent">We\'ll use your email to keep you up to date. Read the <a href="/privacy">privacy policy</a>.</p>' +
+            '<p class="ce-signup-consent">Your email unlocks the whole Vault. It does not subscribe you to emails. Read the <a href="/privacy">privacy policy</a>.</p>' +
             '<div class="turnstile-slot" data-turnstile></div>' +
             '<p class="ce-signup-error" data-signup-error hidden></p>' +
             '<div class="ce-signup-actions">' +
@@ -95,8 +96,9 @@
           '</form>' +
         '</div>' +
         '<div data-signup-thanks hidden>' +
-          '<h2 id="ce-signup-thanks-title" tabindex="-1">Thanks for signing up</h2>' +
+          '<h2 id="ce-signup-thanks-title" tabindex="-1">Vault unlocked.</h2>' +
           '<p id="ce-signup-thanks-body"></p>' +
+          '<p data-signup-follow-intro>Want more from Connecting Energy? These links are optional.</p>' +
           '<ul class="ce-signup-follow" data-signup-follow></ul>' +
           '<p class="ce-signup-actions"><button type="button" class="ce-btn" data-signup-done>Done</button></p>' +
         '</div>' +
@@ -104,11 +106,20 @@
     var list = dialog.querySelector("[data-signup-follow]");
     followLinks().forEach(function (item) {
       var li = document.createElement("li");
+      li.setAttribute("data-follow-kind", item.kind || "podcast");
       var a = el("a", "", item.label);
       a.href = item.href;
       a.target = "_blank";
       if (item.href.indexOf("http") === 0) a.rel = "noopener";
       a.addEventListener("click", function () {
+        if (item.kind === "newsletter") {
+          if (typeof root.gtag === "function") root.gtag("event", "select_content", {
+            content_type: "optional_newsletter",
+            content_id: "substack",
+            placement: "vault_thank_you"
+          });
+          return;
+        }
         if (typeof root.gtag === "function") root.gtag("event", "podcast_click", {
           podcast_platform: item.platform,
           link_location: "signup_thank_you",
@@ -134,13 +145,16 @@
     if (dialog && dialog.open) dialog.close();
   }
 
-  function showThanks(source) {
+  function showThanks(source, email) {
     var dialog = ensureDialog();
     dialog.setAttribute("aria-labelledby", "ce-signup-thanks-title");
     dialog.setAttribute("aria-describedby", "ce-signup-thanks-body");
+    dialog.querySelector("#ce-signup-thanks-title").textContent = source === "vault_download" ? "Vault unlocked." : "Thanks for signing up";
     dialog.querySelector("#ce-signup-thanks-body").textContent = source === "vault_download"
-      ? "Your download is starting. You can also follow the Connecting Energy podcast."
+      ? "Your download is starting. You can now download any infographic in the Vault on this device."
       : "Follow the Connecting Energy podcast for conversations on generation, grid and demand.";
+    var substack = dialog.querySelector('[data-follow-kind="newsletter"] a');
+    if (substack) substack.href = "https://connectingenergy.substack.com/subscribe" + (email ? "?email=" + encodeURIComponent(String(email).trim().toLowerCase()) : "");
     dialog.querySelector("[data-signup-form-state]").hidden = true;
     dialog.querySelector("[data-signup-thanks]").hidden = false;
     if (!dialog.open) dialog.showModal();
@@ -238,11 +252,14 @@
         return;
       }
       rememberSignup();
-      if (typeof root.gtag === "function") root.gtag("event", "newsletter_signup", {
-        signup_location: source,
-        newsletter_platform: "substack",
-        subscription_status: "crm_registered_confirmation_required"
-      });
+      if (typeof root.gtag === "function") {
+        if (source === "vault_download") root.gtag("event", "generate_lead", {method: "vault_access", item_id: payload.card || "vault"});
+        else root.gtag("event", "newsletter_signup", {
+          signup_location: source,
+          newsletter_platform: "substack",
+          subscription_status: "crm_registered_confirmation_required"
+        });
+      }
       var done = pendingSuccess;
       pendingSuccess = null;
       var dialog = form.closest("dialog");
@@ -250,10 +267,10 @@
       button.disabled = false;
       button.textContent = label;
       if (done) done();
-      if (root.ceSubscriptionJourney && typeof root.ceSubscriptionJourney.showThankYou === "function") {
+      if (source !== "vault_download" && root.ceSubscriptionJourney && typeof root.ceSubscriptionJourney.showThankYou === "function") {
         root.ceSubscriptionJourney.showThankYou(payload.email);
       } else {
-        showThanks(source);
+        showThanks(source, payload.email);
       }
     }).catch(function (error) {
       if (!isCurrentSubmission()) return;

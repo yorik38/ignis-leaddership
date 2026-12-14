@@ -161,7 +161,7 @@ test("Connecting Energy signups accept personal email across the site with the d
   assert.match(payloads[1].legalConsentOptions.consent.communications[0].text, /Connecting Energy newsletter via Substack/);
 });
 
-test("vault signup records consent and acquisition source before confirmation", async (t) => {
+test("vault access records the email and asset without subscribing the contact", async (t) => {
   const payloads = [];
   t.mock.method(globalThis, "fetch", async (_url, init) => {
     payloads.push(JSON.parse(init.body));
@@ -182,12 +182,27 @@ test("vault signup records consent and acquisition source before confirmation", 
   assert.equal(reply.statusCode, 200);
   assert.equal(reply.body.crmStatus, "registered");
   assert.equal(reply.body.duplicateHandling, "email");
-  assert.equal(reply.body.newsletterStatus, "confirmation_required");
+  assert.equal(reply.body.newsletterStatus, "not_subscribed");
   const fields = Object.fromEntries(payloads[0].fields.map(field => [field.name, field.value]));
   assert.equal(fields.email, "vault.reader@gmail.com");
   assert.equal(fields.acquisition_source, "vault_download");
   assert.equal(fields.ce_vault_cards, "grid-build");
-  assert.match(payloads[0].legalConsentOptions.consent.communications[0].text, /Connecting Energy newsletter via Substack/);
+  assert.equal(payloads[0].legalConsentOptions, undefined);
+
+  const mapReply = response();
+  await vaultSignup({
+    method: "POST",
+    headers: {"x-forwarded-for": "203.0.113.216"},
+    body: {
+      email: "map.reader@gmail.com",
+      source: "map_launch",
+      page_url: "https://connecting-energy.com/app",
+      form_started_at: Date.now() - 10000
+    }
+  }, mapReply);
+  assert.equal(mapReply.statusCode, 200);
+  assert.equal(mapReply.body.newsletterStatus, "confirmation_required");
+  assert.match(payloads[1].legalConsentOptions.consent.communications[0].text, /Connecting Energy newsletter via Substack/);
 });
 
 test("both paper gates route by resource and never infer Signal consent", async () => {

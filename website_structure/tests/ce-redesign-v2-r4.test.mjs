@@ -66,6 +66,9 @@ test('signup modal gates Vault downloads without opening on page load', () => {
   assert.match(client, /source: "map_launch"/);
   assert.match(client, /a\.ce-download/);
   assert.match(client, /newsletter_signup/);
+  assert.match(client, /It does not subscribe you to emails/);
+  assert.match(client, /download any infographic in the Vault on this device/);
+  assert.match(client, /Subscribe to Signal on Substack/);
   assert.match(client, /podcast_click/);
   assert.match(client, /open\.spotify\.com\/show\/18I4TQdVF2LiZjsyaVVILN/);
   assert.match(client, /podcasts\.apple\.com\/gb\/podcast\/connecting-energy\/id6844244317/);
@@ -74,6 +77,8 @@ test('signup modal gates Vault downloads without opening on page load', () => {
   assert.doesNotMatch(client, /open\(\{source: "vault_download"\}\);\s*$/m);
   const vault = read('vault.html');
   assert.match(vault, /ce-signup\.js\?v=\d+/);
+  assert.match(vault, /Enter your email once to unlock every infographic in the Vault on this device/);
+  assert.match(vault, /This does not subscribe you to emails/);
   assert.doesNotMatch(vault, /watchForEngagement/);
 });
 
