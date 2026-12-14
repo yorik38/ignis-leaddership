@@ -75,6 +75,7 @@
     return card;
   }
   var vaultCategories = {
+    "europe-solar-capacity": { label: "Energy system", topics: ["energy-system"] },
     "suppliers-post-ovo": { label: "Energy market", topics: ["energy-market"] },
     "suppliers": { label: "Energy market", topics: ["energy-market"] },
     "scotwind-grid": { label: "Offshore wind", topics: ["offshore-wind", "grid"] },
