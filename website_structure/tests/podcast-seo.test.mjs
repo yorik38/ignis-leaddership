@@ -62,12 +62,12 @@ test('homepage and podcast page promote the Christmas Day launch lineup', () => 
   assert.match(podcast, /Lingxi Tang/);
 
   const thumbnails = [
-    'mat-moakes-selling-green.jpg',
+    'mat-moakes-selling-green-final.jpg',
     'mike-hewitt-smart-grid.jpg',
     'will-howard-weather-grid.jpg',
     'ed-birkett-grid-reform.jpg',
-    'sarah-keay-bright-market.jpg',
-    'paul-dorfman-nuclear-too-late.jpg',
+    'paul-dorfman-new-nuclear-final.jpg',
+    'sarah-keay-bright-power-market-final.jpg',
     'lingxi-tang-fusion-costs.jpg',
   ];
   for (const thumbnail of thumbnails) {
