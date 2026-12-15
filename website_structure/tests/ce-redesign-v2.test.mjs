@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { existsSync, readFileSync, readdirSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -59,8 +59,9 @@ test('vault page offers 28 cards, including one MP4, with downloads on disk', ()
   for (const href of png) assert.ok(existsSync(join(site, href)), href);
   assert.match(vault, /href="\/assets\/img\/vault\/vault-battery-decade\.mp4" download="connecting-energy-battery-decade\.mp4"/);
   assert.ok(existsSync(join(site, 'assets/img/vault/vault-battery-decade.mp4')));
-  const thumbs = readdirSync(join(site, 'assets/img/vault')).filter((f) => f.endsWith('-540x675.webp'));
-  assert.equal(thumbs.length, 28);
+  const thumbs = [...vault.matchAll(/src="(\/assets\/img\/vault\/[^"]+-540x675\.webp)"/g)].map((match) => match[1]);
+  assert.equal(new Set(thumbs).size, 27);
+  for (const href of thumbs) assert.ok(existsSync(join(site, href)), href);
   for (const gone of ['vault-who-pays', 'vault-supply-risk', 'vault-ar8-offshore', 'vault-ijv']) {
     assert.equal(vault.includes(gone), false, gone);
     assert.equal(existsSync(join(site, `assets/img/vault/${gone}-1080x1350.png`)), false, gone);

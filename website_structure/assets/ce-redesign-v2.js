@@ -97,7 +97,7 @@
     "grid-queue": { label: "Grid", topics: ["grid"] },
     "morgan": { label: "Offshore wind", topics: ["offshore-wind"] },
     "batteries-11gw": { label: "Batteries", topics: ["batteries"] },
-    "offshore-43gw": { label: "Offshore wind", topics: ["offshore-wind"] },
+    "europe-offshore-wind-capacity": { label: "Offshore wind", topics: ["offshore-wind"] },
     "consented-68gw": { label: "Batteries", topics: ["batteries"] },
     "germany-handback": { label: "Offshore wind", topics: ["offshore-wind"] },
     "offshore-ownership": { label: "Offshore wind", topics: ["offshore-wind"] },
