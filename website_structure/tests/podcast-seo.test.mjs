@@ -48,12 +48,16 @@ test('homepage and podcast page promote the Christmas Day launch lineup', () => 
   const launchGuests = ['Mat Moakes', 'Mike Hewitt', 'Will Howard', 'Ed Birkett'];
 
   assert.match(home, /The first four episodes arrive on 25 December 2026/);
+  assert.match(home, /class="ce-launch-cta" href="\/podcast">Podcast launches Christmas Day/);
+  assert.equal((home.match(/class="ce-launch-card-link" href="\/podcast"/g) ?? []).length, 4);
   assert.match(podcast, /Launching 25 December 2026/);
   for (const guest of launchGuests) {
     assert.match(home, new RegExp(guest));
     assert.match(podcast, new RegExp(guest));
   }
   assert.match(podcast, /Sarah Keay-Bright/);
+  assert.match(podcast, /Paul Dorfman/);
+  assert.match(podcast, /Lingxi Tang/);
 
   const thumbnails = [
     'mat-moakes-selling-green.jpg',
@@ -61,6 +65,8 @@ test('homepage and podcast page promote the Christmas Day launch lineup', () => 
     'will-howard-weather-grid.jpg',
     'ed-birkett-grid-reform.jpg',
     'sarah-keay-bright-market.jpg',
+    'paul-dorfman-nuclear-too-late.jpg',
+    'lingxi-tang-fusion-costs.jpg',
   ];
   for (const thumbnail of thumbnails) {
     assert.ok(readFileSync(join(site, 'assets', 'img', 'podcast', thumbnail)).length > 0);
