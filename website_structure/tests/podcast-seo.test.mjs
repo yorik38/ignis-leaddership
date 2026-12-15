@@ -48,8 +48,9 @@ test('homepage and podcast page promote the Christmas Day launch lineup', () => 
   const launchGuests = ['Mat Moakes', 'Mike Hewitt', 'Will Howard', 'Ed Birkett'];
 
   assert.match(home, /The first four episodes arrive on 25 December 2026/);
-  assert.match(home, /class="ce-launch-cta" href="\/podcast">Podcast launches Christmas Day/);
+  assert.match(home, /class="ce-launch-cta" href="\/podcast">Explore the podcast<\/a>/);
   assert.equal((home.match(/class="ce-launch-card-link" href="\/podcast"/g) ?? []).length, 4);
+  assert.equal((home.match(/class="ce-launch-card-action">View episode details<\/span>/g) ?? []).length, 4);
   assert.match(podcast, /Launching 25 December 2026/);
   for (const guest of launchGuests) {
     assert.match(home, new RegExp(guest));
