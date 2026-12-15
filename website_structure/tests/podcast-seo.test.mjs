@@ -41,3 +41,28 @@ test('launch trailer has complete PodcastEpisode data and visible episode conten
 test('podcast episode is included in the sitemap', () => {
   assert.match(read('sitemap.xml'), /<loc>https:\/\/connecting-energy\.com\/podcast\/launch-trailer<\/loc>/);
 });
+
+test('homepage and podcast page promote the Christmas Day launch lineup', () => {
+  const home = read('index.html');
+  const podcast = read('podcast.html');
+  const launchGuests = ['Mat Moakes', 'Mike Hewitt', 'Will Howard', 'Ed Birkett'];
+
+  assert.match(home, /The first four episodes arrive on 25 December 2026/);
+  assert.match(podcast, /Launching 25 December 2026/);
+  for (const guest of launchGuests) {
+    assert.match(home, new RegExp(guest));
+    assert.match(podcast, new RegExp(guest));
+  }
+  assert.match(podcast, /Sarah Keay-Bright/);
+
+  const thumbnails = [
+    'mat-moakes-selling-green.jpg',
+    'mike-hewitt-smart-grid.jpg',
+    'will-howard-weather-grid.jpg',
+    'ed-birkett-grid-reform.jpg',
+    'sarah-keay-bright-market.jpg',
+  ];
+  for (const thumbnail of thumbnails) {
+    assert.ok(readFileSync(join(site, 'assets', 'img', 'podcast', thumbnail)).length > 0);
+  }
+});
