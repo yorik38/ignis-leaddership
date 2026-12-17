@@ -75,9 +75,9 @@
     return card;
   }
   var vaultCategories = {
-    "long-duration-storage-project-list": { label: "Energy system", topics: ["energy-system", "batteries"] },
-    "long-duration-storage-project-map": { label: "Energy system", topics: ["energy-system", "batteries"] },
-    "europe-battery-outlook": { label: "Batteries", topics: ["batteries"] },
+    "long-duration-storage-project-list": { label: "Storage", topics: ["storage", "energy-system"] },
+    "long-duration-storage-project-map": { label: "Storage", topics: ["storage", "energy-system"] },
+    "europe-battery-outlook": { label: "Storage", topics: ["storage"] },
     "europe-onshore-wind-capacity": { label: "Energy system", topics: ["energy-system"] },
     "europe-solar-capacity": { label: "Energy system", topics: ["energy-system"] },
     "suppliers-post-ovo": { label: "Energy market", topics: ["energy-market"] },
@@ -85,7 +85,7 @@
     "scotwind-grid": { label: "Offshore wind", topics: ["offshore-wind", "grid"] },
     "europe-ev-uptake": { label: "Energy system", topics: ["energy-system"] },
     "ed3-distribution": { label: "Grid", topics: ["grid"] },
-    "battery-value": { label: "Batteries", topics: ["batteries", "energy-market"] },
+    "battery-value": { label: "Storage", topics: ["storage", "energy-market"] },
     "energy-mix": { label: "Energy system", topics: ["energy-system"] },
     "grid-build": { label: "Grid", topics: ["grid"] },
     "renewables-china": { label: "Energy system", topics: ["energy-system"] },
@@ -96,15 +96,15 @@
     "ar8-eligible": { label: "Offshore wind", topics: ["offshore-wind"] },
     "cfd-industry": { label: "Offshore wind", topics: ["offshore-wind"] },
     "days-of-pay": { label: "Energy market", topics: ["energy-market"] },
-    "battery-decade": { label: "Batteries", topics: ["batteries"] },
+    "battery-decade": { label: "Storage", topics: ["storage"] },
     "grid-queue": { label: "Grid", topics: ["grid"] },
     "morgan": { label: "Offshore wind", topics: ["offshore-wind"] },
-    "batteries-11gw": { label: "Batteries", topics: ["batteries"] },
+    "batteries-11gw": { label: "Storage", topics: ["storage"] },
     "europe-offshore-wind-capacity": { label: "Offshore wind", topics: ["offshore-wind"] },
-    "consented-68gw": { label: "Batteries", topics: ["batteries"] },
+    "consented-68gw": { label: "Storage", topics: ["storage"] },
     "germany-handback": { label: "Offshore wind", topics: ["offshore-wind"] },
     "offshore-ownership": { label: "Offshore wind", topics: ["offshore-wind"] },
-    "queue-six-in-ten": { label: "Batteries", topics: ["batteries", "grid"] },
+    "queue-six-in-ten": { label: "Storage", topics: ["storage", "grid"] },
     "cfd-prices": { label: "Offshore wind", topics: ["offshore-wind", "energy-market"] }
   };
   var vaultItems = Array.prototype.slice.call(document.querySelectorAll(".ce-vault-item"));

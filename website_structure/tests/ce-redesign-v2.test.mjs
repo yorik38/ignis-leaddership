@@ -71,7 +71,7 @@ test('vault page offers 31 cards, including one MP4, with downloads on disk', ()
 test('vault filters cover every card and expose accessible category controls', () => {
   const vault = read('vault.html');
   const script = read('assets/ce-redesign-v2.js');
-  for (const filter of ['all', 'grid', 'offshore-wind', 'batteries', 'energy-market', 'nuclear', 'energy-system']) {
+  for (const filter of ['all', 'grid', 'offshore-wind', 'storage', 'energy-market', 'nuclear', 'energy-system']) {
     assert.match(vault, new RegExp(`data-vault-filter="${filter}"`));
   }
   assert.match(vault, /Filter by topic/);
