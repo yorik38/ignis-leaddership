@@ -45,7 +45,7 @@ test('podcast episode is included in the sitemap', () => {
 test('homepage and podcast page promote the Christmas Day launch lineup', () => {
   const home = read('index.html');
   const podcast = read('podcast.html');
-  const launchGuests = ['Mat Moakes', 'Mike Hewitt', 'Will Howard', 'Ed Birkett'];
+  const launchGuests = ['Mat Moakes', 'Mike Hewitt', 'Sarah Keay-Bright', 'Paul Dorfman'];
 
   assert.match(home, /The first four episodes arrive on 25 December 2026/);
   assert.match(home, /class="ce-launch-more">[\s\S]*class="ce-launch-cta" href="\/podcast">[\s\S]*Explore the podcast[\s\S]*<\/a>/);
@@ -60,14 +60,16 @@ test('homepage and podcast page promote the Christmas Day launch lineup', () => 
   assert.match(podcast, /Sarah Keay-Bright/);
   assert.match(podcast, /Paul Dorfman/);
   assert.match(podcast, /Lingxi Tang/);
+  assert.match(podcast, /Will Howard/);
+  assert.doesNotMatch(home, /Ed Birkett/);
+  assert.doesNotMatch(podcast, /Ed Birkett/);
 
   const thumbnails = [
-    'mat-moakes-selling-green-final.jpg',
-    'mike-hewitt-smart-grid.jpg',
+    'mat-moakes-launch-2026.jpg',
+    'mike-hewitt-launch-2026.jpg',
+    'sarah-keay-bright-launch-2026.jpg',
+    'paul-dorfman-launch-2026.jpg',
     'will-howard-weather-grid.jpg',
-    'ed-birkett-grid-reform.jpg',
-    'paul-dorfman-new-nuclear-final.jpg',
-    'sarah-keay-bright-power-market-final.jpg',
     'lingxi-tang-fusion-costs.jpg',
   ];
   for (const thumbnail of thumbnails) {
