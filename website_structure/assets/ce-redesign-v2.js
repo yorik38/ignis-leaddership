@@ -75,6 +75,8 @@
     return card;
   }
   var vaultCategories = {
+    "long-duration-storage-project-list": { label: "Energy system", topics: ["energy-system", "batteries"] },
+    "long-duration-storage-project-map": { label: "Energy system", topics: ["energy-system", "batteries"] },
     "europe-battery-outlook": { label: "Batteries", topics: ["batteries"] },
     "europe-onshore-wind-capacity": { label: "Energy system", topics: ["energy-system"] },
     "europe-solar-capacity": { label: "Energy system", topics: ["energy-system"] },
