@@ -59,8 +59,8 @@ test('homepage and podcast page promote the Christmas Day launch lineup', () => 
   }
   assert.match(podcast, /Sarah Keay-Bright/);
   assert.match(podcast, /Paul Dorfman/);
-  assert.match(podcast, /Lingxi Tang/);
-  assert.match(podcast, /Will Howard/);
+  assert.doesNotMatch(podcast, /Lingxi Tang/);
+  assert.doesNotMatch(podcast, /Will Howard/);
   assert.doesNotMatch(home, /Ed Birkett/);
   assert.doesNotMatch(podcast, /Ed Birkett/);
 
@@ -69,8 +69,6 @@ test('homepage and podcast page promote the Christmas Day launch lineup', () => 
     'mike-hewitt-launch-2026.jpg',
     'sarah-keay-bright-launch-2026.jpg',
     'paul-dorfman-launch-2026.jpg',
-    'will-howard-weather-grid.jpg',
-    'lingxi-tang-fusion-costs.jpg',
   ];
   for (const thumbnail of thumbnails) {
     assert.ok(readFileSync(join(site, 'assets', 'img', 'podcast', thumbnail)).length > 0);
