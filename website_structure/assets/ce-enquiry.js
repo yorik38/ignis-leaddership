@@ -1,6 +1,6 @@
 /* Connecting Energy enquiry form on /contact#enquire.
    Posts to /api/enquiry, which uses the published contact form. If that post
-   fails, the form offers a prefilled email to yorik@ignisleadership.com. */
+   fails, the form offers a prefilled email to yorik@connecting-energy.com. */
 (function () {
   "use strict";
   function el(tag, cls, text) {
@@ -20,7 +20,7 @@
       return String(f.value || "").trim();
     }
     var body = "Name: " + get("name") + "\nEmail: " + get("email") + "\nOrganisation: " + get("organisation") + "\nTopic: " + get("topic") + "\n\nMessage:\n" + get("message");
-    var href = "mailto:yorik@ignisleadership.com?subject=" + encodeURIComponent("Connecting Energy enquiry") + "&body=" + encodeURIComponent(body);
+    var href = "mailto:yorik@connecting-energy.com?subject=" + encodeURIComponent("Connecting Energy enquiry") + "&body=" + encodeURIComponent(body);
     note.textContent = "";
     note.appendChild(document.createTextNode("The form isn't switched on just now. "));
     var a = el("a", "ce-text-link", "Send it by email instead");

@@ -93,7 +93,7 @@ test('Insights and Reports are distinct collections', () => {
   assert.match(report, /<a href="https:\/\/connecting-energy\.com\/insights">Get Signal<\/a>/);
   assert.match(report, />read it on ignisleadership.com</);
   assert.match(report, /first 90 days after award/);
-  assert.match(report, /mailto:yorik@ignisleadership.com/);
+  assert.match(report, /mailto:yorik@connecting-energy.com/);
   assert.doesNotMatch(report, /fig3-gb-wholesale/);
 });
 

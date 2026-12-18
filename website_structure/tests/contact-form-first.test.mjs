@@ -29,7 +29,7 @@ test('Contact page uses the Connecting Energy enquiry form, not the old HubSpot 
   assert.doesNotMatch(contact, /Where does it hurt|class="page-hero|class="band band-dark home-community"/);
   assert.ok(existsSync(join(site, 'api/enquiry.js')));
   assert.match(read('api/enquiry.js'), /3c83d1fd-334f-4bf6-9068-47e7f2044ad8/);
-  assert.match(read('assets/ce-enquiry.js'), /mailto:yorik@ignisleadership\.com/);
+  assert.match(read('assets/ce-enquiry.js'), /mailto:yorik@connecting-energy\.com/);
   assert.match(read('assets/capability.css'), /\.contact-page \.contact-thanks,\.wp-gate-ready,\.signal-signup-success\{scroll-margin-top:112px\}/);
   assert.match(read('scripts/sync-site-chrome.mjs'), /"contact\.html"/);
 });

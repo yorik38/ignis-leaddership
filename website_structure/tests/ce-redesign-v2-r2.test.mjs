@@ -66,7 +66,7 @@ test('the podcast guest invitation opens a prefilled email from either page', ()
     const html = read(page);
     const invite = html.match(/<section class="ce-guest-invite" id="guest"[^>]*>([\s\S]*?)<\/section>/)[1];
     assert.match(invite, /Come on the podcast/);
-    assert.match(invite, /mailto:yorik@ignisleadership\.com\?subject=Connecting%20Energy%20podcast/);
+    assert.match(invite, /mailto:yorik@connecting-energy\.com\?subject=Connecting%20Energy%20podcast/);
     assert.match(invite, /body=/);
     assert.match(invite, /My%20LinkedIn%20profile/);
     assert.doesNotMatch(html, /data-guest-form|ce-guest\.js/);

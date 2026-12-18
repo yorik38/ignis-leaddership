@@ -7,7 +7,7 @@
   function mailtoFallback(form, note) {
     function get(n) { var f = form.querySelector('[name="' + n + '"]'); return f ? String(f.value || "").trim() : ""; }
     var body = "Name: " + get("name") + "\nEmail: " + get("email") + "\nOrganisation: " + get("organisation") + "\nRole: " + get("role") + "\nLinkedIn: " + get("linkedin") + "\n\nTopic idea:\n" + get("topic");
-    var href = "mailto:yorik@ignisleadership.com?subject=" + encodeURIComponent("Connecting Energy podcast: guest idea") + "&body=" + encodeURIComponent(body);
+    var href = "mailto:yorik@connecting-energy.com?subject=" + encodeURIComponent("Connecting Energy podcast: guest idea") + "&body=" + encodeURIComponent(body);
     note.textContent = "";
     note.appendChild(document.createTextNode("The form isn't switched on yet. "));
     var a = el("a", "ce-text-link", "Send it by email instead");

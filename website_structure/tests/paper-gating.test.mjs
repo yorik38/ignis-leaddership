@@ -298,7 +298,7 @@ test("the client uses the API pdf, hides an ungated form, and drops the old bypa
   assert.match(signup, /formErrorText\(data\.error,"We could not add you just now\."\)/);
   const readiness = readFileSync(join(root, "assets/readiness.js"), "utf8");
   assert.doesNotMatch(readiness, /data\.error/);
-  assert.match(readiness, /We could not save your details\. Please try again, or email admin@ignisleadership\.com\./);
+  assert.match(readiness, /We could not save your details\. Please try again, or email yorik@connecting-energy\.com\./);
 });
 
 test("download PDFs revalidate, and only the guide PDF is noindex", () => {

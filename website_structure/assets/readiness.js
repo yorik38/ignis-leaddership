@@ -203,7 +203,7 @@
     button.disabled=true;button.textContent="Preparing your result…";error.textContent="";
     var local=/^(localhost|127\.0\.0\.1)$/.test(window.location.hostname);
     var request=local?Promise.resolve({ok:true,json:function(){return Promise.resolve({ok:true,preview:true});}}):fetch("/api/readiness",{method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json"},body:JSON.stringify(payload)});
-    request.then(function(response){if(!response.ok) throw new Error("submit");return response.json();}).then(function(){state.completed=true;trackReadinessEvent("readiness_report_unlocked",{readiness_route:state.route,readiness_band:result.band,weakest_dimension:result.weakest});resultScreen(result,rec,payload.full_name);}).catch(function(){error.textContent="We could not save your details. Please try again, or email admin@ignisleadership.com.";button.disabled=false;button.textContent="Show my full report →";});
+    request.then(function(response){if(!response.ok) throw new Error("submit");return response.json();}).then(function(){state.completed=true;trackReadinessEvent("readiness_report_unlocked",{readiness_route:state.route,readiness_band:result.band,weakest_dimension:result.weakest});resultScreen(result,rec,payload.full_name);}).catch(function(){error.textContent="We could not save your details. Please try again, or email yorik@connecting-energy.com.";button.disabled=false;button.textContent="Show my full report →";});
   }
 
   function resultScreen(result,rec,fullName){
