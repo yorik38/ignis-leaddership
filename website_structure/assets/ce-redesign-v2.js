@@ -75,6 +75,7 @@
     return card;
   }
   var vaultCategories = {
+    "who-builds-britains-distribution-grid": { label: "Grid", topics: ["grid"] },
     "ten-year-plan-electricity-costs": { label: "Energy market", topics: ["energy-market"] },
     "long-duration-storage-project-list": { label: "Storage", topics: ["storage", "energy-system"] },
     "long-duration-storage-project-map": { label: "Storage", topics: ["storage", "energy-system"] },
