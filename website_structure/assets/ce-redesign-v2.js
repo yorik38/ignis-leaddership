@@ -75,6 +75,7 @@
     return card;
   }
   var vaultCategories = {
+    "france-lit-by-its-power": { label: "Energy system", topics: ["energy-system", "nuclear"] },
     "who-builds-britains-distribution-grid": { label: "Grid", topics: ["grid"] },
     "ten-year-plan-electricity-costs": { label: "Energy market", topics: ["energy-market"] },
     "long-duration-storage-project-list": { label: "Storage", topics: ["storage", "energy-system"] },
