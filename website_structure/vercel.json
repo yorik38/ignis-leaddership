@@ -93,6 +93,11 @@
       "permanent": true
     },
     {
+      "source": "/newsletter",
+      "destination": "/#newsletter",
+      "permanent": true
+    },
+    {
       "source": "/newsletter/:slug",
       "destination": "/insights/:slug",
       "permanent": true

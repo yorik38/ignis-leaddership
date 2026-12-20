@@ -31,11 +31,17 @@ function extractPlacement() {
   return new Function(`${source.slice(start, end)} return {signupPlacement};`)();
 }
 
-test('the newsletter route is its own page, with no redirect onto Insights', () => {
-  assert.equal(vercel.redirects.some((route) => route.source === '/newsletter'), false);
+test('the old newsletter route redirects to the homepage signup and issue links still resolve', () => {
+  assert.deepEqual(vercel.redirects.find((route) => route.source === '/newsletter'), {
+    source: '/newsletter',
+    destination: '/#newsletter',
+    permanent: true
+  });
   assert.equal(vercel.redirects.find((route) => route.source === '/newsletter/:slug')?.destination, '/insights/:slug');
-  assert.match(page, /<body class="insights-page newsletter-page"/);
-  assert.doesNotMatch(page, /http-equiv="refresh"|Bid more\. Win more|Bid Management Insights/);
+  const homepage = readFileSync(join(site, 'index.html'), 'utf8');
+  const sitemap = readFileSync(join(site, 'sitemap.xml'), 'utf8');
+  assert.match(homepage, /<section[^>]*id="newsletter"[\s\S]*?<form[^>]*action="\/api\/subscribe"/);
+  assert.doesNotMatch(sitemap, /<loc>https:\/\/connecting-energy\.com\/newsletter<\/loc>/);
 });
 
 test('newsletter share tags describe Signal and point at this URL', () => {
