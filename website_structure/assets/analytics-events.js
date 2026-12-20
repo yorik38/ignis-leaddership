@@ -78,6 +78,14 @@
     var card = target.getAttribute("data-ce-card") || (target.closest("[data-ce-card]") && target.closest("[data-ce-card]").getAttribute("data-ce-card"));
     var label = clean(target.getAttribute("aria-label") || target.textContent, 120);
 
+    if (target.matches("[data-app-launch]")) {
+      track("app_launch", {
+        link_url: href,
+        link_text: label,
+        campaign_source: clean(campaignFromUrl().utm_source || "direct", 120)
+      });
+    }
+
     if (target.matches("[data-ce-signup='vault_download'], .ce-download, [data-download-open]")) {
       track("vault_download_start", {item_id: clean(card || filename(href), 120), link_text: label});
     }
