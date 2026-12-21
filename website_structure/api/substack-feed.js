@@ -8,6 +8,15 @@ const MAX_ITEMS = 6;
 // Posts with no local page keep their Substack link.
 const LOCAL_ARTICLES = [
   {
+    title: "Gas has always been a transition fuel",
+    url: "https://connecting-energy.com/insights/gas-has-always-been-a-transition-fuel",
+    summary: "My view is that gas has always been a transition fuel. As we build more renewables, the transition continues, and the role of gas keeps changing with it.",
+    date: "2026-12-21T00:00:00.000Z",
+    image: "",
+    substackSlugs: ["gas-has-always-been-a-transition-fuel"],
+    longRead: true
+  },
+  {
     title: "What keeps Britain’s lights on when the wind drops?",
     url: "https://connecting-energy.com/insights/what-keeps-britains-lights-on-when-the-wind-drops",
     summary: "December showed how exposed we are when the wind drops. A broader mix of renewables and longer-duration storage could carry us further into a lull.",
