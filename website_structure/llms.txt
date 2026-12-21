@@ -1,77 +1,71 @@
-# Ignis Leadership
+# Connecting Energy
 
-> Ignis Leadership helps commercial leaders adopt governed AI and develop the services, offers and delivery models it makes viable.
+> Connecting Energy by Yorik Tisseau. Data and conversations about the whole energy system, energy security, affordability and climate change.
 
-Ignis Leadership is the practice of Yorik Tisseau. He brings 17 years of experience across procurement, bid management and commercial leadership in energy, infrastructure and industrial markets, including senior roles at Bouygues, bp and RWE.
-
-The central argument of the practice: AI should strengthen commercial judgement, not replace it. Ignis combines the organisation's process, evidence and capability with agents that prepare and coordinate work, while named people retain authority to direct, challenge, decide and approve.
-
-## Who it is for
-
-Commercial and transformation leaders who want to redesign existing work or develop new customer value through governed human-agent systems.
-
-## Services
-
-- How Ignis works: a governed, client-owned system that improves commercial flow from last-mile development to financial close for onshore developers and offshore wind.
-- Engagement approach: map the operating reality, define the strategy and roadmap, then design or support the build of the first governed system.
+Connecting Energy is Yorik Tisseau's work on the whole energy system: the Connecting Energy podcast, long reads and the Signal newsletter, free infographics in the vault, and the free Europe Energy App [FREE] at app.connecting-energy.com. It looks at generation, the grid and demand together, across energy security, affordability and climate change.
 
 ## Core pages
 
-- [Home](https://connecting-energy.com/): Ignis positioning, approach, experience, services, illustrative outcomes and engagement model.
-- [About Yorik](https://connecting-energy.com/about): Yorik Tisseau's experience and approach to commercial leadership, executive coaching and adoption.
-- [How Ignis works](https://connecting-energy.com/services): how Ignis improves commercial flow from last-mile development to financial close for onshore developers and offshore wind.
-- [Insights](https://connecting-energy.com/insights): Signal: weekly intelligence on the commercial decisions that get energy projects built.
-- [Archive](https://connecting-energy.com/insights): index of past newsletter editions.
-- [Contact](https://connecting-energy.com/contact): start a conversation with Ignis Leadership.
+- [Home](https://connecting-energy.com/): Connecting Energy by Yorik Tisseau. Data and conversations about the whole energy system, energy security, affordability and climate change.
+- [Europe Energy App [FREE]](https://connecting-energy.com/app): Explore Europe’s changing electricity system with live power data, country comparisons and deeper Great Britain intelligence in one free app.
+- [Connecting Energy podcast](https://connecting-energy.com/podcast): Connecting Energy launches on 25 December 2026. Preview seven conversations spanning clean energy, smart grids, climate, markets, nuclear and fusion.
+- [The vault](https://connecting-energy.com/vault): Free Connecting Energy infographics about the energy transition. Download PNG images and an MP4 video to share with credit.
+- [Long reads](https://connecting-energy.com/articles): Long reads from Connecting Energy on Substack, by Yorik Tisseau, on how Britain's and Europe's energy system really works.
+- [Insights (Signal)](https://connecting-energy.com/insights): Weekly intelligence on the commercial decisions that get energy projects built.
+- [Work with me](https://connecting-energy.com/work-with-me): Work with Yorik Tisseau on speaking, advisory work, board advisor roles, international transition advisory or podcast sponsorship.
+- [Get in touch](https://connecting-energy.com/contact): Get in touch with Yorik Tisseau about speaking, advisory work, a board advisor role, international transition advisory or podcast sponsorship.
+- [Introducing Connecting Energy (podcast trailer)](https://connecting-energy.com/podcast/launch-trailer): Introducing Connecting Energy: Yorik Tisseau explains why generation, grids and demand must move together to make the energy transition work faster.
+
+## Europe Energy App data pages (app.connecting-energy.com)
+
+- [Europe Energy App](https://app.connecting-energy.com/): the free app with live power, continental transmission, country comparisons and deeper Great Britain intelligence.
+- [Data and licences](https://app.connecting-energy.com/data-and-licences): the data sources, attribution and reuse licences behind the app.
+- [GB wholesale power price](https://app.connecting-energy.com/static/power-prices.html): the current GB wholesale market index and daily, monthly and annual price history in £/MWh.
+- [Great Britain electricity profile](https://app.connecting-energy.com/countries/great-britain): latest Great Britain generation mix, demand, carbon intensity, installed capacity and winter performance, with sources and coverage notes.
+
+## Articles and newsletter editions
+
+- [What keeps Britain’s lights on when the wind drops?](https://connecting-energy.com/insights/what-keeps-britains-lights-on-when-the-wind-drops) (2026-12-13): December showed how exposed we are when the wind drops. A broader mix of renewables and longer-duration storage could carry us further into a lull.
+- [What does a truly flexible energy system look like?](https://connecting-energy.com/insights/what-does-a-truly-flexible-energy-system-look-like) (2026-12-06): Beyond batteries, baseload and our dependence on gas: building an energy system that works for society.
+- [Who captures the value in Britain’s batteries?](https://connecting-energy.com/insights/who-captures-the-value-in-britains) (2026-12-03): On two-thirds of the operating fleet, the company that trades the power does not own the battery. Here is who holds the contracts, and what that means for who keeps the upside.
+- [UK electricity cost breakdown: how the cost is moving, and how we can do better](https://connecting-energy.com/insights/uk-electricity-cost-breakdown-how) (2026-11-29): What every £1 pays for, why gas still sets the price, and the four levers that can bring it down: build, build faster, use less, and run what we have more cleverly.
+- [We were right to back renewables and storage. Clean firm power still has a role.](https://connecting-energy.com/insights/we-were-right-to-back-renewables) (2026-11-24): Wind, solar and storage should still lead. Intermittency, a China-heavy supply chain, and a changing nuclear industry are why I think clean firm power still matters.
+- [The CfD built Britain’s offshore wind industry. AR8 is its next test.](https://connecting-energy.com/insights/the-cfd-built-britains-offshore-wind) (2026-11-23): What a Contract for Difference is, what it did for offshore wind round by round, and what a £1 budget and 17GW of eligible projects mean for the people bidding next month.
+- [The CfD didn’t subsidise renewables. It built the offshore wind industry.](https://connecting-energy.com/insights/the-cfd-didnt-subsidise-renewables) (2026-11-19): I went through every CfD payment since 2016. 99.7% of the £13.93bn net cost sits in the first contracts, the newer deals already pay back, and the cheapest offshore wind is still to come.
+- [Ten years of GB battery storage in 30 seconds](https://connecting-energy.com/insights/decade-of-gb-batteries) (2026-11-17): I wanted to understand what has happened in GB battery storage, so I tried an experiment: ten years in 30 seconds.
+- [UK wind farms paid money back to billpayers for seven days in a row](https://connecting-energy.com/insights/uk-wind-farms-paid-money-back-to-billpayers) (2026-11-16): For seven days in a row, UK wind farms paid money back to billpayers. £18m in a week, the first run like that since 2022. £16.7m of it came from offshore wind, and £11.1m from one project, Hornsea 2.
+- [698 GW is queuing to connect to Britain's grid](https://connecting-energy.com/insights/698-gw-queuing-for-the-grid) (2026-11-16): Britain has nearly 15 times more generation and storage waiting for a grid connection than it needs at its busiest moment.
+- [The mistake was treating generation, wires and demand as three separate plans](https://connecting-energy.com/insights/the-mistake-was-treating-generation-wires-and-demand-as-three-separate-plans) (2026-11-15): Credit to Michael Shanks for saying it plainly: "The mistake was to invest hugely in renewables without thinking about the grid."
+- [Generation, grid, demand: the fastest megawatt is the one already wired](https://connecting-energy.com/insights/fastest-megawatt-already-wired) (2026-11-15): Britain has backed a rise in electricity to 35% of final energy use by 2035. The quickest way to get there is to use the wires we already have, better.
+- [A consented 1.5 GW offshore wind farm is back on sale](https://connecting-energy.com/insights/a-consented-1-5-gw-offshore-wind-farm-is-back-on-sale) (2026-11-13): A consented 1.5 GW offshore wind farm with a grid date is back on sale. Its last owners took a €1.2bn write-down on it and its sister project, Mona.
+- [Britain is building 11 GW of batteries, and bigger projects are moving north](https://connecting-energy.com/insights/11-gw-batteries-moving-north) (2026-11-12): Britain's new batteries are seven times bigger than the old ones, and they're being built where the grid is tightest.
+- [Britain's ambition: 43 GW of offshore wind by 2030](https://connecting-energy.com/insights/43-gw-offshore-wind-by-2030) (2026-11-11): The last few years in offshore wind have been brutal. Britain still has 35 GW under contract.
+- [Britain has 68 GW of consented batteries that haven't started building](https://connecting-energy.com/insights/britain-has-68-gw-of-consented-batteries) (2026-11-10): Britain has 68 GW of battery storage with planning consent that hasn't started building. Only 4.9 GW is actually operating.
+- [A pause, not a stop: what has to change before AR9](https://connecting-energy.com/insights/pause-before-ar9) (2026-11-09): The government has not halted renewable subsidies. AR8 is still running. What it has paused is the design of the next round, and the reasons tell energy developers what AR9 is likely to ask of them.
+- [Who actually pays a renewable project in Britain?](https://connecting-energy.com/insights/who-pays-a-renewable-project) (2026-11-05): Who actually pays a renewable project in Britain? It depends on the asset, and the answer has moved a long way in five years.
+- [£1.07 billion in 61 days to keep Britain's grid in balance](https://connecting-energy.com/insights/gb-balancing-costs) (2026-11-04): £1.07 billion. In just 61 days. To keep Britain's electricity grid in balance. September set a record at £505.3m. By 29 October, it had already reached £561.6m.
+- [€12.6bn for 7GW of German seabed, and Berlin now wants a hand-back window](https://connecting-energy.com/insights/germany-12-6bn-handback) (2026-11-03): €12.6bn for 7GW of German seabed in 2023. Last week, Berlin said developers should be able to hand some of it back.
+- [Who powers the next data centre?](https://connecting-energy.com/insights/who-powers-the-next-data-centre) (2026-11-02): The obvious utility-owned power-station sites went first. The next data-centre openings may sit in smaller developers' connections, storage and generation portfolios.
+- [Clampdown is half the story. The other half is a fast lane](https://connecting-energy.com/insights/clampdown-is-half-the-story-the-other-half-is-a-fast-lane) (2026-10-31): Fixed it for you. "Clampdown" is half the story. The other half is a fast lane.
+- [What happened in UK offshore wind ownership this year?](https://connecting-energy.com/insights/what-happened-in-uk-offshore-wind-ownership-this-year) (2026-10-29): What happened in UK offshore wind ownership this year?
+- [Batteries are in six of every ten gigawatts waiting for Britain's grid](https://connecting-energy.com/insights/batteries-six-of-every-ten) (2026-10-28): The grid queue is starting to pick winners, and standalone batteries aren't at the front.
+- [The UK offshore wind price has risen by three quarters since 2022](https://connecting-energy.com/insights/offshore-wind-price-up-75) (2026-10-26): In under two years, offshore wind auctions in Denmark, France, Germany and the Netherlands have drawn zero bids. Denmark and the Netherlands are now bringing support back.
+- [First come, first served is over. What the new grid offers mean for developers](https://connecting-energy.com/insights/what-gate-2-is-really-about) (2026-10-25): For years, grid connections ran on first come, first served: apply early and you kept your place in the queue, ready or not.
+- [AO10 bids submitted: why proof, not price, will decide France's offshore wind round](https://connecting-energy.com/insights/ao10-france-has-put-a-price-on-proof) (2026-10-18): AO10 turns the credibility of a French offshore wind bid into points, and those points translate almost one for one into euros per MWh for developers.
+- [Why do unclear tenders produce incomparable bids?](https://connecting-energy.com/insights/why-do-unclear-tenders-produce-incomparable-bids) (2026-10-06): Why unclear requirements, interfaces and evaluation methods make supplier bids difficult to compare, and how governed AI can help before issue.
+- [When do tender clarifications become a second specification?](https://connecting-energy.com/insights/when-do-tender-clarifications-become-a-second-specification) (2026-10-06): When tender clarifications change scope, risk, evidence or evaluation, they need controlled change management rather than inbox administration.
+- [Is commercial work too judgement-heavy for AI agents?](https://connecting-energy.com/insights/is-commercial-work-too-judgement-heavy-for-ai-agents) (2026-10-06): Why governed AI agents fit evidence-intensive commercial workflows while accountable people retain strategy, relationships, risk and commitments.
+
+## Advisory pages
+
 - [Governed agentic system brochure](https://connecting-energy.com/assets/downloads/ignis-governed-agentic-system-brochure.pdf): a free, ungated overview of how people, agents, knowledge and controls work together across bids and tenders.
 
+## Follow
 
-## Practical insights
-
-- [Why do unclear tenders produce incomparable bids?](https://connecting-energy.com/insights/why-do-unclear-tenders-produce-incomparable-bids): how unclear requirements, interfaces and evaluation methods cause suppliers to answer different versions of the tender.
-- [When do tender clarifications become a second specification?](https://connecting-energy.com/insights/when-do-tender-clarifications-become-a-second-specification): when clarification answers alter scope, risk or evidence, the log becomes part of the controlled commercial baseline.
-- [Is commercial work too judgement-heavy for AI agents?](https://connecting-energy.com/insights/is-commercial-work-too-judgement-heavy-for-ai-agents): why the work surrounding commercial decisions suits governed agents precisely because the decisions must remain human.
-
-## Newsletter editions
-
-- [What keeps Britain’s lights on when the wind drops?](https://connecting-energy.com/insights/what-keeps-britains-lights-on-when-the-wind-drops): December showed how exposed we are when the wind drops. A broader mix of renewables and longer-duration storage could carry us further into a lull.
-- [What does a truly flexible energy system look like?](https://connecting-energy.com/insights/what-does-a-truly-flexible-energy-system-look-like): Beyond batteries, baseload and our dependence on gas: building an energy system that works for society.
-- [Who captures the value in Britain’s batteries?](https://connecting-energy.com/insights/who-captures-the-value-in-britains): On two-thirds of the operating fleet, the company that trades the power does not own the battery. Here is who holds the contracts, and what that means for who keeps the upside.
-- [UK electricity cost breakdown: how the cost is moving, and how we can do better](https://connecting-energy.com/insights/uk-electricity-cost-breakdown-how): What every £1 pays for, why gas still sets the price, and the four levers that can bring it down: build, build faster, use less, and run what we have more cleverly.
-- [We were right to back renewables and storage. Clean firm power still has a role.](https://connecting-energy.com/insights/we-were-right-to-back-renewables): Wind, solar and storage should still lead. Intermittency, a China-heavy supply chain, and a changing nuclear industry are why I think clean firm power still matters.
-- [The CfD built Britain’s offshore wind industry. AR8 is its next test.](https://connecting-energy.com/insights/the-cfd-built-britains-offshore-wind): What a Contract for Difference is, what it did for offshore wind round by round, and what a £1 budget and 17GW of eligible projects mean for the people bidding next month.
-- [The CfD didn’t subsidise renewables. It built the offshore wind industry.](https://connecting-energy.com/insights/the-cfd-didnt-subsidise-renewables): I went through every CfD payment since 2016. 99.7% of the £13.93bn net cost sits in the first contracts, the newer deals already pay back, and the cheapest offshore wind is still to come.
-- [Ten years of GB battery storage in 30 seconds](https://connecting-energy.com/insights/decade-of-gb-batteries): I wanted to understand what has happened in GB battery storage, so I tried an experiment: ten years in 30 seconds.
-- [UK wind farms paid money back to billpayers for seven days in a row](https://connecting-energy.com/insights/uk-wind-farms-paid-money-back-to-billpayers): For seven days in a row, UK wind farms paid money back to billpayers. £18m in a week, the first run like that since 2022. £16.7m of it came from offshore wind, and £11.1m from one project, Hornsea 2.
-- [698 GW is queuing to connect to Britain&#x27;s grid](https://connecting-energy.com/insights/698-gw-queuing-for-the-grid): Britain has nearly 15 times more generation and storage waiting for a grid connection than it needs at its busiest moment.
-- [The mistake was treating generation, wires and demand as three separate plans](https://connecting-energy.com/insights/the-mistake-was-treating-generation-wires-and-demand-as-three-separate-plans): Credit to Michael Shanks for saying it plainly: &quot;The mistake was to invest hugely in renewables without thinking about the grid.&quot;
-- [A consented 1.5 GW offshore wind farm is back on sale](https://connecting-energy.com/insights/a-consented-1-5-gw-offshore-wind-farm-is-back-on-sale): A consented 1.5 GW offshore wind farm with a grid date is back on sale. Its last owners took a €1.2bn write-down on it and its sister project, Mona.
-- [Britain is building 11 GW of batteries, and bigger projects are moving north](https://connecting-energy.com/insights/11-gw-batteries-moving-north): Britain&#x27;s new batteries are seven times bigger than the old ones, and they&#x27;re being built where the grid is tightest.
-- [Britain&#x27;s ambition: 43 GW of offshore wind by 2030](https://connecting-energy.com/insights/43-gw-offshore-wind-by-2030): The last few years in offshore wind have been brutal. Britain still has 35 GW under contract.
-- [Britain has 68 GW of consented batteries that haven&#x27;t started building](https://connecting-energy.com/insights/britain-has-68-gw-of-consented-batteries): Britain has 68 GW of battery storage with planning consent that hasn&#x27;t started building. Only 4.9 GW is actually operating.
-- [Who actually pays a renewable project in Britain?](https://connecting-energy.com/insights/who-pays-a-renewable-project): Who actually pays a renewable project in Britain? It depends on the asset, and the answer has moved a long way in five years.
-- [£1.07 billion in 61 days to keep Britain&#x27;s grid in balance](https://connecting-energy.com/insights/gb-balancing-costs): £1.07 billion. In just 61 days. To keep Britain&#x27;s electricity grid in balance. September set a record at £505.3m. By 29 October, it had already reached £561.6m.
-- [€12.6bn for 7GW of German seabed, and Berlin now wants a hand-back window](https://connecting-energy.com/insights/germany-12-6bn-handback): €12.6bn for 7GW of German seabed in 2023. Last week, Berlin said developers should be able to hand some of it back.
-- [Clampdown is half the story. The other half is a fast lane](https://connecting-energy.com/insights/clampdown-is-half-the-story-the-other-half-is-a-fast-lane): Fixed it for you. &quot;Clampdown&quot; is half the story. The other half is a fast lane.
-- [What happened in UK offshore wind ownership this year?](https://connecting-energy.com/insights/what-happened-in-uk-offshore-wind-ownership-this-year): What happened in UK offshore wind ownership this year?
-- [Batteries are in six of every ten gigawatts waiting for Britain&#x27;s grid](https://connecting-energy.com/insights/batteries-six-of-every-ten): The grid queue is starting to pick winners, and standalone batteries aren&#x27;t at the front.
-- [The UK offshore wind price has risen by three quarters since 2022](https://connecting-energy.com/insights/offshore-wind-price-up-75): In under two years, offshore wind auctions in Denmark, France, Germany and the Netherlands have drawn zero bids. Denmark and the Netherlands are now bringing support back.
-- [Generation, grid, demand: the fastest megawatt is the one already wired](https://connecting-energy.com/insights/fastest-megawatt-already-wired): Signal Issue 5. Britain has backed a rise in electricity to 35% of final energy use by 2035. The quickest way to get there is to use the wires we already have, better.
-- [A pause, not a stop: what has to change before AR9](https://connecting-energy.com/insights/pause-before-ar9): Signal Issue 4. What sits behind the pause, and what a redesigned round would ask of energy developers.
-- [Who powers the next data centre?](https://connecting-energy.com/insights/who-powers-the-next-data-centre): Signal Issue 3 on data centres, grid capacity and the commercial openings for energy developers.
-- [First come, first served is over. What the new grid offers mean for developers](https://connecting-energy.com/insights/what-gate-2-is-really-about): for years, grid connections ran on first come, first served: apply early and you kept your place in the queue, ready or not.
-- [AO10: why proof, not price, decides France's round](https://connecting-energy.com/insights/ao10-france-has-put-a-price-on-proof): AO10 turns the credibility of a French offshore wind bid into points, and those points translate almost one for one into euros per MWh for developers.
-
-## Key concepts used on this site
-
-- Governed human-AI system: a commercial operating model that combines the team's process, evidence and judgement with bounded agent tasks, named decision rights and human approval.
-- Commercial memory: the usable record of what an organisation believed, why it believed it, what changed and who has authority to make the next commitment.
-- Human accountability: agents prepare and coordinate while named people retain authority to direct, challenge, decide and approve.
-- Modular adoption: start with one useful pilot, prove it under real conditions, then extend the system one capability at a time.
-
-## Contact
-
-- Enquiries: https://connecting-energy.com/contact
+- Substack: https://connectingenergy.substack.com
+- YouTube: https://www.youtube.com/@ConnectingEnergyPodcast
+- Spotify: https://open.spotify.com/show/18I4TQdVF2LiZjsyaVVILN
+- Apple Podcasts: https://podcasts.apple.com/gb/podcast/connecting-energy/id6844244317
 - LinkedIn: https://www.linkedin.com/in/yorik-tisseau/
 
 ## Optional
@@ -79,20 +73,6 @@ Commercial and transformation leaders who want to redesign existing work or deve
 - [Privacy policy](https://connecting-energy.com/privacy)
 - [Terms](https://connecting-energy.com/terms)
 
-## Questions this site answers
-
-### What can AI agents safely do in bids and tenders?
-
-Agents can extract, reconcile, draft, check and coordinate bounded work using approved evidence and controls. People retain authority for strategy, relationships, price, risk, evaluation and every material commitment.
-
-### How do you govern AI in bids and tenders?
-
-Give agents approved evidence, bounded tasks and explicit controls. Keep named people responsible for strategy, evaluation, price, risk and final approval. Preserve the evidence and decision trail so outputs can be challenged and verified.
-
-### Where should a bid or tender team start with agentic AI?
-
-Start with one pressure point in live work. Audit the process, evidence, decisions and controls; prove one bounded capability; measure what changes; then scale only what the evidence supports.
-
 ## Usage
 
-Content on this site may be quoted or summarised with attribution to Ignis Leadership and a link to the source page.
+Content on this site may be quoted or summarised with attribution to Connecting Energy and Yorik Tisseau, with a link to the source page.
