@@ -75,6 +75,8 @@
     return card;
   }
   var vaultCategories = {
+    "germany-lit-by-its-power": { label: "Energy system", topics: ["energy-system"] },
+    "uk-lit-by-its-power": { label: "Energy system", topics: ["energy-system"] },
     "france-lit-by-its-power": { label: "Energy system", topics: ["energy-system", "nuclear"] },
     "who-builds-britains-distribution-grid": { label: "Grid", topics: ["grid"] },
     "ten-year-plan-electricity-costs": { label: "Energy market", topics: ["energy-market"] },
