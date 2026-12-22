@@ -89,14 +89,14 @@ test('vault filters cover every card and expose accessible category controls', (
 
 test('app page presents Live, Europe and Great Britain and links to the live product', () => {
   const app = read('app.html');
-  assert.match(app, /<h1 id="app-title">Europe Energy App <span class="ce-app-free">\[FREE\]<\/span><\/h1>/);
-  assert.match(app, /Explore Europe’s changing energy system, with deeper intelligence for Great Britain/);
+  assert.match(app, /<h1 id="app-title">Energy Map &amp; Intelligence App <span class="ce-app-free">\[FREE\]<\/span><\/h1>/);
+  assert.match(app, /Explore connected energy systems, from individual projects and company portfolios/);
   assert.match(app, /href="https:\/\/app\.connecting-energy\.com\/" data-app-launch>Explore the app<\/a>/);
   assert.doesNotMatch(app, /data-ce-signup="map_launch"|Get notified at launch/);
   assert.match(app, /class="ce-app-entry-grid"/);
   assert.match(app, /class="ce-app-preview"/);
-  assert.match(app, /gb-energy-app-map-desktop\.webp/);
-  assert.match(app, /Live, Europe and Great Britain/);
+  assert.match(app, /europe-energy-grid-map\.jpg/);
+  assert.match(app, /Projects, grids and live systems/);
   assert.match(app, /What is happening now\?/);
   assert.match(app, /How do countries compare\?/);
   assert.match(app, /What sits behind the system\?/);
