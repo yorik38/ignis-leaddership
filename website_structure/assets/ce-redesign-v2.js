@@ -75,6 +75,7 @@
     return card;
   }
   var vaultCategories = {
+    "spain-lit-by-its-power": { label: "Energy system", topics: ["energy-system"] },
     "germany-lit-by-its-power": { label: "Energy system", topics: ["energy-system"] },
     "uk-lit-by-its-power": { label: "Energy system", topics: ["energy-system"] },
     "france-lit-by-its-power": { label: "Energy system", topics: ["energy-system", "nuclear"] },
