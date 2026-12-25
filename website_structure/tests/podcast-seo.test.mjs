@@ -42,7 +42,7 @@ test('podcast episode is included in the sitemap', () => {
   assert.match(read('sitemap.xml'), /<loc>https:\/\/connecting-energy\.com\/podcast\/launch-trailer<\/loc>/);
 });
 
-test('the homepage links to each released episode and its three listening options', () => {
+test('each episode has a playable poster and two direct listening icons on both pages', () => {
   const home = read('index.html');
   const podcast = read('podcast.html');
   const series = jsonLd(podcast);
@@ -57,6 +57,12 @@ test('the homepage links to each released episode and its three listening option
   assert.doesNotMatch(home + podcast + read('llms.txt'), /Launching Christmas Day|Launching 25 December|episodes arrive on|Preview seven conversations|Coming to Connecting Energy/i);
   assert.doesNotMatch(podcast, /Lingxi Tang|Will Howard|Ed Birkett/);
   assert.doesNotMatch(home, /Ed Birkett/);
+  const roles = {
+    'Mat Moakes': 'Former Chief Commercial Officer and Chief Product and Technology Officer at OVO Energy',
+    'Mike Hewitt': 'Former Chief Technology Officer at Smart DCC and founder of Breakwater Technology',
+    'Sarah Keay-Bright': 'Independent energy markets adviser and former Investment Strategy Manager at NESO',
+    'Dr Paul Dorfman': 'Chair of the Nuclear Consulting Group and Bennett Scholar at the University of Sussex'
+  };
   for (const [slug, guest, video, spotify, apple] of episodes) {
     const card = podcast.split('id="' + slug + '"')[1]?.split('</article>')[0];
     assert.ok(card?.includes(guest), guest);
@@ -73,9 +79,24 @@ test('the homepage links to each released episode and its three listening option
       const href = episode.sameAs.find(url => url.endsWith(id));
       assert.ok(href && card.includes('href="' + href + '"'), id);
     }
-    assert.doesNotMatch(card.replace(/<details[\s\S]*?<\/details>/g, ''), /<iframe|<video/);
+    for (const page of [home, podcast]) {
+      const section = page.split('id="' + slug + '"')[1]?.split('</article>')[0];
+      assert.ok(section?.includes('class="ce-episode-image" href="https://www.youtube.com/watch?v=' + video + '"'));
+      assert.ok(section.includes('<p class="ce-guest-role">' + roles[guest] + '</p>'));
+      assert.ok(section.includes('class="ce-episode-play"'));
+      assert.doesNotMatch(section, /<iframe|<video/);
+      const links = section.split('class="ce-episode-links"')[1].split('</div>')[0];
+      assert.equal((links.match(/<a /g) ?? []).length, 2);
+      for (const [service, id] of [['spotify', spotify], ['apple', apple]]) {
+        const url = episode.sameAs.find(url => url.endsWith(id));
+        assert.ok(links.includes('class="ce-listen-logo ce-listen-' + service + '" href="' + url + '"'));
+        assert.ok(links.includes('<use href="#ce-icon-' + service + '"'));
+        assert.ok(page.includes('id="ce-icon-' + service + '"'));
+      }
+    }
   }
-  for (const id of ['mat-moakes-teaser', 'mike-hewitt-teaser']) {
-    assert.ok(podcast.includes('id="' + id + '"'));
+  for (const page of [home, podcast]) {
+    assert.match(page, /src="\/assets\/podcast-index\.js/);
+    assert.doesNotMatch(page, /ce-launch-teaser|Watch the teaser|youtube\.com\/shorts\//i);
   }
 });
