@@ -42,35 +42,40 @@ test('podcast episode is included in the sitemap', () => {
   assert.match(read('sitemap.xml'), /<loc>https:\/\/connecting-energy\.com\/podcast\/launch-trailer<\/loc>/);
 });
 
-test('homepage and podcast page promote the Christmas Day launch lineup', () => {
+test('the homepage links to each released episode and its three listening options', () => {
   const home = read('index.html');
   const podcast = read('podcast.html');
-  const launchGuests = ['Mat Moakes', 'Mike Hewitt', 'Sarah Keay-Bright', 'Paul Dorfman'];
-
-  assert.match(home, /The first four episodes arrive on 25 December 2026/);
-  assert.match(home, /class="ce-launch-more">[\s\S]*class="ce-launch-cta" href="\/podcast">[\s\S]*Explore the podcast[\s\S]*<\/a>/);
-  assert.equal((home.match(/class="ce-launch-flash"/g) ?? []).length, 2);
-  assert.equal((home.match(/class="ce-launch-card-link" href="\/podcast"/g) ?? []).length, 4);
-  assert.equal((home.match(/class="ce-launch-card-action">View episode details<\/span>/g) ?? []).length, 4);
-  assert.match(podcast, /Launching 25 December 2026/);
-  for (const guest of launchGuests) {
-    assert.match(home, new RegExp(guest));
-    assert.match(podcast, new RegExp(guest));
-  }
-  assert.match(podcast, /Sarah Keay-Bright/);
-  assert.match(podcast, /Paul Dorfman/);
-  assert.doesNotMatch(podcast, /Lingxi Tang/);
-  assert.doesNotMatch(podcast, /Will Howard/);
-  assert.doesNotMatch(home, /Ed Birkett/);
-  assert.doesNotMatch(podcast, /Ed Birkett/);
-
-  const thumbnails = [
-    'mat-moakes-launch-2026.jpg',
-    'mike-hewitt-launch-2026.jpg',
-    'sarah-keay-bright-launch-2026.jpg',
-    'paul-dorfman-launch-2026.jpg',
+  const series = jsonLd(podcast);
+  const episodes = [
+    ['mat-moakes', 'Mat Moakes', 'RAYdzNAG5bg', '0KeuP2wlTkl1tQ7SGamXse', '1000809345716'],
+    ['mike-hewitt', 'Mike Hewitt', 'ZwJplCUwTWg', '1aw3GNxUoBcJh53XDifVI1', '1000809345770'],
+    ['sarah-keay-bright', 'Sarah Keay-Bright', 'bKTG_j2zpWQ', '2vH4k5Fj7bfbK59OhnL04W', '1000809345717'],
+    ['paul-dorfman', 'Dr Paul Dorfman', 'JXGdf9EMpk8', '6MVrRcmF2DEuT87M69T6mc', '1000809345771']
   ];
-  for (const thumbnail of thumbnails) {
-    assert.ok(readFileSync(join(site, 'assets', 'img', 'podcast', thumbnail)).length > 0);
+  assert.match(home, /class="ce-launch-cta" href="\/podcast"/);
+  assert.equal((home.match(/class="ce-launch-flash"/g) ?? []).length, 2);
+  assert.doesNotMatch(home + podcast + read('llms.txt'), /Launching Christmas Day|Launching 25 December|episodes arrive on|Preview seven conversations|Coming to Connecting Energy/i);
+  assert.doesNotMatch(podcast, /Lingxi Tang|Will Howard|Ed Birkett/);
+  assert.doesNotMatch(home, /Ed Birkett/);
+  for (const [slug, guest, video, spotify, apple] of episodes) {
+    const card = podcast.split('id="' + slug + '"')[1]?.split('</article>')[0];
+    assert.ok(card?.includes(guest), guest);
+    assert.ok(home.includes('href="/podcast#' + slug + '"'));
+    const photo = '/assets/img/podcast/' + slug + '-episode.jpg';
+    assert.ok(card.includes(photo) && home.includes(photo));
+    assert.ok(readFileSync(join(site, photo)).length > 0);
+    const episode = series.episode.find(e => e.url.endsWith('#' + slug));
+    assert.ok(episode.name.endsWith(' | ' + guest));
+    assert.ok(card.includes(episode.name.split(' | ')[0]));
+    assert.equal(episode.datePublished, '2026-12-25');
+    assert.equal(episode.sameAs.length, 3);
+    for (const id of [video, spotify, apple]) {
+      const href = episode.sameAs.find(url => url.endsWith(id));
+      assert.ok(href && card.includes('href="' + href + '"'), id);
+    }
+    assert.doesNotMatch(card.replace(/<details[\s\S]*?<\/details>/g, ''), /<iframe|<video/);
+  }
+  for (const id of ['mat-moakes-teaser', 'mike-hewitt-teaser']) {
+    assert.ok(podcast.includes('id="' + id + '"'));
   }
 });
