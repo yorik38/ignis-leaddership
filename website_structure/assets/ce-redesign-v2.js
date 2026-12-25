@@ -75,6 +75,8 @@
     return card;
   }
   var vaultCategories = {
+    "britain-power-2026-video": { label: "Energy system", topics: ["energy-system", "grid", "storage", "offshore-wind"] },
+    "britain-power-2026": { label: "Energy system", topics: ["energy-system", "grid", "storage", "offshore-wind"] },
     "spain-lit-by-its-power": { label: "Energy system", topics: ["energy-system"] },
     "germany-lit-by-its-power": { label: "Energy system", topics: ["energy-system"] },
     "uk-lit-by-its-power": { label: "Energy system", topics: ["energy-system"] },

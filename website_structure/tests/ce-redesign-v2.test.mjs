@@ -51,16 +51,22 @@ test('podcast buttons link to the published channels without launch placeholders
   }
 });
 
-test('vault page offers 37 cards, including one MP4, with downloads on disk', () => {
+test('vault page offers 39 cards, including two MP4s, with downloads on disk', () => {
   const vault = read('vault.html');
-  assert.equal((vault.match(/class="ce-vault-item[ "]/g) || []).length, 37);
+  assert.equal((vault.match(/class="ce-vault-item[ "]/g) || []).length, 39);
   const png = [...vault.matchAll(/href="(\/assets\/img\/vault\/[^"]+-1080x1350\.png)" download=/g)].map((m) => m[1]);
-  assert.equal(new Set(png).size, 36);
+  assert.equal(new Set(png).size, 37);
   for (const href of png) assert.ok(existsSync(join(site, href)), href);
   assert.match(vault, /href="\/assets\/img\/vault\/vault-battery-decade\.mp4" download="connecting-energy-battery-decade\.mp4"/);
   assert.ok(existsSync(join(site, 'assets/img/vault/vault-battery-decade.mp4')));
+  const videos = [...vault.matchAll(/<source src="([^"]+\.mp4)" type="video\/mp4">/g)].map((match) => match[1]);
+  assert.equal(new Set(videos).size, 2);
+  for (const href of videos) {
+    assert.ok(existsSync(join(site, href)), href);
+    assert.ok(vault.includes('href="' + href + '" download='));
+  }
   const thumbs = [...vault.matchAll(/src="(\/assets\/img\/vault\/[^"]+-540x675\.webp)"/g)].map((match) => match[1]);
-  assert.equal(new Set(thumbs).size, 36);
+  assert.equal(new Set(thumbs).size, 37);
   for (const href of thumbs) assert.ok(existsSync(join(site, href)), href);
   for (const gone of ['vault-who-pays', 'vault-supply-risk', 'vault-ar8-offshore', 'vault-ijv']) {
     assert.equal(vault.includes(gone), false, gone);
@@ -79,7 +85,7 @@ test('vault filters cover every card and expose accessible category controls', (
   assert.match(vault, /All \(<span data-filter-count><\/span>\)/);
   assert.match(vault, /data-vault-filter-status aria-live="polite"/);
   const slugs = [...vault.matchAll(/data-ce-card="([^"]+)"/g)].map((match) => match[1]);
-  assert.equal(slugs.length, 37);
+  assert.equal(slugs.length, 39);
   for (const slug of slugs) assert.match(script, new RegExp(`"${slug}"\\s*:`), slug);
   assert.match(script, /ce-vault-topic/);
   assert.match(script, /item\.hidden = filteredOut/);
