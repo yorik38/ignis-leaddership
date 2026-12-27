@@ -20,9 +20,10 @@ test('Connecting Energy homepage runs hero, follow strip, podcast card, value bl
   assert.match(home, /yorik-green-portrait\.jpg/);
   assert.match(home, /class="ce-podcast-title">Making the transition<br> <span class="ce-podcast-tagline-line"><u>work<\/u> faster, together!</);
   assert.match(home, /class="ce-value-grid"/);
-  for (const label of ['Latest long reads', 'Energy App [FREE]', 'The vault', 'Latest news']) assert.ok(home.includes(label), label);
-  assert.match(home, /href="\/app"/);
-  assert.match(home, /class="ce-card ce-side-card ce-link-card" href="\/app">\s*<div>\s*<h3>Energy App \[FREE\]<\/h3>/);
+  for (const label of ['Latest long reads', 'Electricity map', 'The vault', 'Latest news']) assert.ok(home.includes(label), label);
+  assert.ok(home.includes('href="https://app.connecting-energy.com/" class="ce-btn" data-app-launch'));
+  assert.match(home, /id="map-heading"/);
+  assert.doesNotMatch(home, /href="\/app"/);
   assert.match(home, /href="\/vault"/);
 });
 
@@ -93,37 +94,14 @@ test('vault filters cover every card and expose accessible category controls', (
   assert.match(script, /replace\(\/\\s\*\\\(\$\/[^;]+\.trim\(\)/);
 });
 
-test('app page presents Live, Europe and Great Britain and links to the live product', () => {
-  const app = read('app.html');
-  assert.match(app, /<h1 id="app-title">Energy Map &amp; Intelligence App <span class="ce-app-free">\[FREE\]<\/span><\/h1>/);
-  assert.match(app, /Explore connected energy systems, from individual projects and company portfolios/);
-  assert.match(app, /href="https:\/\/app\.connecting-energy\.com\/" data-app-launch>Explore the app<\/a>/);
-  assert.doesNotMatch(app, /data-ce-signup="map_launch"|Get notified at launch/);
-  assert.match(app, /class="ce-app-entry-grid"/);
-  assert.match(app, /class="ce-app-preview"/);
-  assert.match(app, /europe-energy-grid-map\.jpg/);
-  assert.match(app, /Projects, grids and live systems/);
-  assert.match(app, /What is happening now\?/);
-  assert.match(app, /How do countries compare\?/);
-  assert.match(app, /What sits behind the system\?/);
-  assert.match(app, /static\/europe-generation\.html/);
-  assert.match(app, /static\/projects\.html/);
-  assert.doesNotMatch(app, /ce-back|class="ce-status"|Back to home/);
+test('legacy map and app URLs go straight to the map', () => {
+  const redirects=JSON.parse(read('vercel.json')).redirects;
+  for(const source of ['/app','/app.html','/map','/map.html']){
+    assert.deepEqual(redirects.find(rule=>rule.source===source),{source,destination:'https://app.connecting-energy.com/',permanent:true});
+  }
+  assert.doesNotMatch(read('sitemap.xml'),/<loc>https:\/\/connecting-energy\.com\/(app|map)<\/loc>/);
 });
 
-test('app is canonical and legacy map URLs redirect permanently', () => {
-  const redirects = JSON.parse(read('vercel.json')).redirects;
-  for (const source of ['/map', '/map.html']) {
-    assert.deepEqual(redirects.find((rule) => rule.source === source), {
-      source,
-      destination: '/app',
-      permanent: true
-    });
-  }
-  const sitemap = read('sitemap.xml');
-  assert.match(sitemap, /https:\/\/connecting-energy\.com\/app/);
-  assert.doesNotMatch(sitemap, /https:\/\/connecting-energy\.com\/map/);
-});
 
 test('new pages keep house rules: UK spelling, no dashes, no FORGE, no Carlos or Dajin', () => {
   for (const page of [...pages, 'assets/ce-redesign-v2.css', 'assets/ce-redesign-v2.js']) {

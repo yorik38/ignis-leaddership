@@ -21,6 +21,8 @@
     }
   },
   "redirects": [
+    {"source": "/app", "destination": "https://app.connecting-energy.com/", "permanent": true},
+    {"source": "/app.html", "destination": "https://app.connecting-energy.com/", "permanent": true},
     {
       "source": "/resources",
       "destination": "/articles",
@@ -84,12 +86,12 @@
     },
     {
       "source": "/map",
-      "destination": "/app",
+      "destination": "https://app.connecting-energy.com/",
       "permanent": true
     },
     {
       "source": "/map.html",
-      "destination": "/app",
+      "destination": "https://app.connecting-energy.com/",
       "permanent": true
     },
     {

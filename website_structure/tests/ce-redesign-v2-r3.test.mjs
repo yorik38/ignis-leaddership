@@ -86,7 +86,7 @@ test('menu marks the current page and shows Get in touch as a button', () => {
       .filter((tag) => /aria-current="page"/.test(tag))
       .map((tag) => (tag.match(/href="([^"]+)"/) || [])[1])
       .filter(Boolean);
-    const expected = page === 'index.html' ? [] : ['/' + page.replace('.html', '')];
+    const expected = ['index.html','app.html'].includes(page) ? [] : ['/' + page.replace('.html', '')];
     assert.deepEqual(current, expected, page);
     assert.match(nav, /class="ce-overlay-contact ce-overlay-btn" href="\/contact"(?: aria-current="page")?>Get in touch</);
   }

@@ -11,7 +11,6 @@ const pages = [
   {file: 'podcast.html', path: '/podcast'},
   {file: 'articles.html', path: '/articles'},
   {file: 'vault.html', path: '/vault'},
-  {file: 'app.html', path: '/app'},
   {file: 'work-with-me.html', path: '/work-with-me'},
   {file: 'contact.html', path: '/contact'}
 ];

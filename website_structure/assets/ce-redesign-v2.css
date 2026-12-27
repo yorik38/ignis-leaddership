@@ -191,8 +191,11 @@ a.ce-listen-item:hover{border-color:#fff}
 .ce-link-card h3{margin:.55rem 0 0;font-size:clamp(1.25rem,1.8vw,1.5rem);line-height:1.15}
 .ce-link-card p{margin:.6rem 0 0;color:var(--ce-ink-2);font-size:.95rem;line-height:1.5}
 .ce-link-card .ce-go{display:inline-flex;align-items:center;gap:.4rem;margin-top:1rem;font-size:.92rem;font-weight:600;color:var(--ce-ink)}
-.ce-map-thumb{display:block;width:100%;max-width:120px;justify-self:end;aspect-ratio:4/5;border-radius:12px;overflow:hidden;background:var(--ce-surface);border:1px solid var(--ce-line)}
-.ce-map-thumb img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 0%}
+.ce-electricity{display:grid;grid-template-columns:1.15fr 1fr;gap:clamp(1rem,3vw,3rem);align-items:center;padding:clamp(1.3rem,3vw,2.4rem);margin-bottom:clamp(2rem,4vw,4rem);background:linear-gradient(115deg,#eefaf6,#e1f3f5)}
+.ce-electricity h2{font-size:clamp(1.65rem,3vw,2.5rem);line-height:1.12;letter-spacing:-.035em;margin:.55rem 0 1rem}
+.ce-electricity p:not(.ce-eyebrow){line-height:1.55;color:var(--ce-ink-2);margin:0 0 1.3rem}
+.ce-electricity img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:12px}
+@media(max-width:760px){.ce-electricity{grid-template-columns:minmax(0,1fr)}.ce-electricity .ce-btn{padding-inline:.85rem;font-size:.95rem}}
 .ce-vault-stack{position:relative;display:block;width:100%;aspect-ratio:1}
 .ce-page .ce-vault-stack img{position:absolute;width:64%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:8px;border:1px solid var(--ce-line);background:#fff;box-shadow:0 8px 20px -12px rgba(15,20,25,.35)}
 .ce-page .ce-vault-stack img:nth-child(1){left:2%;top:12%;transform:rotate(-6deg)}

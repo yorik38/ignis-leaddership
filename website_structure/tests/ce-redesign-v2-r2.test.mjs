@@ -7,7 +7,7 @@ import { fileURLToPath } from 'node:url';
 const site = join(dirname(fileURLToPath(import.meta.url)), '..');
 const read = (name) => readFileSync(join(site, name), 'utf8');
 const pages = ['index.html', 'podcast.html', 'articles.html', 'vault.html', 'app.html', 'work-with-me.html', 'contact.html'];
-const menuLinks = ['/podcast', '/articles', '/app', '/vault', '/work-with-me', '/contact'];
+const menuLinks = ['/podcast', '/articles', 'https://app.connecting-energy.com/', '/vault', '/work-with-me', '/contact'];
 
 function overlayNav(html) {
   const start = html.indexOf('<nav class="overlay-nav');
@@ -40,7 +40,7 @@ test('desktop and mobile menus put the free Energy App before Vault', () => {
     assert.match(nav, />Podcast</);
     assert.match(nav, />Articles</);
     assert.match(nav, />Vault</);
-    assert.match(nav, />Energy App \[FREE\]</);
+    assert.match(nav, />Electricity map</);
     assert.match(nav, />Work with me</);
     assert.match(nav, /class="ce-overlay-contact ce-overlay-btn" href="\/contact"(?: aria-current="page")?>Get in touch</);
   }
