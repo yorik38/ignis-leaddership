@@ -75,6 +75,7 @@
     return card;
   }
   var vaultCategories = {
+    "britain-wind-curtailment": { label: "Grid", topics: ["grid", "energy-system", "offshore-wind"] },
     "britain-power-2026-video": { label: "Energy system", topics: ["energy-system", "grid", "storage", "offshore-wind"] },
     "britain-power-2026": { label: "Energy system", topics: ["energy-system", "grid", "storage", "offshore-wind"] },
     "europe-lit-by-its-power": { label: "Energy system", topics: ["energy-system"] },
