@@ -42,11 +42,12 @@ test('podcast episode is included in the sitemap', () => {
   assert.match(read('sitemap.xml'), /<loc>https:\/\/connecting-energy\.com\/podcast\/launch-trailer<\/loc>/);
 });
 
-test('each episode has a playable poster and two direct listening icons on both pages', () => {
+test('each episode has a playable poster and all verified listening icons on both pages', () => {
   const home = read('index.html');
   const podcast = read('podcast.html');
   const series = jsonLd(podcast);
   const episodes = [
+    ['daniel-buhagiar', 'Dr Daniel Buhagiar', 'zXGhGLzCRYk', '', '', '2026-12-28'],
     ['mat-moakes', 'Mat Moakes', 'RAYdzNAG5bg', '0KeuP2wlTkl1tQ7SGamXse', '1000809345716'],
     ['mike-hewitt', 'Mike Hewitt', 'ZwJplCUwTWg', '1aw3GNxUoBcJh53XDifVI1', '1000809345770'],
     ['sarah-keay-bright', 'Sarah Keay-Bright', 'bKTG_j2zpWQ', '2vH4k5Fj7bfbK59OhnL04W', '1000809345717'],
@@ -58,12 +59,19 @@ test('each episode has a playable poster and two direct listening icons on both 
   assert.doesNotMatch(podcast, /Lingxi Tang|Will Howard|Ed Birkett/);
   assert.doesNotMatch(home, /Ed Birkett/);
   const roles = {
+    'Dr Daniel Buhagiar': 'Co-founder and CEO of FLASC',
     'Mat Moakes': 'Former Chief Commercial Officer and Chief Product and Technology Officer at OVO Energy',
     'Mike Hewitt': 'Former Chief Technology Officer at Smart DCC and founder of Breakwater Technology',
     'Sarah Keay-Bright': 'Independent energy markets adviser and former Investment Strategy Manager at NESO',
     'Dr Paul Dorfman': 'Chair of the Nuclear Consulting Group and Bennett Scholar at the University of Sussex'
   };
-  for (const [slug, guest, video, spotify, apple] of episodes) {
+  const slugs = episodes.map(([slug]) => slug);
+  assert.deepEqual(series.episode.map(e => e.url.split('#')[1]), slugs);
+  for (const page of [home, podcast]) {
+    const cards = [...page.matchAll(/<article class="ce-launch-card" id="([^"]+)"/g)];
+    assert.deepEqual(cards.map(match => match[1]), slugs);
+  }
+  for (const [slug, guest, video, spotify, apple, date = '2026-12-25'] of episodes) {
     const card = podcast.split('id="' + slug + '"')[1]?.split('</article>')[0];
     assert.ok(card?.includes(guest), guest);
     assert.ok(home.includes('href="/podcast#' + slug + '"'));
@@ -73,9 +81,9 @@ test('each episode has a playable poster and two direct listening icons on both 
     const episode = series.episode.find(e => e.url.endsWith('#' + slug));
     assert.ok(episode.name.endsWith(' | ' + guest));
     assert.ok(card.includes(episode.name.split(' | ')[0]));
-    assert.equal(episode.datePublished, '2026-12-25');
-    assert.equal(episode.sameAs.length, 3);
-    for (const id of [video, spotify, apple]) {
+    assert.equal(episode.datePublished, date);
+    assert.equal(episode.sameAs.length, [video, spotify, apple].filter(Boolean).length);
+    for (const id of [video, spotify, apple].filter(Boolean)) {
       const href = episode.sameAs.find(url => url.endsWith(id));
       assert.ok(href && card.includes('href="' + href + '"'), id);
     }
@@ -85,9 +93,11 @@ test('each episode has a playable poster and two direct listening icons on both 
       assert.ok(section.includes('<p class="ce-guest-role">' + roles[guest] + '</p>'));
       assert.ok(section.includes('class="ce-episode-play"'));
       assert.doesNotMatch(section, /<iframe|<video/);
+      if (!spotify && !apple) { assert.doesNotMatch(section, /ce-episode-links/); continue; }
       const links = section.split('class="ce-episode-links"')[1].split('</div>')[0];
-      assert.equal((links.match(/<a /g) ?? []).length, 2);
+      assert.equal((links.match(/<a /g) ?? []).length, [spotify, apple].filter(Boolean).length);
       for (const [service, id] of [['spotify', spotify], ['apple', apple]]) {
+        if (!id) continue;
         const url = episode.sameAs.find(url => url.endsWith(id));
         assert.ok(links.includes('class="ce-listen-logo ce-listen-' + service + '" href="' + url + '"'));
         assert.ok(links.includes('<use href="#ce-icon-' + service + '"'));
