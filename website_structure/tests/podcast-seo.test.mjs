@@ -47,7 +47,7 @@ test('each episode has a playable poster and all verified listening icons on bot
   const podcast = read('podcast.html');
   const series = jsonLd(podcast);
   const episodes = [
-    ['daniel-buhagiar', 'Dr Daniel Buhagiar', 'zXGhGLzCRYk', '78Yj7PYRIYR7RP22BPVQGK', '', '2026-12-28'],
+    ['daniel-buhagiar', 'Dr Daniel Buhagiar', 'zXGhGLzCRYk', '78Yj7PYRIYR7RP22BPVQGK', '1000809725379', '2026-12-28'],
     ['mat-moakes', 'Mat Moakes', 'RAYdzNAG5bg', '0KeuP2wlTkl1tQ7SGamXse', '1000809345716'],
     ['mike-hewitt', 'Mike Hewitt', 'ZwJplCUwTWg', '1aw3GNxUoBcJh53XDifVI1', '1000809345770'],
     ['sarah-keay-bright', 'Sarah Keay-Bright', 'bKTG_j2zpWQ', '2vH4k5Fj7bfbK59OhnL04W', '1000809345717'],
