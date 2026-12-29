@@ -75,6 +75,8 @@
     return card;
   }
   var vaultCategories = {
+    "gas-sets-britain-power-price": { label: "Energy market", topics: ["energy-market", "energy-system"] },
+    "gb-offshore-wind-owners": { label: "Offshore wind", topics: ["offshore-wind"] },
     "britain-wind-curtailment": { label: "Grid", topics: ["grid", "energy-system", "offshore-wind"] },
     "britain-power-2026-video": { label: "Energy system", topics: ["energy-system", "grid", "storage", "offshore-wind"] },
     "britain-power-2026": { label: "Energy system", topics: ["energy-system", "grid", "storage", "offshore-wind"] },
