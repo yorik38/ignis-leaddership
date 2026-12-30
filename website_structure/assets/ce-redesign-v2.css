@@ -315,6 +315,8 @@ a.ce-listen-item:hover{border-color:#fff}
 .ce-vault-date{color:var(--ce-muted);font-size:.8rem;font-weight:500}
 .ce-vault-label{margin:-.35rem 0 -.15rem;color:var(--ce-accent);font-size:.75rem;font-weight:500;line-height:1.35}
 .ce-vault-title{margin:0;font-size:1.05rem;font-weight:600;letter-spacing:-.02em;line-height:1.3}
+.ce-vault-detail-link{color:inherit;text-decoration:none}
+.ce-vault-detail-link:hover{color:#11777f;text-decoration:underline;text-underline-offset:.16em}
 .ce-download{display:inline-flex;align-items:center;gap:.45rem;margin-top:auto;align-self:flex-start;padding:.5rem .9rem;border:1px solid var(--ce-line-2);border-radius:999px;color:var(--ce-ink);font-size:.88rem;font-weight:500;text-decoration:none}
 .ce-download:hover{border-color:var(--ce-ink)}
 .ce-note{margin:2rem 0 0;color:var(--ce-muted);font-size:.88rem}

@@ -128,9 +128,12 @@
       if (!category) return;
       item.setAttribute("data-vault-topics", category.topics.join(" "));
       var body = item.querySelector(".ce-vault-body");
+      if (body && body.querySelector(".ce-vault-topic")) return;
+      var date = body && body.querySelector(".ce-vault-date");
       var title = body && body.querySelector(".ce-vault-title");
       var topic = el("span", "ce-vault-topic", category.label);
-      if (title) title.insertAdjacentElement("afterend", topic);
+      if (date) date.insertAdjacentElement("afterend", topic);
+      else if (title) title.insertAdjacentElement("beforebegin", topic);
       else if (body) body.insertBefore(topic, body.firstChild);
     });
     vaultFilterButtons.forEach(function (button) {
