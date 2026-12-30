@@ -66,7 +66,7 @@ body.ce-vault-detail{background:#fff;color:#0f1419;font-family:Inter,sans-serif}
 .vd-actions .ce-download{align-self:flex-start}
 }
 .vd-inner{max-width:1140px;display:flex;flex-direction:column}
-.vd-inner .vd-article{min-width:0;width:100%;max-width:720px;margin:0 auto}
+.vd-inner .vd-article,.vd-inner .vd-after{min-width:0;width:100%;max-width:720px;margin:0 auto}
 .vd-article h1{margin-bottom:32px}
 .vd-copy,.vd-copy{margin:0}
 .vd-side{box-sizing:border-box;width:100%;max-width:280px;margin:40px auto 0;padding:12px;border:1px solid #ACD8DC;border-radius:14px;background:#fff}
@@ -77,8 +77,9 @@ body.ce-vault-detail{background:#fff;color:#0f1419;font-family:Inter,sans-serif}
 .vd-newsletter{margin:14px 0 0;padding-top:14px;border-top:1px solid #ACD8DC;font-size:.86rem;line-height:1.55;color:#0f1419}
 @media(min-width:900px){
 .vd-inner{display:grid;grid-template-columns:minmax(0,1fr) 300px;column-gap:clamp(36px,5vw,72px);align-items:start}
-.vd-inner .vd-article{max-width:none;margin:0}
-.vd-side{position:sticky;top:112px;max-width:none;margin:0;padding:14px}
+.vd-inner .vd-article,.vd-inner .vd-after{max-width:none;margin:0;grid-column:1}
+.vd-inner .vd-after{grid-row:2}
+.vd-side{position:sticky;top:112px;max-width:none;margin:0;padding:14px;grid-column:2;grid-row:1 / span 2}
 }
 @media(min-width:900px) and (max-height:780px){
 .vd-side{top:104px}
@@ -119,17 +120,6 @@ body.ce-vault-detail{background:#fff;color:#0f1419;font-family:Inter,sans-serif}
           <p>Do we build the 26 grid projects faster and absorb the short term bill, or push harder on market design and local flexibility first?</p>
           <p class="vd-source"><strong>Sources:</strong> NESO Outturn Balancing Costs 2025/26 (Nov 2026), NESO ETYS Transmission Boundaries (Mar 2026), NESO/GB Electricity curtailment record (1 Jan to 21 Dec 2026). Grid lines © OpenStreetMap contributors.</p>
         </div>
-        <section class="vd-related" aria-labelledby="related-title">
-          <h2 id="related-title">Related</h2>
-          <ul>
-            <li><a href="/insights/gb-balancing-costs"><span>Article</span><strong>£1.07 billion in 61 days to keep Britain&#x27;s grid in balance</strong></a></li>
-            <li><a href="/insights/11-gw-batteries-moving-north"><span>Article</span><strong>Britain is building 11 GW of batteries, and bigger projects are moving north</strong></a></li>
-            <li><a href="/insights/fastest-megawatt-already-wired"><span>Article</span><strong>Generation, grid, demand: the fastest megawatt is the one already wired</strong></a></li>
-            <li><a href="/podcast/sarah-keay-bright"><span>Podcast with Sarah Keay-Bright</span><strong>Why Britain Pays Wind Farms to Switch Off While Your Bills Stay High</strong></a></li>
-            <li><a href="/electricity-maps"><span>Free maps</span><strong>European electricity maps</strong></a></li>
-          </ul>
-        </section>
-        <p class="vd-back"><a href="/vault">Back to the Vault</a></p>
       </div>
       <aside class="vd-side" aria-label="Download the infographic">
         <figure class="vd-figure">
@@ -141,6 +131,19 @@ body.ce-vault-detail{background:#fff;color:#0f1419;font-family:Inter,sans-serif}
         </div>
         <p class="vd-newsletter">Want more? <a href="/#newsletter">Sign up for new electricity maps, podcast episodes and analysis.</a></p>
       </aside>
+      <div class="vd-after">
+          <section class="vd-related" aria-labelledby="related-title">
+            <h2 id="related-title">Related</h2>
+            <ul>
+              <li><a href="/insights/gb-balancing-costs"><span>Article</span><strong>£1.07 billion in 61 days to keep Britain&#x27;s grid in balance</strong></a></li>
+              <li><a href="/insights/11-gw-batteries-moving-north"><span>Article</span><strong>Britain is building 11 GW of batteries, and bigger projects are moving north</strong></a></li>
+              <li><a href="/insights/fastest-megawatt-already-wired"><span>Article</span><strong>Generation, grid, demand: the fastest megawatt is the one already wired</strong></a></li>
+              <li><a href="/podcast/sarah-keay-bright"><span>Podcast with Sarah Keay-Bright</span><strong>Why Britain Pays Wind Farms to Switch Off While Your Bills Stay High</strong></a></li>
+              <li><a href="/electricity-maps"><span>Free maps</span><strong>European electricity maps</strong></a></li>
+            </ul>
+          </section>
+          <p class="vd-back"><a href="/vault">Back to the Vault</a></p>
+      </div>
     </div>
   </article>
 </main>
