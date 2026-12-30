@@ -72,6 +72,7 @@ Connecting Energy is Yorik Tisseau's work on the whole energy system: the Connec
 
 ## Vault infographics
 
+- [Energy price cap January 2027: wholesale energy drives 91% of the rise](https://connecting-energy.com/vault/uk-energy-bill-breakdown-2027) (2026-12-30): Energy price cap January 2027 explained: the typical British bill rises 26% to £2,166, with wholesale energy driving 91% of the £443 increase.
 - [Gas still sets Britain's power price 48% of the time](https://connecting-energy.com/vault/gas-sets-britain-power-price) (2026-12-29): New UCL research shows why gas still sets the price of electricity in Britain 48% of the time despite generating 26% of power, down from 69% in 2021.
 - [Four operators run 82% of Britain's offshore wind](https://connecting-energy.com/vault/gb-offshore-wind-owners) (2026-12-28): Britain has 16.1 GW of operational offshore wind across 47 farms, and four operators run 82% of it. See who owns UK wind farms from The Crown Estate register.
 - [Britain pays £2.0bn a year when the grid jams](https://connecting-energy.com/vault/britain-wind-curtailment) (2026-12-27): Why wind farms are paid to switch off in Britain: 13% of potential wind power was curtailed last year because of grid bottlenecks, costing £2.0bn in 2025/26.
