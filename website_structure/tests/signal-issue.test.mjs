@@ -64,7 +64,7 @@ test("Signal Issue 1 ends with continue reading, the call, then the shared signu
 
 test("Signal Issue 2 publishes the approved Gate 2 article", () => {
   const gate = readFileSync(new URL("insights/what-gate-2-is-really-about.html", root), "utf8");
-  assert.match(gate, /<title>First come, first served is over\. What the new grid offers mean for developers \| Ignis<\/title>/);
+  assert.match(gate, /<title>Grid connection queue reform: what NESO Gate 2 means<\/title>/);
   assert.match(gate, /<h1>First come, first served is over\. What the new grid offers mean for developers<\/h1>/);
   assert.match(gate, /Signal · Issue 2/);
   assert.match(gate, /Sunday 25 October 2026/);
@@ -119,11 +119,11 @@ test("Signal Issue 2 publishes the approved Gate 2 article", () => {
 
 test("Signal Issue 3 publishes the approved data-centre article", () => {
   const dataCentre = readFileSync(new URL("insights/who-powers-the-next-data-centre.html", root), "utf8");
-  assert.match(dataCentre, /<title>Who powers the next data centre\? \| Ignis<\/title>/);
+  assert.match(dataCentre, /<title>UK data centre grid connections: where next sites get power<\/title>/);
   assert.match(dataCentre, /<h1>Who powers the next data centre\?<\/h1>/);
   assert.match(dataCentre, /Signal · Issue 3/);
   assert.match(dataCentre, /Monday 2 November 2026 · 8 min read/);
-  assert.match(dataCentre, /Utilities sold the obvious sites first\. Smaller developers hold the next\./);
+  assert.match(dataCentre, /Utilities sold the obvious sites for UK data centre grid connections first\. Smaller developers hold the next\./);
   assert.match(dataCentre, /id="issue-summary-title">In this issue/);
   assert.match(dataCentre, /signal-3-who-powers-data-centre-v2\.(?:png|webp|avif)/);
   assert.doesNotMatch(dataCentre, /signal-3-who-powers-data-centre\.(?:png|webp|avif)/);
@@ -163,11 +163,11 @@ test("Signal Issue 3 publishes the approved data-centre article", () => {
 
 test("Signal Issue 4 publishes the approved AR9 article", () => {
   const issue = readFileSync(new URL("insights/pause-before-ar9.html", root), "utf8");
-  assert.match(issue, /<title>A pause, not a stop: what has to change before AR9 \| Ignis<\/title>/);
+  assert.match(issue, /<title>CfD Allocation Round 9: what could change before AR9<\/title>/);
   assert.match(issue, /<h1>A pause, not a stop: what has to change before AR9<\/h1>/);
   assert.match(issue, /Signal · Issue 4/);
   assert.match(issue, /Monday 9 November 2026/);
-  assert.match(issue, /<p class="issue-standfirst">What sits behind the pause, and what a redesigned round would ask of energy developers\.<\/p>/);
+  assert.match(issue, /<p class="issue-standfirst">What sits behind the pause before CfD Allocation Round 9, and what a redesigned round would ask of energy developers\.<\/p>/);
   assert.match(issue, /<p>The government has not halted renewable subsidies\. AR8 is still running\. What it has paused is the design of the next round, and the reasons tell energy developers what AR9 is likely to ask of them\.<\/p>/);
   assert.match(issue, /signal-4-pause-before-ar9\.png/);
   assert.doesNotMatch(issue, /visual-b-ar9-DRAFT|signal-4-pause-before-ar9-v/);
@@ -212,11 +212,11 @@ test("Signal Issue 4 publishes the approved AR9 article", () => {
 
 test("Signal Issue 5 publishes the approved grid article", () => {
   const issue = readFileSync(new URL("insights/fastest-megawatt-already-wired.html", root), "utf8");
-  assert.match(issue, /<title>Generation, grid, demand: the fastest megawatt is the one already wired \| Ignis<\/title>/);
+  assert.match(issue, /<title>UK electrification: getting more from the existing grid<\/title>/);
   assert.match(issue, /<h1>Generation, grid, demand: the fastest megawatt is the one already wired<\/h1>/);
   assert.match(issue, /Signal · Issue 5/);
   assert.match(issue, /Sunday 15 November 2026 · 6 min read/);
-  assert.match(issue, /<p class="issue-standfirst">Britain has backed a rise in electricity to 35% of final energy use by 2035\. The quickest way to get there is to use the wires we already have, better\.<\/p>/);
+  assert.match(issue, /<p class="issue-standfirst">Britain has backed UK electrification, aiming to raise electricity to 35% of final energy use by 2035\. The quickest way to get there is to use the wires we already have, better\.<\/p>/);
   assert.match(issue, /signal-5-cover\.png/);
   assert.match(issue, /signal-5-inline-1\.png/);
   assert.match(issue, /signal-5-inline-2\.png/);
