@@ -41,6 +41,7 @@ test('the home page presents the podcast, the maps and the articles, with the ne
 
 test('the electricity maps page covers generation, grid and demand with real pictures', () => {
   const html = read('electricity-maps.html');
+  for (const page of ['wholesale-price', 'carbon-intensity', 'renewable-share', 'dominant-source']) assert.ok(html.includes(`<a href="${maps}/${page}"`), page);
   for (const path of ['/generation', '/grid', '/data-centres', '/static/company-leaders.html', '/static/data-centres.html']) assert.ok(html.includes(`href="${maps}${path}"`), path);
   for (const [, src] of html.matchAll(/<img src="(\/assets\/img\/map-europe-[^"]+)"/g)) assert.ok(existsSync(join(site, src)));
   assert.equal((html.match(/map-europe-[a-z-]+\.jpg" alt="[^"]+"/g) ?? []).length, 3);
