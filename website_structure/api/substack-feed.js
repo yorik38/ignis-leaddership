@@ -10,7 +10,7 @@ const LOCAL_ARTICLES = [
   {
     "title": "It is not renewables that make British power expensive. It is how often gas still sets the price.",
     "url": "https://connecting-energy.com/insights/gas-sets-british-power-price",
-    "summary": "The January price cap rose 26%, mainly because of higher wholesale energy costs, yet Britain's wholesale power prices already collapse whenever wind and solar provide more than 60% of generation. Here is what the data shows, what fixes it, and what I am watching in 2027.",
+    "summary": "Renewables are not why bills keep rising. The January price cap rose 26% on wholesale costs, yet power prices collapse whenever wind and solar provide more than 60% of generation. Here is what the data shows, what fixes it, and what I am watching in 2027.",
     "date": "2027-01-03T00:00:00.000Z",
     "image": "",
     "substackSlugs": [
