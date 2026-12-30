@@ -40,7 +40,6 @@ body.ce-vault-detail{background:#fff;color:#0f1419;font-family:Inter,sans-serif}
 .vd-meta{display:flex;flex-direction:column;align-items:flex-start;gap:8px;margin:0 0 20px}
 .vd-date{font-size:.8rem;font-weight:500;line-height:1.3;margin:0;color:#435457}
 .vd-main .vd-topic{display:inline-block;padding:.28rem .45rem;border-radius:3px;color:#fff;background:#0f1419;font-size:.68rem;font-weight:750;letter-spacing:.055em;line-height:1;text-transform:uppercase}
-.vd-inner>.vd-meta+h1{margin-bottom:32px}
 .vd-figure{margin:0;max-width:none;margin-inline:auto}
 .vd-figure img{display:block;width:100%;height:auto;border:1px solid #ACD8DC;border-radius:16px}
 .vd-actions{display:flex;align-items:center;flex-wrap:wrap;gap:16px;margin-top:20px;padding-bottom:28px;border-bottom:1px solid #ACD8DC}
@@ -66,6 +65,25 @@ body.ce-vault-detail{background:#fff;color:#0f1419;font-family:Inter,sans-serif}
 .vd-copy{font-size:1.02rem;margin-top:28px}
 .vd-actions .ce-download{align-self:flex-start}
 }
+.vd-inner{max-width:1140px;display:flex;flex-direction:column}
+.vd-inner .vd-article{min-width:0;width:100%;max-width:720px;margin:0 auto}
+.vd-article h1{margin-bottom:32px}
+.vd-copy,.vd-copy{margin:0}
+.vd-side{box-sizing:border-box;width:100%;max-width:280px;margin:40px auto 0;padding:12px;border:1px solid #ACD8DC;border-radius:14px;background:#fff}
+.vd-figure img{border:0;border-radius:8px}
+.vd-actions{display:flex;flex-direction:column;align-items:stretch;gap:8px;margin-top:12px;padding:0;border:0}
+.vd-actions .ce-download{align-self:stretch;justify-content:center;box-sizing:border-box;width:100%;margin:0;padding:.65rem .6rem;font-size:.9rem;text-align:center;line-height:1.3}
+.vd-actions p{flex:none;font-size:.72rem;line-height:1.45;color:#5b696b;text-align:center}
+.vd-newsletter{margin:14px 0 0;padding-top:14px;border-top:1px solid #ACD8DC;font-size:.86rem;line-height:1.55;color:#0f1419}
+@media(min-width:900px){
+.vd-inner{display:grid;grid-template-columns:minmax(0,1fr) 300px;column-gap:clamp(36px,5vw,72px);align-items:start}
+.vd-inner .vd-article{max-width:none;margin:0}
+.vd-side{position:sticky;top:112px;max-width:none;margin:0;padding:14px}
+}
+@media(min-width:900px) and (max-height:780px){
+.vd-side{top:104px}
+.vd-figure img{width:auto;max-width:100%;max-height:calc(100vh - 340px);margin:0 auto}
+}
 </style>
 </head>
 <body class="ce-page ce-vault-detail" data-header="light">
@@ -86,38 +104,43 @@ body.ce-vault-detail{background:#fff;color:#0f1419;font-family:Inter,sans-serif}
 <main id="main" class="vd-main">
   <article class="ce-wrap">
     <div class="vd-inner">
-      <nav class="vd-breadcrumb" aria-label="Breadcrumb"><ol><li><a href="/vault">Vault</a></li><li aria-current="page">Britain pays £2.0bn a year when the grid jams</li></ol></nav>
-      <div class="vd-meta">
-        <p class="vd-date"><time datetime="2026-12-27">27 December 2026</time></p>
-        <span class="ce-vault-topic vd-topic">Grid</span>
+      <div class="vd-article">
+        <nav class="vd-breadcrumb" aria-label="Breadcrumb"><ol><li><a href="/vault">Vault</a></li><li aria-current="page">Britain pays £2.0bn a year when the grid jams</li></ol></nav>
+        <div class="vd-meta">
+          <p class="vd-date"><time datetime="2026-12-27">27 December 2026</time></p>
+          <span class="ce-vault-topic vd-topic">Grid</span>
+        </div>
+        <h1>Britain pays £2.0bn a year when the grid jams</h1>
+        <div class="vd-copy">
+          <p>Britain threw away 13% of its potential wind power last year because the wires between Scotland and England could not carry it, and NESO warns the bill will climb further before relief arrives.</p>
+          <p>Thermal constraints cost £2.0bn in 2025/26, roughly two thirds of the entire £3.1bn balancing bill, with 99% of curtailed wind sitting north of the Scottish border and three quarters of that spend paying gas plants further south to fire up instead. NESO projects that cost rising to £3.9bn in 2027, and up to £6.8bn to £7.7bn by 2030 if transmission build falls behind new wind.</p>
+          <p>The physical fix is underway through the 26 major ASTI grid upgrades, including Eastern Green Link 1 and 2 bringing 4 GW down the east coast, yet the biggest subsea relief does not land until 2029 and 2030.</p>
+          <p>In the meantime, faster market reform, clearer locational signals and placing batteries and flexible demand north of the border are what can bend the curve sooner. This is a tension that Sarah Keay-Bright FEI and I unpacked on the <a href="/podcast/sarah-keay-bright">Connecting Energy podcast</a>.</p>
+          <p>Do we build the 26 grid projects faster and absorb the short term bill, or push harder on market design and local flexibility first?</p>
+          <p class="vd-source"><strong>Sources:</strong> NESO Outturn Balancing Costs 2025/26 (Nov 2026), NESO ETYS Transmission Boundaries (Mar 2026), NESO/GB Electricity curtailment record (1 Jan to 21 Dec 2026). Grid lines © OpenStreetMap contributors.</p>
+        </div>
+        <section class="vd-related" aria-labelledby="related-title">
+          <h2 id="related-title">Related</h2>
+          <ul>
+            <li><a href="/insights/gb-balancing-costs"><span>Article</span><strong>£1.07 billion in 61 days to keep Britain&#x27;s grid in balance</strong></a></li>
+            <li><a href="/insights/11-gw-batteries-moving-north"><span>Article</span><strong>Britain is building 11 GW of batteries, and bigger projects are moving north</strong></a></li>
+            <li><a href="/insights/fastest-megawatt-already-wired"><span>Article</span><strong>Generation, grid, demand: the fastest megawatt is the one already wired</strong></a></li>
+            <li><a href="/podcast/sarah-keay-bright"><span>Podcast with Sarah Keay-Bright</span><strong>Why Britain Pays Wind Farms to Switch Off While Your Bills Stay High</strong></a></li>
+            <li><a href="/electricity-maps"><span>Free maps</span><strong>European electricity maps</strong></a></li>
+          </ul>
+        </section>
+        <p class="vd-back"><a href="/vault">Back to the Vault</a></p>
       </div>
-      <h1>Britain pays £2.0bn a year when the grid jams</h1>
-      <figure class="vd-figure">
-        <img src="/assets/img/vault/vault-britain-wind-curtailment-1080x1350.png" alt="Map of Britain showing grid constraint boundaries B4, B6, B7a and EC5, and subsea HVDC cables under construction. Britain pays £2.0bn a year when the grid jams. Of the wind curtailed in 2026, 84.2% was from wind farms connected north of B4 in the Highlands, 14.3% from between B4 and B6 in southern Scotland, and 1.4% from south of B6 in England and Wales." width="1080" height="1350" fetchpriority="high" decoding="async">
-      </figure>
-      <div class="vd-actions">
-        <a class="ce-download" href="/assets/img/vault/vault-britain-wind-curtailment-1080x1350.png" download="connecting-energy-britain-wind-curtailment.png" data-ce-signup="vault_download" data-ce-card="britain-wind-curtailment"><svg class="ce-arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Download</span></a>
-        <p>Enter your email once to unlock every infographic in the Vault on this device. This does not subscribe you to emails.</p>
-      </div>
-      <div class="vd-copy">
-        <p>Britain threw away 13% of its potential wind power last year because the wires between Scotland and England could not carry it, and NESO warns the bill will climb further before relief arrives.</p>
-        <p>Thermal constraints cost £2.0bn in 2025/26, roughly two thirds of the entire £3.1bn balancing bill, with 99% of curtailed wind sitting north of the Scottish border and three quarters of that spend paying gas plants further south to fire up instead. NESO projects that cost rising to £3.9bn in 2027, and up to £6.8bn to £7.7bn by 2030 if transmission build falls behind new wind.</p>
-        <p>The physical fix is underway through the 26 major ASTI grid upgrades, including Eastern Green Link 1 and 2 bringing 4 GW down the east coast, yet the biggest subsea relief does not land until 2029 and 2030.</p>
-        <p>In the meantime, faster market reform, clearer locational signals and placing batteries and flexible demand north of the border are what can bend the curve sooner. This is a tension that Sarah Keay-Bright FEI and I unpacked on the <a href="/podcast/sarah-keay-bright">Connecting Energy podcast</a>.</p>
-        <p>Do we build the 26 grid projects faster and absorb the short term bill, or push harder on market design and local flexibility first?</p>
-        <p class="vd-source"><strong>Sources:</strong> NESO Outturn Balancing Costs 2025/26 (Nov 2026), NESO ETYS Transmission Boundaries (Mar 2026), NESO/GB Electricity curtailment record (1 Jan to 21 Dec 2026). Grid lines © OpenStreetMap contributors.</p>
-      </div>
-      <section class="vd-related" aria-labelledby="related-title">
-        <h2 id="related-title">Related</h2>
-        <ul>
-          <li><a href="/insights/gb-balancing-costs"><span>Article</span><strong>£1.07 billion in 61 days to keep Britain&#x27;s grid in balance</strong></a></li>
-          <li><a href="/insights/11-gw-batteries-moving-north"><span>Article</span><strong>Britain is building 11 GW of batteries, and bigger projects are moving north</strong></a></li>
-          <li><a href="/insights/fastest-megawatt-already-wired"><span>Article</span><strong>Generation, grid, demand: the fastest megawatt is the one already wired</strong></a></li>
-          <li><a href="/podcast/sarah-keay-bright"><span>Podcast with Sarah Keay-Bright</span><strong>Why Britain Pays Wind Farms to Switch Off While Your Bills Stay High</strong></a></li>
-          <li><a href="/electricity-maps"><span>Free maps</span><strong>European electricity maps</strong></a></li>
-        </ul>
-      </section>
-      <p class="vd-back"><a href="/vault">Back to the Vault</a></p>
+      <aside class="vd-side" aria-label="Download the infographic">
+        <figure class="vd-figure">
+          <img src="/assets/img/vault/vault-britain-wind-curtailment-540x675.webp" alt="Map of Britain showing grid constraint boundaries B4, B6, B7a and EC5, and subsea HVDC cables under construction. Britain pays £2.0bn a year when the grid jams. Of the wind curtailed in 2026, 84.2% was from wind farms connected north of B4 in the Highlands, 14.3% from between B4 and B6 in southern Scotland, and 1.4% from south of B6 in England and Wales." width="540" height="675" decoding="async">
+        </figure>
+        <div class="vd-actions">
+          <a class="ce-download" href="/assets/img/vault/vault-britain-wind-curtailment-1080x1350.png" download="connecting-energy-britain-wind-curtailment.png" data-ce-signup="vault_download" data-ce-card="britain-wind-curtailment"><svg class="ce-arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Download the infographic</span></a>
+          <p>Enter your email once to unlock every infographic in the Vault on this device. This does not subscribe you to emails.</p>
+        </div>
+        <p class="vd-newsletter">Want more? <a href="/#newsletter">Sign up for new electricity maps, podcast episodes and analysis.</a></p>
+      </aside>
     </div>
   </article>
 </main>
