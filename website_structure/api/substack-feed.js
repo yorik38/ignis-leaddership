@@ -8,6 +8,17 @@ const MAX_ITEMS = 6;
 // Posts with no local page keep their Substack link.
 const LOCAL_ARTICLES = [
   {
+    "title": "It is not renewables that make British power expensive. It is how often gas still sets the price.",
+    "url": "https://connecting-energy.com/insights/gas-sets-british-power-price",
+    "summary": "The January price cap rose 26%, mainly because of higher wholesale energy costs, yet Britain's wholesale power prices already collapse whenever wind and solar provide more than 60% of generation. Here is what the data shows, what fixes it, and what I am watching in 2027.",
+    "date": "2027-01-03T00:00:00.000Z",
+    "image": "",
+    "substackSlugs": [
+      "gas-sets-british-power-price"
+    ],
+    "longRead": true
+  },
+  {
     title: "What keeps Britain’s lights on when the wind drops?",
     url: "https://connecting-energy.com/insights/what-keeps-britains-lights-on-when-the-wind-drops",
     summary: "December showed how exposed we are when the wind drops. A broader mix of renewables and longer-duration storage could carry us further into a lull.",
