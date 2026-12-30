@@ -1,24 +1,38 @@
 # Connecting Energy
 
-> Connecting Energy by Yorik Tisseau. Data and conversations about the whole energy system, energy security, affordability and climate change.
+> The Connecting Energy podcast, free European electricity maps covering generation, the grid and data centres, and weekly articles by Yorik Tisseau.
 
-Connecting Energy is Yorik Tisseau's work on the whole energy system: the Connecting Energy podcast, long reads and the Signal newsletter, free infographics in the vault, and the free Europe Energy App [FREE] at app.connecting-energy.com. It looks at generation, the grid and demand together, across energy security, affordability and climate change.
+Connecting Energy is Yorik Tisseau's work on the whole energy system: the Connecting Energy podcast, long reads and the Signal newsletter, free infographics in the vault, and the free European electricity maps at app.connecting-energy.com. It looks at generation, the grid and demand together, across energy security, affordability and climate change.
 
 ## Core pages
 
-- [Home](https://connecting-energy.com/): Connecting Energy by Yorik Tisseau. Data and conversations about the whole energy system, energy security, affordability and climate change.
-- [Europe Energy App [FREE]](https://connecting-energy.com/app): Explore Europe’s changing electricity system with live power data, country comparisons and deeper Great Britain intelligence in one free app.
-- [Connecting Energy podcast](https://connecting-energy.com/podcast): Watch or listen to the Connecting Energy podcast with Yorik Tisseau. Hear why bills stay high, how EVs affect the grid and what new nuclear could cost.
+- [Home](https://connecting-energy.com/): The Connecting Energy podcast, free European electricity maps covering generation, the grid and data centres, and weekly articles by Yorik Tisseau.
+- [European electricity maps](https://connecting-energy.com/electricity-maps): what the free maps cover, from power stations and their owners to the grid and data centres.
+- [Connecting Energy podcast](https://connecting-energy.com/podcast): Yorik Tisseau talks to the people who build, run and regulate the energy system about the grid, nuclear, storage, bills and net zero. Watch or listen here.
 - [The vault](https://connecting-energy.com/vault): Free Connecting Energy infographics about the energy transition. Download PNG images and an MP4 video to share with credit.
-- [Long reads](https://connecting-energy.com/articles): Long reads from Connecting Energy on Substack, by Yorik Tisseau, on how Britain's and Europe's energy system really works.
+- [Articles](https://connecting-energy.com/articles): Long reads by Yorik Tisseau on how Britain's and Europe's energy system works, from electricity costs and Contracts for Difference to batteries and the grid.
 - [Insights (Signal)](https://connecting-energy.com/insights): Weekly intelligence on the commercial decisions that get energy projects built.
 - [Work with me](https://connecting-energy.com/work-with-me): Work with Yorik Tisseau on speaking, advisory work, board advisor roles, international transition advisory or podcast sponsorship.
 - [Get in touch](https://connecting-energy.com/contact): Get in touch with Yorik Tisseau about speaking, advisory work, a board advisor role, international transition advisory or podcast sponsorship.
 - [Introducing Connecting Energy (podcast trailer)](https://connecting-energy.com/podcast/launch-trailer): Introducing Connecting Energy: Yorik Tisseau explains why generation, grids and demand must move together to make the energy transition work faster.
 
-## Europe Energy App data pages (app.connecting-energy.com)
+## Podcast episodes
 
-- [Europe Energy App](https://app.connecting-energy.com/): the free app with live power, continental transmission, country comparisons and deeper Great Britain intelligence.
+- [Will Our Electricity Grid Survive the Climate We're Creating?](https://connecting-energy.com/podcast/will-howard) (2026-12-30), with Dr Will Howard: Wind, sunlight and water power more of our grid each year. Will explains what can go wrong when planners rely on yesterday’s weather, and how bushfire risk is changing where Australia builds power lines.
+- [What Happens When Wind Farms Produce More Power Than We Can Use?](https://connecting-energy.com/podcast/daniel-buhagiar) (2026-12-28), with Dr Daniel Buhagiar: When the grid can’t take all the electricity a wind farm produces, some of that energy goes to waste. Daniel explains how storing it at sea could let wind farms sell it when people need it most.
+- [Why Telling People to Go Green Is Putting Them Off](https://connecting-energy.com/podcast/mat-moakes) (2026-12-25), with Mat Moakes: What sells a heat pump? Mat explains why a warmer home can be a better starting point than a smaller carbon footprint.
+- [What Happens When 200 Electric Cars Charge at Once?](https://connecting-energy.com/podcast/mike-hewitt) (2026-12-25), with Mike Hewitt: Mike explains how smart meters could help a neighbourhood charge cars, heat homes and share batteries without overloading the local grid.
+- [Why Britain Pays Wind Farms to Switch Off While Your Bills Stay High](https://connecting-energy.com/podcast/sarah-keay-bright) (2026-12-25), with Sarah Keay-Bright: Britain can pay a wind farm in Scotland to switch off and a gas plant in England to switch on. Sarah explains who pays and what could change.
+- [Can Britain Afford to Wait for New Nuclear Power?](https://connecting-energy.com/podcast/paul-dorfman) (2026-12-25), with Dr Paul Dorfman: Paul questions whether new reactors can arrive in time. I ask him what would keep the lights on through a week of low wind and little sun.
+
+## European electricity maps (app.connecting-energy.com)
+
+- [Maps](https://app.connecting-energy.com/): prices, carbon intensity, power flows, power stations, the grid and data centres on one map.
+- [Generation](https://app.connecting-energy.com/generation): European power stations by technology and country, with the ten largest companies and the project pipeline.
+- [Grid](https://app.connecting-energy.com/grid): high-voltage lines, interconnectors and live cross-border flows.
+- [Data centres](https://app.connecting-energy.com/data-centres): European data centres announced, in planning, consented, being built and operating, by country.
+- [Top companies](https://app.connecting-energy.com/static/company-leaders.html): electricity companies ranked by country, technology and stage.
+- [Countries](https://app.connecting-energy.com/countries): a profile for each European country.
 - [Data and licences](https://app.connecting-energy.com/data-and-licences): the data sources, attribution and reuse licences behind the app.
 - [GB wholesale power price](https://app.connecting-energy.com/static/power-prices.html): the current GB wholesale market index and daily, monthly and annual price history in £/MWh.
 - [Great Britain electricity profile](https://app.connecting-energy.com/countries/great-britain): latest Great Britain generation mix, demand, carbon intensity, installed capacity and winter performance, with sources and coverage notes.

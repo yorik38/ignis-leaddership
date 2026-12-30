@@ -1,0 +1,42 @@
+/* The three parts of Connecting Energy, the electricity maps page and the podcast episode pages. */
+.ce-parts{padding-top:0}
+.ce-parts-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(1.75rem,3.5vw,3.25rem)}
+.ce-part{border-top:3px solid var(--ce-ink);padding-top:1.1rem}
+.ce-part h2,.ce-part h3{margin:0;font-size:clamp(1.35rem,2vw,1.7rem);line-height:1.15;letter-spacing:-.03em}
+.ce-part h2 a{color:inherit;text-decoration:none}
+.ce-part h2 a:hover{text-decoration:underline;text-underline-offset:.18em}
+.ce-part>p{margin:.7rem 0 0;color:var(--ce-ink-2);font-size:var(--ce-body-size);line-height:1.5}
+.ce-part>p.ce-part-go{margin-top:1.1rem}
+.ce-part-list,.ce-part .ce-reads{list-style:none;margin:1rem 0 0;padding:0;border-top:1px solid var(--ce-line)}
+.ce-part-list li{padding:.75rem 0;border-bottom:1px solid var(--ce-line)}
+.ce-part-list a{color:var(--ce-ink);font-weight:600;line-height:1.35;text-decoration:none}
+.ce-part-list a:hover{text-decoration:underline;text-underline-offset:.18em}
+.ce-part-list span{display:block;margin-top:.15rem;color:var(--ce-muted);font-size:.9rem;line-height:1.4}
+.ce-part .ce-read a,.ce-part .ce-read:first-child a{padding:.75rem 0}
+.ce-part .ce-read-title,.ce-part .ce-read:first-child .ce-read-title{margin-top:0;font-size:1rem;letter-spacing:0;line-height:1.35}
+.ce-part .ce-read:last-child{border-bottom:1px solid var(--ce-line)}
+.ce-map-part{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(1.5rem,4vw,4rem);align-items:start;padding:clamp(2rem,4vw,3.25rem) 0;border-top:1px solid var(--ce-line)}
+.ce-map-part h2{margin:0;font-size:clamp(1.6rem,2.8vw,2.3rem);line-height:1.1;letter-spacing:-.035em}
+.ce-map-part p{margin:.9rem 0 0;color:var(--ce-ink-2);font-size:var(--ce-body-size);line-height:1.55}
+.ce-map-part figure{margin:0}
+.ce-map-part img{display:block;width:100%;height:auto;border:1px solid var(--ce-line);border-radius:var(--ce-radius)}
+.ce-map-part figcaption{margin-top:.6rem;color:var(--ce-muted);font-size:.8rem}
+.ce-map-part figcaption a{color:inherit}
+.ce-map-part .ce-btn{margin-top:1.4rem}
+.ce-chapters{list-style:none;margin:1rem 0 0;padding:0;border-top:1px solid var(--ce-line)}
+.ce-chapters a{display:grid;grid-template-columns:3.6rem minmax(0,1fr);gap:.75rem;padding:.65rem 0;border-bottom:1px solid var(--ce-line);color:inherit;text-decoration:none}
+.ce-chapters a:hover span{text-decoration:underline;text-underline-offset:.18em}
+.ce-chapters time{color:var(--ce-muted);font-variant-numeric:tabular-nums}
+.ce-episode-meta a{color:inherit}
+.ce-episode-listen{margin:1rem 0 0}
+.ce-more-episodes{list-style:none;margin:1rem 0 0;padding:0}
+.ce-more-episodes li{padding:.8rem 0;border-bottom:1px solid var(--ce-line)}
+.ce-more-episodes a{color:var(--ce-ink);font-weight:600}
+.ce-more-episodes span{display:block;color:var(--ce-muted)}
+@media (max-width:860px){.ce-parts-grid,.ce-map-part{grid-template-columns:1fr}.ce-map-part figure{order:-1}}
+.ce-episode-page{padding-bottom:clamp(1.5rem,3vw,2.25rem)}
+.ce-episode-page h1{max-width:24ch;font-size:clamp(2rem,4.2vw,3.4rem);line-height:1.06}
+.ce-episode-watch>.ce-episode-image,.ce-episode-watch>.ce-episode-player{display:block;width:100%;max-width:880px;margin:0}
+.ce-guest-links{list-style:none;margin:1rem 0 0;padding:0}
+.ce-guest-links li{padding:.55rem 0;border-top:1px solid var(--ce-line-2,var(--ce-line));line-height:1.4}
+.ce-guest-links a{color:inherit}

@@ -254,7 +254,7 @@
   </url>
   <url>
     <loc>https://connecting-energy.com/articles</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -269,5 +269,47 @@
     <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://connecting-energy.com/electricity-maps</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://connecting-energy.com/podcast/will-howard</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://connecting-energy.com/podcast/daniel-buhagiar</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://connecting-energy.com/podcast/mat-moakes</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://connecting-energy.com/podcast/mike-hewitt</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://connecting-energy.com/podcast/sarah-keay-bright</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://connecting-energy.com/podcast/paul-dorfman</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.8</priority>
   </url>
 </urlset>

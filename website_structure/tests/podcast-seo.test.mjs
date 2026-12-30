@@ -68,7 +68,7 @@ test('each episode has a playable poster and all verified listening icons on bot
     'Dr Paul Dorfman': 'Chair of the Nuclear Consulting Group and Bennett Scholar at the University of Sussex'
   };
   const slugs = episodes.map(([slug]) => slug);
-  assert.deepEqual(series.episode.map(e => e.url.split('#')[1]), slugs);
+  assert.deepEqual(series.episode.map(e => e.url.split('/podcast/')[1]), slugs);
   for (const page of [home, podcast]) {
     const cards = [...page.matchAll(/<article class="ce-launch-card" id="([^"]+)"/g)];
     assert.deepEqual(cards.map(match => match[1]), slugs);
@@ -76,11 +76,11 @@ test('each episode has a playable poster and all verified listening icons on bot
   for (const [slug, guest, video, spotify, apple, date = '2026-12-25'] of episodes) {
     const card = podcast.split('id="' + slug + '"')[1]?.split('</article>')[0];
     assert.ok(card?.includes(guest), guest);
-    assert.ok(home.includes('href="/podcast#' + slug + '"'));
+    assert.ok(home.includes('href="/podcast/' + slug + '"'));
     const photo = '/assets/img/podcast/' + slug + '-episode.jpg';
     assert.ok(card.includes(photo) && home.includes(photo));
     assert.ok(readFileSync(join(site, photo)).length > 0);
-    const episode = series.episode.find(e => e.url.endsWith('#' + slug));
+    const episode = series.episode.find(e => e.url.endsWith('/podcast/' + slug));
     assert.ok(episode.name.endsWith(' | ' + guest));
     assert.ok(card.includes(episode.name.split(' | ')[0]));
     assert.equal(episode.datePublished, date);

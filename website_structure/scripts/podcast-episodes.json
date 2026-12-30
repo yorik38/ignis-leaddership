@@ -1,0 +1,503 @@
+[
+ {
+  "slug": "will-howard",
+  "title": "Will Our Electricity Grid Survive the Climate We're Creating?",
+  "guest": "Dr Will Howard",
+  "role": "Former Lead Scientist at Australia’s Climate Change Authority and Honorary Associate Professor at the Australian National University",
+  "date": "2026-12-30",
+  "uploaded": "2026-12-29T22:00:23-08:00",
+  "seconds": 1575,
+  "youtube": "QoiRiGIMR3U",
+  "spotify": "https://open.spotify.com/episode/44KOb3Nc9Rc2kAOuIQudLE",
+  "apple": "https://podcasts.apple.com/gb/podcast/will-our-electricity-grid-survive-the-climate-were/id6844244317?i=1000810070211",
+  "alt": "Dr Will Howard and Yorik Tisseau. Built for Yesterday?",
+  "summary": "Wind, sunlight and water power more of our grid each year. Will explains what can go wrong when planners rely on yesterday’s weather, and how bushfire risk is changing where Australia builds power lines.",
+  "intro": [
+   "Can the electricity grid handle extreme weather? Where should we build power lines if the risk of bushfires is changing? And how do you cool a nuclear power station when the river it depends on runs low?",
+   "I’m Yorik Tisseau. In this episode of Connecting Energy, I’m joined by Dr Will Howard, former Lead Scientist at Australia’s Climate Change Authority and Honorary Associate Professor at the Australian National University.",
+   "Will explains how we can adapt the electricity system to a changing climate, from protecting transmission lines in bushfire country to planning for drought. He tells me why a model his team used to plan emissions cuts left out the effects of climate change itself. We also discuss what happens when the wind drops across a whole region and where storage can help."
+  ],
+  "points": [],
+  "chapters": [
+   [
+    "00:00",
+    "Weather is the fuel"
+   ],
+   [
+    "00:58",
+    "How do we adapt as we cut emissions?"
+   ],
+   [
+    "03:49",
+    "Why wind and sunshine vary from year to year"
+   ],
+   [
+    "05:43",
+    "Can climate models predict local floods and fires?"
+   ],
+   [
+    "09:11",
+    "What energy models miss"
+   ],
+   [
+    "10:41",
+    "Bushfires and power lines in Australia"
+   ],
+   [
+    "13:52",
+    "What if the wind stops for a week?"
+   ],
+   [
+    "17:07",
+    "Why drought can cut nuclear and coal output"
+   ],
+   [
+    "18:18",
+    "The climate risk missing from an energy model"
+   ],
+   [
+    "20:25",
+    "Keeping the grid running every hour of the year"
+   ],
+   [
+    "22:52",
+    "Atlantic currents and Europe’s weather"
+   ],
+   [
+    "24:58",
+    "Why Will is optimistic"
+   ]
+  ],
+  "links": [
+   [
+    "ANU profile",
+    "https://iceds.anu.edu.au/members/all-members/dr-will-howard"
+   ],
+   [
+    "ANU research portal",
+    "https://researchportalplus.anu.edu.au/en/persons/will-howard/"
+   ],
+   [
+    "Climate Change Authority",
+    "https://www.climatechangeauthority.gov.au/"
+   ]
+  ],
+  "pageTitle": "Can the electricity grid survive climate change? Dr Will Howard",
+  "pageDescription": "Dr Will Howard explains how extreme weather, drought and bushfires threaten the electricity grid, and what planners miss when they rely on past weather."
+ },
+ {
+  "slug": "daniel-buhagiar",
+  "title": "What Happens When Wind Farms Produce More Power Than We Can Use?",
+  "guest": "Dr Daniel Buhagiar",
+  "role": "Co-founder and CEO of FLASC",
+  "date": "2026-12-28",
+  "uploaded": "2026-12-27T22:00:14-08:00",
+  "seconds": 1549,
+  "youtube": "zXGhGLzCRYk",
+  "spotify": "https://open.spotify.com/episode/78Yj7PYRIYR7RP22BPVQGK",
+  "apple": "https://podcasts.apple.com/gb/podcast/what-happens-when-wind-farms-produce-more-power-than/id6844244317?i=1000809725379",
+  "alt": "Dr Daniel Buhagiar and Yorik Tisseau. Wasted Energy?",
+  "summary": "When the grid can’t take all the electricity a wind farm produces, some of that energy goes to waste. Daniel explains how storing it at sea could let wind farms sell it when people need it most.",
+  "intro": [
+   "Imagine building a wind farm that generates more electricity than its cables can carry to shore. What happens to all that surplus energy? And could we store it at sea until we need it?",
+   "I'm joined by Dr Daniel Buhagiar, co-founder and CEO of FLASC, a Delft company building energy storage designed to sit alongside offshore wind. Daniel developed the technology during his PhD at the University of Malta and now leads its commercialisation."
+  ],
+  "points": [
+   "How FLASC stores energy as compressed air using hydraulics, and its 125 kW pilot in the Port of Rotterdam",
+   "How a system is sized for an offshore wind farm, from overplanting and flexible grid offers to curtailment during bird migration",
+   "Why the revenue stack is not yet guaranteed, and why so much of the job is educating customers",
+   "How offshore storage complements commoditised batteries, and why FLASC sees cost parity with lithium ion between four and eight hours",
+   "Daniel's startup journey from Malta to Delft, what 2027 means for FLASC, and why he is excited by the energy transition"
+  ],
+  "chapters": [
+   [
+    "00:00",
+    "Can offshore storage pay?"
+   ],
+   [
+    "00:17",
+    "Introducing Dr Daniel Buhagiar"
+   ],
+   [
+    "01:15",
+    "From a design to a pilot in Rotterdam"
+   ],
+   [
+    "02:07",
+    "How FLASC stores electricity using water and compressed air"
+   ],
+   [
+    "04:28",
+    "When wind farms produce more than the grid can take"
+   ],
+   [
+    "06:50",
+    "Dutch grid constraints and curtailment"
+   ],
+   [
+    "08:45",
+    "Why temperature matters when compressing air"
+   ],
+   [
+    "11:29",
+    "Selling power when it has the most value"
+   ],
+   [
+    "13:40",
+    "Offshore storage and onshore batteries"
+   ],
+   [
+    "15:15",
+    "How much storage makes financial sense?"
+   ],
+   [
+    "17:22",
+    "What wind developers are asking for"
+   ],
+   [
+    "18:38",
+    "From a PhD in Malta to a start-up in the Netherlands"
+   ],
+   [
+    "21:44",
+    "What comes next for FLASC?"
+   ],
+   [
+    "23:21",
+    "How Daniel feels about the energy transition"
+   ],
+   [
+    "24:50",
+    "Yorik’s closing thoughts"
+   ]
+  ],
+  "links": [
+   [
+    "LinkedIn",
+    "https://www.linkedin.com/in/danielbuhagiar"
+   ],
+   [
+    "FLASC",
+    "https://flasc.eu/"
+   ],
+   [
+    "FLASC on LinkedIn",
+    "https://www.linkedin.com/company/flasc/"
+   ],
+   [
+    "Rotterdam pilot plant (EIC Accelerator)",
+    "https://flasc.eu/projects/pilotplant-eicaccelerator"
+   ]
+  ],
+  "pageTitle": "Offshore energy storage and wasted wind power | Daniel Buhagiar",
+  "pageDescription": "What happens when wind farms produce more than the grid can take? Dr Daniel Buhagiar of FLASC explains how storing energy at sea could stop it being wasted."
+ },
+ {
+  "slug": "mat-moakes",
+  "title": "Why Telling People to Go Green Is Putting Them Off",
+  "guest": "Mat Moakes",
+  "role": "Former Chief Commercial Officer and Chief Product and Technology Officer at OVO Energy",
+  "date": "2026-12-25",
+  "uploaded": "2026-12-24T22:00:17-08:00",
+  "seconds": 1746,
+  "youtube": "RAYdzNAG5bg",
+  "spotify": "https://open.spotify.com/episode/0KeuP2wlTkl1tQ7SGamXse",
+  "apple": "https://podcasts.apple.com/gb/podcast/why-telling-people-to-go-green-is-putting-them-off-mat-moakes/id6844244317?i=1000809345716",
+  "alt": "Mat Moakes and Yorik Tisseau. The Wrong Pitch",
+  "summary": "What sells a heat pump? Mat explains why a warmer home can be a better starting point than a smaller carbon footprint.",
+  "intro": [
+   "Heat pumps, electric cars, solar and batteries work, and for many homes the numbers already stack up. So why are so many households still not buying them? Mat Moakes argues the energy transition has a marketing problem, and that we have been selling it all wrong.",
+   "I'm joined by Mat Moakes, former Chief Commercial Officer and Chief Product and Technology Officer at OVO Energy, and author of Green But Not Heard: Why Net Zero Is a Marketing Problem (And How to Fix It)."
+  ],
+  "points": [
+   "Why energy is such a low-engagement category, and why talking about \"the customer\" misses the point when there are 28 million of them",
+   "Whether consolidation in energy retail is good for consumers, and Mat's idea of an \"open energy\" moment, much like open banking",
+   "Why Mat sees the energy transition as a marketing problem: the technology exists, and consumer demand could give policy and investment the confidence to follow",
+   "Why there is no average customer: homeowners who could decarbonise their homes with their own money, younger city renters who cannot change the properties they live in, and households who cannot afford their energy",
+   "How renovators can turn from cynics to the most engaged advocates, why vehicle-to-grid is slow and hard to fund, and Mat's call to stop talking about net zero and be more cheerful about what Britain has already achieved"
+  ],
+  "chapters": [
+   [
+    "00:00",
+    "Opening"
+   ],
+   [
+    "00:48",
+    "Customers after the energy crisis"
+   ],
+   [
+    "03:01",
+    "Consolidation and an open energy moment"
+   ],
+   [
+    "08:24",
+    "Why the energy transition is a marketing problem"
+   ],
+   [
+    "14:24",
+    "Different customer groups"
+   ],
+   [
+    "20:10",
+    "Energy suppliers, services and AI"
+   ],
+   [
+    "23:15",
+    "Flexibility and vehicle-to-grid"
+   ],
+   [
+    "25:58",
+    "Net zero and reasons to be cheerful"
+   ]
+  ],
+  "links": [
+   [
+    "Book website",
+    "https://greenbutnotheard.com/"
+   ],
+   [
+    "LinkedIn",
+    "https://www.linkedin.com/in/matmoakes"
+   ],
+   [
+    "Publisher (Troubador)",
+    "https://troubador.co.uk/bookshop/business/green-but-not-heard"
+   ]
+  ],
+  "pageTitle": "Why net zero is a marketing problem | Mat Moakes, ex-OVO Energy",
+  "pageDescription": "Heat pumps, electric cars and solar work, so why are homes not buying them? Mat Moakes, formerly of OVO Energy, argues that net zero is a marketing problem."
+ },
+ {
+  "slug": "mike-hewitt",
+  "title": "What Happens When 200 Electric Cars Charge at Once?",
+  "guest": "Mike Hewitt",
+  "role": "Former Chief Technology Officer at Smart DCC and founder of Breakwater Technology",
+  "date": "2026-12-25",
+  "uploaded": "2026-12-24T22:00:36-08:00",
+  "seconds": 1740,
+  "youtube": "ZwJplCUwTWg",
+  "spotify": "https://open.spotify.com/episode/1aw3GNxUoBcJh53XDifVI1",
+  "apple": "https://podcasts.apple.com/gb/podcast/what-happens-when-200-electric-cars-charge-at-once/id6844244317?i=1000809345770",
+  "alt": "Mike Hewitt and Yorik Tisseau. Can It Cope?",
+  "summary": "Mike explains how smart meters could help a neighbourhood charge cars, heat homes and share batteries without overloading the local grid.",
+  "intro": [
+   "Smart meters, home batteries, electric cars and heat pumps are spreading fast, but they still sit on fragmented systems with different platforms and standards. So how do we connect it all, and who is in control?",
+   "I'm joined by Mike Hewitt, former Chief Technology Officer at Smart DCC, the company that runs the secure network behind Britain's smart meters, and now founder and CTO of Breakwater Technology."
+  ],
+  "points": [
+   "What Smart DCC does, and why Mike now sees smart meters as the nervous system of the grid rather than just a billing tool",
+   "How home batteries, EVs and heat pumps change flexibility, and what Australia's home battery programme showed about how people actually use them",
+   "Why the energy system is so fragmented, and Mike's case for an \"energy operating system\" that lets every part of it work together, with lessons from open banking",
+   "How community schemes such as Rossendale Valley Energy's Net Zero Terraced Streets could bring shared heating and batteries to homes that cannot afford their own",
+   "Why fairness is harder to define than it sounds, and Mike's takeaway that a million smart devices can act pretty stupidly without the right system around them"
+  ],
+  "chapters": [
+   [
+    "00:00",
+    "Opening"
+   ],
+   [
+    "01:17",
+    "Where we are on digitalising the energy system"
+   ],
+   [
+    "05:34",
+    "A more connected, distributed grid"
+   ],
+   [
+    "07:51",
+    "Flexibility, and why it is still early"
+   ],
+   [
+    "14:53",
+    "Moving beyond fragmentation"
+   ],
+   [
+    "21:24",
+    "Communities, terraced streets and shared assets"
+   ],
+   [
+    "25:33",
+    "Flexibility and fairness"
+   ],
+   [
+    "26:52",
+    "Takeaway and outlook"
+   ]
+  ],
+  "links": [
+   [
+    "LinkedIn",
+    "https://www.linkedin.com/in/mikeshewitt"
+   ],
+   [
+    "Breakwater Technology",
+    "https://breakwatertechnology.co.uk/"
+   ],
+   [
+    "Rossendale Valley Energy",
+    "https://rvenergy.org.uk/"
+   ],
+   [
+    "Net Zero Terraced Streets",
+    "https://rvenergy.org.uk/terraced-streets/"
+   ]
+  ],
+  "pageTitle": "Smart meters, EV charging and the grid | Mike Hewitt, ex-Smart DCC",
+  "pageDescription": "Can a street charge 200 electric cars at once? Mike Hewitt, former CTO of Smart DCC, explains how smart meters, batteries and heat pumps could work together."
+ },
+ {
+  "slug": "sarah-keay-bright",
+  "title": "Why Britain Pays Wind Farms to Switch Off While Your Bills Stay High",
+  "guest": "Sarah Keay-Bright",
+  "role": "Independent energy markets adviser and former Investment Strategy Manager at NESO",
+  "date": "2026-12-25",
+  "uploaded": "2026-12-24T22:00:11-08:00",
+  "seconds": 1553,
+  "youtube": "bKTG_j2zpWQ",
+  "spotify": "https://open.spotify.com/episode/2vH4k5Fj7bfbK59OhnL04W",
+  "apple": "https://podcasts.apple.com/gb/podcast/why-britain-pays-wind-farms-to-switch-off-while-your/id6844244317?i=1000809345717",
+  "alt": "Sarah Keay-Bright and Yorik Tisseau. Broken System?",
+  "summary": "Britain can pay a wind farm in Scotland to switch off and a gas plant in England to switch on. Sarah explains who pays and what could change.",
+  "intro": [
+   "Why are we paying wind farms in Scotland to switch off while paying gas power stations in England to produce more electricity? And what does that mean for your electricity bill?",
+   "I'm joined by Sarah Keay-Bright, an independent adviser on energy markets, policy and regulation, who previously worked at NESO as investment strategy manager during Britain's Review of Electricity Market Arrangements (REMA)."
+  ],
+  "points": [
+   "Why Sarah thinks electricity costs more than it should, and how self-dispatch and weak locational signals leave NESO paying to redispatch the market",
+   "Why NESO backed nodal pricing in REMA, and why the government rejected it over investor confidence",
+   "How the market should be redesigned for a weather-dependent system, the difference between self-dispatch and central dispatch, and what Britain can learn from the Nordics, Italy and other markets",
+   "Why market reform, the Strategic Spatial Energy Plan and Clean Power 2030 need to be coordinated to keep the cost of the grid build down",
+   "Why the biggest barrier is political, who should be accountable, and Sarah's call to set a clear vision for the market and avoid overinvesting in short-term fixes"
+  ],
+  "chapters": [
+   [
+    "00:00",
+    "Opening"
+   ],
+   [
+    "00:48",
+    "What is wrong with Britain's electricity market?"
+   ],
+   [
+    "04:32",
+    "REMA and the case for nodal pricing"
+   ],
+   [
+    "07:05",
+    "Investment, grid build and the risk of standing still"
+   ],
+   [
+    "10:06",
+    "Designing a market for renewables"
+   ],
+   [
+    "14:14",
+    "Lessons from international markets"
+   ],
+   [
+    "17:34",
+    "Coordinating grid, market reform and investment"
+   ],
+   [
+    "20:07",
+    "Governance, accountability and the way forward"
+   ]
+  ],
+  "links": [
+   [
+    "LinkedIn",
+    "https://www.linkedin.com/in/sarah-keay-bright"
+   ],
+   [
+    "Evidence to the Energy Security and Net Zero Committee, Reform of the regulatory landscape (2 Dec 2026)",
+    "https://committees.parliament.uk/oralevidence/18434/html/"
+   ],
+   [
+    "What might a reformed GB national power market look like under REMA? (Baringa, co-authored)",
+    "https://www.baringa.com/en/insights/low-carbon-futures/rema/reformed-gb-national-power-market-rema/"
+   ]
+  ],
+  "pageTitle": "Why Britain pays wind farms to switch off | Sarah Keay-Bright",
+  "pageDescription": "Britain pays wind farms to switch off and gas plants to switch on. Sarah Keay-Bright, formerly of NESO, explains who pays and how the market could change."
+ },
+ {
+  "slug": "paul-dorfman",
+  "title": "Can Britain Afford to Wait for New Nuclear Power?",
+  "guest": "Dr Paul Dorfman",
+  "role": "Chair of the Nuclear Consulting Group and Bennett Scholar at the University of Sussex",
+  "date": "2026-12-25",
+  "uploaded": "2026-12-24T22:00:34-08:00",
+  "seconds": 1532,
+  "youtube": "JXGdf9EMpk8",
+  "spotify": "https://open.spotify.com/episode/6MVrRcmF2DEuT87M69T6mc",
+  "apple": "https://podcasts.apple.com/gb/podcast/can-britain-afford-to-wait-for-new-nuclear-power-dr/id6844244317?i=1000809345771",
+  "alt": "Dr Paul Dorfman and Yorik Tisseau. Too Late?",
+  "summary": "Paul questions whether new reactors can arrive in time. I ask him what would keep the lights on through a week of low wind and little sun.",
+  "intro": [
+   "Is new nuclear too late to help with the climate and energy crises? Nuclear is often presented as a key part of the solution, but Dr Paul Dorfman argues that reactors take so long to build, and cost so much, that the money and time would be better spent elsewhere.",
+   "I'm joined by Dr Paul Dorfman, Chair of the Nuclear Consulting Group and Bennett Scholar at the Bennett Institute, University of Sussex."
+  ],
+  "points": [
+   "Why Paul sees timing as the most critical factor, from the risk of an AMOC tipping point to how fast renewables are growing",
+   "Why new reactors in Europe and the US have run late and over budget, and what he makes of China, South Korea and small modular reactors",
+   "How climate change already affects nuclear plants, from low, warm rivers in France to storm surge risk on the coast",
+   "Whether we still need baseload, and how flexibility, storage and interconnection can cover periods of low wind and sun",
+   "Where Paul would invest if he were responsible for Britain's energy strategy, and why he chooses to be optimistic"
+  ],
+  "chapters": [
+   [
+    "00:00",
+    "Opening"
+   ],
+   [
+    "02:38",
+    "Why timing matters"
+   ],
+   [
+    "04:57",
+    "Why new nuclear takes longer to build"
+   ],
+   [
+    "11:01",
+    "What can we learn from China and South Korea?"
+   ],
+   [
+    "14:06",
+    "Heat, rivers and coastal risk"
+   ],
+   [
+    "18:45",
+    "Firm power when wind and solar are low"
+   ],
+   [
+    "21:37",
+    "Where should Britain invest?"
+   ],
+   [
+    "24:04",
+    "Reasons for optimism"
+   ]
+  ],
+  "links": [
+   [
+    "LinkedIn",
+    "https://www.linkedin.com/in/paul-dorfman-7950b58/"
+   ],
+   [
+    "Nuclear Consulting Group",
+    "https://www.nuclearconsulting.org/about/"
+   ],
+   [
+    "Bennett Institute, University of Sussex",
+    "https://bennettinstitutesussex.org/bennett-scholars/"
+   ],
+   [
+    "Oxford Union debate, This House Would Turn to Nuclear Energy",
+    "https://oxford-union.org/event-6859456"
+   ]
+  ],
+  "pageTitle": "Is new nuclear power too late for Britain? | Dr Paul Dorfman",
+  "pageDescription": "Dr Paul Dorfman argues that new nuclear costs too much and arrives too late. Hear his case, and what could keep Britain's lights on when wind and sun are low."
+ }
+]
