@@ -47,6 +47,7 @@ test('each episode has a playable poster and all verified listening icons on bot
   const podcast = read('podcast.html');
   const series = jsonLd(podcast);
   const episodes = [
+    ['will-howard', 'Dr Will Howard', 'QoiRiGIMR3U', '44KOb3Nc9Rc2kAOuIQudLE', '', '2026-12-30'],
     ['daniel-buhagiar', 'Dr Daniel Buhagiar', 'zXGhGLzCRYk', '78Yj7PYRIYR7RP22BPVQGK', '1000809725379', '2026-12-28'],
     ['mat-moakes', 'Mat Moakes', 'RAYdzNAG5bg', '0KeuP2wlTkl1tQ7SGamXse', '1000809345716'],
     ['mike-hewitt', 'Mike Hewitt', 'ZwJplCUwTWg', '1aw3GNxUoBcJh53XDifVI1', '1000809345770'],
@@ -56,9 +57,10 @@ test('each episode has a playable poster and all verified listening icons on bot
   assert.match(home, /class="ce-launch-cta" href="\/podcast"/);
   assert.equal((home.match(/class="ce-launch-flash"/g) ?? []).length, 2);
   assert.doesNotMatch(home + podcast + read('llms.txt'), /Launching Christmas Day|Launching 25 December|episodes arrive on|Preview seven conversations|Coming to Connecting Energy/i);
-  assert.doesNotMatch(podcast, /Lingxi Tang|Will Howard|Ed Birkett/);
+  assert.doesNotMatch(podcast, /Lingxi Tang|Ed Birkett/);
   assert.doesNotMatch(home, /Ed Birkett/);
   const roles = {
+    'Dr Will Howard': 'Former Lead Scientist at Australia’s Climate Change Authority and Honorary Associate Professor at the Australian National University',
     'Dr Daniel Buhagiar': 'Co-founder and CEO of FLASC',
     'Mat Moakes': 'Former Chief Commercial Officer and Chief Product and Technology Officer at OVO Energy',
     'Mike Hewitt': 'Former Chief Technology Officer at Smart DCC and founder of Breakwater Technology',
