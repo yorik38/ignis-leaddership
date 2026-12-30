@@ -97,7 +97,18 @@ test('each episode has a playable poster and all verified listening icons on bot
       assert.doesNotMatch(section, /<iframe|<video/);
       if (!spotify && !apple) { assert.doesNotMatch(section, /ce-episode-links/); continue; }
       const links = section.split('class="ce-episode-links"')[1].split('</div>')[0];
-      assert.equal((links.match(/<a /g) ?? []).length, [spotify, apple].filter(Boolean).length);
+      assert.equal((links.match(/<a /g) ?? []).length, [spotify, apple].filter(Boolean).length + 1);
+      const amazon = links.match(/<a class="ce-listen-logo ce-listen-amazon-music" href="([^"]+)" rel="noopener" title="Amazon Music" aria-label="Listen on Amazon Music">/);
+      assert.ok(amazon, slug + ' Amazon Music link');
+      const amazonUrls = {
+        "will-howard": "https://music.amazon.co.uk/podcasts/cdfdeee7-433e-4691-bb93-bfbd3141ae55/episodes/a5d68dee-84e9-4ff2-9b15-42dab99e26ea/connecting-energy-will-our-electricity-grid-survive-the-climate-were-creating--dr-will-howard",
+        "daniel-buhagiar": "https://music.amazon.co.uk/podcasts/cdfdeee7-433e-4691-bb93-bfbd3141ae55/episodes/99e4498c-4020-4bb5-abb0-93fa927950bd/connecting-energy-what-happens-when-wind-farms-produce-more-power-than-we-can-use--dr-daniel-buhagiar",
+        "mat-moakes": "https://music.amazon.co.uk/podcasts/cdfdeee7-433e-4691-bb93-bfbd3141ae55/episodes/f2c1a150-bea5-48c6-af8a-3d992b19fb3f/connecting-energy-why-telling-people-to-go-green-is-putting-them-off--mat-moakes",
+        "mike-hewitt": "https://music.amazon.co.uk/podcasts/cdfdeee7-433e-4691-bb93-bfbd3141ae55/episodes/4455fa6e-b780-4d7d-aceb-54b27692c36a/connecting-energy-what-happens-when-200-electric-cars-charge-at-once--mike-hewitt",
+        "sarah-keay-bright": "https://music.amazon.co.uk/podcasts/cdfdeee7-433e-4691-bb93-bfbd3141ae55/episodes/38bc985a-4ea8-433f-8259-e06ac9cf3001/connecting-energy-why-britain-pays-wind-farms-to-switch-off-while-your-bills-stay-high--sarah-keaybright",
+        "paul-dorfman": "https://music.amazon.co.uk/podcasts/cdfdeee7-433e-4691-bb93-bfbd3141ae55/episodes/7ecb7aa0-44bf-4317-a1b1-650938e68bc3/connecting-energy-can-britain-afford-to-wait-for-new-nuclear-power--dr-paul-dorfman"
+      };
+      assert.equal(amazon[1], amazonUrls[slug]);
       for (const [service, id] of [['spotify', spotify], ['apple', apple]]) {
         if (!id) continue;
         const url = episode.sameAs.find(url => url.endsWith(id));
