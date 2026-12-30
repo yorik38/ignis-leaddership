@@ -75,6 +75,7 @@
     return card;
   }
   var vaultCategories = {
+    "uk-energy-bill-breakdown-2027": { label: "Energy market", topics: ["energy-market"] },
     "gas-sets-britain-power-price": { label: "Energy market", topics: ["energy-market", "energy-system"] },
     "gb-offshore-wind-owners": { label: "Offshore wind", topics: ["offshore-wind"] },
     "britain-wind-curtailment": { label: "Grid", topics: ["grid", "energy-system", "offshore-wind"] },
