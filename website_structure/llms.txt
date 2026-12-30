@@ -39,6 +39,7 @@ Connecting Energy is Yorik Tisseau's work on the whole energy system: the Connec
 
 ## Articles and newsletter editions
 
+- [It is not renewables that make British power expensive. It is how often gas still sets the price.](https://connecting-energy.com/insights/gas-sets-british-power-price) (2027-01-03): The January price cap rose 26%, mainly because of higher wholesale energy costs, yet Britain's wholesale power prices already collapse whenever wind and solar provide more than 60% of generation. Here is what the data shows, what fixes it, and what I am watching in 2027.
 - [What keeps Britain’s lights on when the wind drops?](https://connecting-energy.com/insights/what-keeps-britains-lights-on-when-the-wind-drops) (2026-12-13): December showed how exposed we are when the wind drops. A broader mix of renewables and longer-duration storage could carry us further into a lull.
 - [What does a truly flexible energy system look like?](https://connecting-energy.com/insights/what-does-a-truly-flexible-energy-system-look-like) (2026-12-06): Beyond batteries, baseload and our dependence on gas: building an energy system that works for society.
 - [Who captures the value in Britain’s batteries?](https://connecting-energy.com/insights/who-captures-the-value-in-britains) (2026-12-03): On two-thirds of the operating fleet, the company that trades the power does not own the battery. Here is who holds the contracts, and what that means for who keeps the upside.
