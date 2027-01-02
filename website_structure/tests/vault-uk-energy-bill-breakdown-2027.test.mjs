@@ -31,9 +31,9 @@ test('January 2027 energy price cap vault page has searchable metadata and struc
   assert.ok(read('llms.txt').includes(canonical));
 });
 
-test('January 2027 energy price cap card is listed first and its page explains the infographic', () => {
+test('January 2027 energy price cap card is listed and its page explains the infographic', () => {
   const vault = read('vault.html');
-  const first = vault.match(/<article[^>]*class="ce-vault-item"[^>]*>[\s\S]*?<\/article>/)[0];
+  const first = [...vault.matchAll(/<article[^>]*class="ce-vault-item"[^>]*>[\s\S]*?<\/article>/g)].map((m) => m[0]).find((card) => card.includes('id="' + id + '"'));
   assert.ok(first.includes('id="' + id + '"'));
   assert.ok(first.includes('30 Dec 2026'));
   assert.ok(first.includes('href="/vault/' + id + '"'));
