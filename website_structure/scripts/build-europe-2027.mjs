@@ -1,12 +1,13 @@
 #!/usr/bin/env node
 /**
- * Build website_structure/europe-2027.html from a cached app.connecting-energy.com data snapshot.
+ * Build website_structure/europe-2027.html, the card on /electricity-maps, the line in llms.txt and the sitemap date
+ * from scripts/europe-2027-snapshot.json.
  *
- * Usage:
- *   Refresh from raw API cache:
- *     node website_structure/scripts/build-europe-2027.mjs --raw-dir /workspace/europe-2027-data
- *   Rebuild HTML from checked-in snapshot JSON:
- *     node website_structure/scripts/build-europe-2027.mjs
+ * The snapshot comes from the maps app, so both sites give the same figures. In the app's repository:
+ *   python scripts/build_website_report.py saved.pkl <this site>/website_structure/scripts/europe-2027-snapshot.json
+ * then here:
+ *   node website_structure/scripts/build-europe-2027.mjs
+ * and, when the plants under construction changed, node website_structure/scripts/shoot-europe-2027.mjs for the pictures.
  */
 import fs from 'node:fs';
 import path from 'node:path';
@@ -17,22 +18,12 @@ const SITE_DIR = path.resolve(__dirname, '..');
 const SNAPSHOT_PATH = path.join(__dirname, 'europe-2027-snapshot.json');
 const OUTPUT_HTML = path.join(SITE_DIR, 'europe-2027.html');
 
-const COUNTRY_NAMES = {
-  AL: 'Albania', AT: 'Austria', BA: 'Bosnia and Herzegovina', BE: 'Belgium',
-  BG: 'Bulgaria', CH: 'Switzerland', CY: 'Cyprus', CZ: 'Czechia',
-  DE: 'Germany', DK: 'Denmark', EE: 'Estonia', ES: 'Spain',
-  FI: 'Finland', FR: 'France', GB: 'Great Britain', GR: 'Greece',
-  HR: 'Croatia', HU: 'Hungary', IE: 'Ireland', IS: 'Iceland',
-  IT: 'Italy', LT: 'Lithuania', LU: 'Luxembourg', LV: 'Latvia',
-  MD: 'Moldova', ME: 'Montenegro', MK: 'North Macedonia', MT: 'Malta',
-  NL: 'Netherlands', NO: 'Norway', PL: 'Poland', PT: 'Portugal',
-  RO: 'Romania', RS: 'Serbia', SE: 'Sweden', SI: 'Slovenia',
-  SK: 'Slovakia', TR: 'Turkey', UA: 'Ukraine', XK: 'Kosovo',
-};
+const APP = 'https://app.connecting-energy.com';
+const PUBLISHED = '2027-01-02';
 
 const FEATURED_COUNTRIES = [
   { code: 'GB', img: '/assets/img/europe-2027/country-gb-building.webp', linkKey: 'country-gb', note: 'Great Britain has the deepest planning and construction register in the dataset, combining DESNZ REPD, major infrastructure pipeline records and battery storage data. Northern Ireland is not included in the British national registers.' },
-  { code: 'DE', img: '/assets/img/europe-2027/country-de-building.webp', linkKey: 'country-de', note: 'Germany draws from Bundesnetzagentur MaStR. Most permitted projects sit under the Consented stage in MaStR, while only 16 large projects are separately tagged under construction.' },
+  { code: 'DE', img: '/assets/img/europe-2027/country-de-building.webp', linkKey: 'country-de', note: 'Germany draws from the regulator, the Bundesnetzagentur: its power plant list for large plants and batteries under construction, and its MaStR register for the rest. MaStR does not record when building starts on onshore wind and solar farms, so the figure under construction is a minimum.' },
   { code: 'ES', img: '/assets/img/europe-2027/country-es-building.webp', linkKey: 'country-es', note: 'Spain leads continental Europe in utility-scale solar projects moving through permitting and construction, alongside a strong onshore wind pipeline.' },
   { code: 'PL', img: '/assets/img/europe-2027/country-pl-building.webp', linkKey: 'country-pl', note: 'Poland combines major Baltic offshore wind projects under construction, including Baltica II and Baltic Power, with large gas-fired capacity and utility solar.' },
   { code: 'FR', img: '/assets/img/europe-2027/country-fr-building.webp', linkKey: 'country-fr', note: 'France combines RTE operating records with Global Energy Monitor and tender records for offshore wind, solar and onshore wind projects moving towards construction.' },
@@ -47,12 +38,8 @@ const FEATURED_TECHS = [
   { name: 'Battery storage', slug: 'battery-storage', img: '/assets/img/europe-2027/tech-battery-storage-building.webp', note: "Utility-scale battery storage has become one of Europe's largest build-out categories, dominated in current public registers by Great Britain." },
   { name: 'Offshore wind', slug: 'offshore-wind', img: '/assets/img/europe-2027/tech-offshore-wind-building.webp', note: "Offshore wind delivers Europe's largest individual renewable projects, led by North Sea and Baltic build-out in Great Britain, Poland, the Netherlands and Germany." },
   { name: 'Gas and oil', slug: 'gas-and-oil', img: '/assets/img/europe-2027/tech-gas-oil-building.webp', note: 'Gas-fired power stations remain under construction in several European markets for firm capacity and backup, including Romania, Poland, Italy and Germany.' },
-  { name: 'Nuclear', slug: 'nuclear', img: '/assets/img/europe-2027/tech-nuclear-building.webp', note: 'Nuclear capacity under construction is concentrated in five large projects across Great Britain (Hinkley Point C and Sizewell C), Turkey (Akkuyu) and Hungary (Paks II).' },
+  { name: 'Nuclear', slug: 'nuclear', img: '/assets/img/europe-2027/tech-nuclear-building.webp', note: 'Nuclear capacity under construction is concentrated in five large projects across Great Britain (Hinkley Point C and Sizewell C), Türkiye (Akkuyu) and Hungary (Paks II).' },
 ];
-
-function cleanText(s) {
-  return String(s ?? '').replace(/[\u2013\u2014]/g, ', ').replace(/\s+/g, ' ').trim();
-}
 
 function esc(s) {
   return String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
@@ -61,164 +48,6 @@ function esc(s) {
 function fmtInt(n) { return Math.round(Number(n || 0)).toLocaleString('en-GB'); }
 function fmtGw(mw) { const gw = Number(mw || 0) / 1000; return (gw >= 10 ? gw.toFixed(1) : gw.toFixed(2)) + ' GW'; }
 function fmtMwOrGw(mw) { const v = Number(mw || 0); return v >= 1000 ? (v / 1000).toFixed(1) + ' GW' : Math.round(v).toLocaleString('en-GB') + ' MW'; }
-
-function normaliseTech(raw) {
-  const s = String(raw || '').trim();
-  if (/wind offshore|offshore wind/i.test(s)) return 'Offshore wind';
-  if (/wind onshore|onshore wind|^wind$/i.test(s)) return 'Onshore wind';
-  if (/battery/i.test(s)) return 'Battery storage';
-  if (/pumped storage|long-duration/i.test(s)) return 'Long-duration storage';
-  if (/solar|photovoltaic/i.test(s)) return 'Solar';
-  if (/nuclear/i.test(s)) return 'Nuclear';
-  if (/hydrogen/i.test(s)) return 'Hydrogen';
-  if (/ccgt|ocgt|gas|oil|diesel/i.test(s)) return 'Gas and oil';
-  if (/hydro/i.test(s)) return 'Hydro';
-  return s || 'Other';
-}
-
-function buildSnapshotFromRaw(rawDir) {
-  const load = (name) => JSON.parse(fs.readFileSync(path.join(rawDir, name), 'utf8'));
-  const ce = load('company-europe.json');
-  const deepLinks = load('deep-links.json');
-
-  const rows = ce.rows.map(([companyIdx, placeIdx, techIdx, stageIdx, mw, projects, again = 0]) => ({
-    company: companyIdx >= 0 ? ce.companies[companyIdx] : '',
-    country: ce.countries[placeIdx],
-    technology: ce.technologies[techIdx],
-    stage: ce.stages[stageIdx],
-    mw: Number(mw || 0),
-    projects: Number(projects || 0),
-    again: Number(again || 0),
-  }));
-
-  const totals = { buildingMw: 0, buildingProjects: 0, consentedMw: 0, consentedProjects: 0, countriesCount: ce.countries.length };
-  const countryMap = new Map();
-  const techMap = new Map();
-  const companyMap = new Map();
-
-  for (const code of ce.countries) {
-    countryMap.set(code, { code, name: COUNTRY_NAMES[code] || code, buildingMw: 0, buildingProjects: 0, consentedMw: 0, consentedProjects: 0, operatingMw: 0, byTech: {} });
-  }
-
-  for (const r of rows) {
-    const c = countryMap.get(r.country);
-    if (r.stage === 'Operating') { c.operatingMw += r.mw; continue; }
-    if (r.stage !== 'Building' && r.stage !== 'Consented') continue;
-    const netProj = r.projects - r.again;
-    if (r.stage === 'Building') { totals.buildingMw += r.mw; totals.buildingProjects += netProj; c.buildingMw += r.mw; c.buildingProjects += netProj; }
-    else { totals.consentedMw += r.mw; totals.consentedProjects += netProj; c.consentedMw += r.mw; c.consentedProjects += netProj; }
-    c.byTech[r.technology] = (c.byTech[r.technology] || 0) + r.mw;
-
-    const t = techMap.get(r.technology) || { name: r.technology, buildingMw: 0, buildingProjects: 0, consentedMw: 0, consentedProjects: 0, byCountry: {} };
-    if (r.stage === 'Building') { t.buildingMw += r.mw; t.buildingProjects += netProj; }
-    else { t.consentedMw += r.mw; t.consentedProjects += netProj; }
-    t.byCountry[r.country] = (t.byCountry[r.country] || 0) + r.mw;
-    techMap.set(r.technology, t);
-
-    if (r.company) {
-      const co = companyMap.get(r.company) || { name: r.company, buildingMw: 0, consentedMw: 0, projects: 0, countries: new Set() };
-      if (r.stage === 'Building') co.buildingMw += r.mw; else co.consentedMw += r.mw;
-      co.projects += r.projects;
-      co.countries.add(r.country);
-      companyMap.set(r.company, co);
-    }
-  }
-
-  const countries = [...countryMap.values()].map((c) => {
-    const topTechEntry = Object.entries(c.byTech).sort((a, b) => b[1] - a[1])[0];
-    return {
-      code: c.code, name: c.name, buildingMw: Math.round(c.buildingMw), buildingProjects: c.buildingProjects,
-      consentedMw: Math.round(c.consentedMw), consentedProjects: c.consentedProjects,
-      totalMw: Math.round(c.buildingMw + c.consentedMw), totalProjects: c.buildingProjects + c.consentedProjects,
-      operatingMw: Math.round(c.operatingMw), topTech: topTechEntry ? topTechEntry[0] : 'Not in data', topTechMw: topTechEntry ? Math.round(topTechEntry[1]) : 0,
-    };
-  }).sort((a, b) => b.totalMw - a.totalMw);
-
-  const technologies = [...techMap.values()].map((t) => ({
-    name: t.name, buildingMw: Math.round(t.buildingMw), buildingProjects: t.buildingProjects,
-    consentedMw: Math.round(t.consentedMw), consentedProjects: t.consentedProjects,
-    totalMw: Math.round(t.buildingMw + t.consentedMw), totalProjects: t.buildingProjects + t.consentedProjects,
-    topCountries: Object.entries(t.byCountry).sort((a, b) => b[1] - a[1]).slice(0, 3).map(([code, mw]) => ({ code, name: COUNTRY_NAMES[code] || code, mw: Math.round(mw) })),
-  })).sort((a, b) => b.totalMw - a.totalMw);
-
-  const topOwners = [...companyMap.values()].map((co) => ({
-    name: co.name, buildingMw: Math.round(co.buildingMw), consentedMw: Math.round(co.consentedMw),
-    totalMw: Math.round(co.buildingMw + co.consentedMw), projects: co.projects, countries: [...co.countries].sort(),
-  })).sort((a, b) => b.totalMw - a.totalMw).slice(0, 15);
-
-  const gbRegMap = new Map();
-  const seenKeys = new Set();
-  const allProjects = [];
-  for (const [fname, status] of [['gb-register-building.json', 'Under construction'], ['gb-register-consented.json', 'Consented']]) {
-    const reg = load(fname);
-    for (const p of reg.projects || []) {
-      gbRegMap.set(p.ref_id, p);
-      gbRegMap.set((p.site_name || '').toLowerCase(), p);
-      const dk = 'GB:' + (p.site_name || '').toLowerCase();
-      if (Number(p.mw || 0) >= 1000 && !seenKeys.has(dk)) {
-        seenKeys.add(dk);
-        allProjects.push({
-          name: cleanText(p.site_name), countryCode: 'GB', country: 'Great Britain', technology: normaliseTech(p.technology),
-          capacityMw: Math.round(Number(p.mw)), owner: cleanText(p.operator) || 'Not in data', status,
-          expectedOpening: cleanText(p.cfd_expected_start || p.connection_date) || 'Not in data',
-        });
-      }
-    }
-  }
-
-  const geoFiles = [
-    ['eu-projects-building.json', 'Under construction'], ['eu-projects-consented.json', 'Consented'],
-    ['gb-building.json', 'Under construction'], ['gb-consented.json', 'Consented'],
-    ['de-consented.json', 'Consented'], ['nl-building.json', 'Under construction'],
-    ['nl-consented.json', 'Consented'], ['se-consented.json', 'Consented'],
-  ];
-  for (const [fname, status] of geoFiles) {
-    const geo = load(fname);
-    for (const ft of geo.features || []) {
-      const p = ft.properties || {};
-      const mw = Number(p.capacity_mw || 0);
-      if (mw < 800) continue;
-      const cc = p.country_code || '';
-      const dk = cc + ':' + String(p.name || '').toLowerCase().trim();
-      if (seenKeys.has(dk)) continue;
-      seenKeys.add(dk);
-      let owner = p.company || p.owner || p.operator || '';
-      let opened = p.commissioned_on || '';
-      if (cc === 'GB') {
-        const reg = gbRegMap.get(p.source_asset_id) || gbRegMap.get(String(p.name || '').toLowerCase());
-        if (reg) {
-          if (!owner && reg.operator) owner = reg.operator;
-          if (!opened && (reg.cfd_expected_start || reg.connection_date)) opened = reg.cfd_expected_start || reg.connection_date;
-        }
-      }
-      allProjects.push({
-        name: cleanText(p.name), countryCode: cc, country: COUNTRY_NAMES[cc] || cc, technology: normaliseTech(p.technology_code),
-        capacityMw: Math.round(mw), owner: cleanText(owner) || 'Not in data', status, expectedOpening: cleanText(opened) || 'Not in data',
-      });
-    }
-  }
-  allProjects.sort((a, b) => b.capacityMw - a.capacityMw);
-  const largestProjects = allProjects.slice(0, 20);
-  const largestByCountry = {};
-  for (const p of allProjects) { if (!largestByCountry[p.countryCode]) largestByCountry[p.countryCode] = p; }
-
-  return {
-    snapshotDate: '2 January 2027', snapshotDateIso: '2027-01-02', appDataDate: ce.as_of || '2027-01-01',
-    totals: {
-      totalMw: Math.round(totals.buildingMw + totals.consentedMw), totalProjects: totals.buildingProjects + totals.consentedProjects,
-      buildingMw: Math.round(totals.buildingMw), buildingProjects: totals.buildingProjects,
-      consentedMw: Math.round(totals.consentedMw), consentedProjects: totals.consentedProjects,
-      countriesCount: totals.countriesCount,
-    },
-    countries, technologies, topOwners, largestProjects, largestByCountry,
-    gaps: {
-      zeroPipeline: countries.filter((c) => c.totalMw === 0).map((c) => c.name),
-      zeroConsented: countries.filter((c) => c.totalMw > 0 && c.consentedMw === 0).map((c) => c.name),
-      thinPipeline: countries.filter((c) => c.totalMw > 0 && c.totalMw < 1000 && c.consentedMw > 0).map((c) => c.name),
-    },
-    deepLinks,
-  };
-}
 
 function buildStackedBarSvg(items, title, maxGw) {
   const rowH = 32, labelW = 148, barAreaW = 430, valW = 92, totalW = labelW + barAreaW + valW, topPad = 36, bottomPad = 14;
@@ -273,13 +102,13 @@ function renderHtml(snap) {
   const imageObjects = [
     makeImageObject(shareImg, shareAlt, 1200, 630),
     makeImageObject('https://connecting-energy.com/assets/img/europe-2027/europe-building-2027.webp', 'Map of European power generation and battery storage projects under construction in 2027'),
-    ...FEATURED_COUNTRIES.map((fc) => makeImageObject('https://connecting-energy.com' + fc.img, COUNTRY_NAMES[fc.code] + ' power projects under construction in 2027')),
+    ...FEATURED_COUNTRIES.map((fc) => makeImageObject('https://connecting-energy.com' + fc.img, snap.countries.find((c) => c.code === fc.code).name + ' power projects under construction in 2027')),
     ...FEATURED_TECHS.map((ft) => makeImageObject('https://connecting-energy.com' + ft.img, 'Europe ' + ft.name.toLowerCase() + ' projects under construction in 2027')),
   ];
 
   const jsonLdArticle = {
     '@context': 'https://schema.org', '@type': 'Article', headline: 'What Europe is building in 2027', description, url: canonical,
-    mainEntityOfPage: { '@type': 'WebPage', '@id': canonical }, datePublished: snap.snapshotDateIso + 'T00:00:00+00:00', dateModified: snap.snapshotDateIso + 'T00:00:00+00:00', inLanguage: 'en-GB',
+    mainEntityOfPage: { '@type': 'WebPage', '@id': canonical }, datePublished: PUBLISHED + 'T00:00:00+00:00', dateModified: snap.snapshotDateIso + 'T00:00:00+00:00', inLanguage: 'en-GB',
     author: { '@type': 'Person', name: 'Yorik Tisseau', url: 'https://connecting-energy.com/about' },
     publisher: { '@type': 'Organization', name: 'Connecting Energy', url: 'https://connecting-energy.com', logo: { '@type': 'ImageObject', url: 'https://connecting-energy.com/assets/img/ce-favicon-48.png' } },
     image: imageObjects,
@@ -304,7 +133,7 @@ function renderHtml(snap) {
   const techChartSvg = buildStackedBarSvg(techChartItems, 'Top 8 technologies by pipeline (under construction plus consented)', Math.ceil(techChartItems[0].totalMw / 1000 / 10) * 10);
 
   const countryRowsHtml = snap.countries.map((c) =>
-    '<tr><td><strong>' + esc(c.name) + '</strong></td><td class="num">' + fmtInt(c.buildingMw) + '</td><td class="num">' + fmtInt(c.buildingProjects) + '</td><td class="num">' + fmtInt(c.consentedMw) + '</td><td class="num">' + fmtInt(c.consentedProjects) + '</td><td class="num"><strong>' + (c.totalMw > 0 ? esc(fmtGw(c.totalMw)) : '0 GW') + '</strong></td></tr>'
+    '<tr><td><a href="' + APP + '/countries/' + c.slug + '"><strong>' + esc(c.name) + '</strong></a></td><td class="num">' + fmtInt(c.buildingMw) + '</td><td class="num">' + fmtInt(c.buildingProjects) + '</td><td class="num">' + fmtInt(c.consentedMw) + '</td><td class="num">' + fmtInt(c.consentedProjects) + '</td><td class="num"><strong>' + (c.totalMw > 0 ? esc(fmtGw(c.totalMw)) : '0 GW') + '</strong></td></tr>'
   ).join('\n');
 
   const techRowsHtml = snap.technologies.map((t) =>
@@ -312,7 +141,7 @@ function renderHtml(snap) {
   ).join('\n');
 
   const projectRowsHtml = snap.largestProjects.map((p) =>
-    '<tr><td><strong>' + esc(p.name) + '</strong></td><td>' + esc(p.country) + '</td><td>' + esc(p.technology) + '</td><td class="num"><strong>' + fmtInt(p.capacityMw) + '</strong></td><td>' + esc(p.owner) + '</td><td><span class="ce-e27-pill ' + (p.status === 'Under construction' ? 'is-build' : 'is-cons') + '">' + esc(p.status) + '</span></td><td>' + esc(p.expectedOpening) + '</td></tr>'
+    '<tr><td><strong>' + (p.url ? '<a href="' + esc(p.url) + '" rel="noopener">' + esc(p.name) + '</a>' : esc(p.name)) + '</strong></td><td>' + esc(p.country) + '</td><td>' + esc(p.technology) + '</td><td class="num"><strong>' + fmtInt(p.capacityMw) + '</strong></td><td>' + esc(p.owner) + '</td><td><span class="ce-e27-pill ' + (p.status === 'Under construction' ? 'is-build' : 'is-cons') + '">' + esc(p.status) + '</span></td><td>' + esc(p.expectedOpening) + '</td></tr>'
   ).join('\n');
 
   const ownerRowsHtml = snap.topOwners.map((o, idx) =>
@@ -334,7 +163,7 @@ function renderHtml(snap) {
       '<li><strong>Leading technology in the pipeline (under construction plus consented):</strong> ' + esc(c.topTech) + ' (' + esc(fmtMwOrGw(c.topTechMw)) + ')</li>',
       topP ? '<li><strong>Largest tracked project:</strong> ' + esc(topP.name) + ' (' + fmtInt(topP.capacityMw) + ' MW, ' + esc(topP.technology) + ', ' + esc(topP.status.toLowerCase()) + ')</li>' : '',
       '</ul>',
-      '<div class="ce-e27-actions"><a class="ce-btn" href="' + esc(deepUrl) + '">Open in the live map</a><a class="ce-btn ce-btn-ghost" href="https://app.connecting-energy.com/static/company-leaders.html?country=' + fc.code + '&amp;stage=Building,Consented">Top owners in ' + esc(c.name) + '</a></div>',
+      '<div class="ce-e27-actions"><a class="ce-btn" href="' + esc(deepUrl) + '">Open in the live map</a><a class="ce-btn ce-btn-ghost" href="' + APP + '/countries/' + c.slug + '">' + esc(c.name) + ' energy profile</a><a class="ce-btn ce-btn-ghost" href="https://app.connecting-energy.com/static/company-leaders.html?country=' + fc.code + '&amp;stage=Building,Consented">Top owners in ' + esc(c.name) + '</a></div>',
       '</div>',
       '<figure class="ce-e27-fig"><a href="' + esc(deepUrl) + '"><img src="' + fc.img + '" alt="' + esc(c.name) + ' map showing power projects under construction in 2027" width="1200" height="800" loading="lazy"></a><figcaption>Live map of projects under construction in ' + esc(c.name) + '. Map data: OpenStreetMap contributors, OpenFreeMap, national registers and Global Energy Monitor.</figcaption></figure>',
       '</article>',
@@ -345,7 +174,7 @@ function renderHtml(snap) {
   const techSectionsHtml = FEATURED_TECHS.map((ft) => {
     const t = techByName[ft.name];
     const leaders = t.topCountries.map((x) => x.name + ' (' + fmtMwOrGw(x.mw) + ')').join(', ');
-    const deepUrl = 'https://app.connecting-energy.com/generation';
+    const deepUrl = snap.deepLinks.europe;
     const companyUrl = 'https://app.connecting-energy.com/static/company-leaders.html?stage=Building,Consented&technology=' + encodeURIComponent(ft.name);
     return [
       '<article class="ce-e27-card" id="tech-' + ft.slug + '">',
@@ -448,7 +277,7 @@ function renderHtml(snap) {
     '        <span class="ce-e27-badge">Data snapshot: ' + esc(snap.snapshotDate) + '</span>',
     '        <h1 id="e27-title">What Europe is building in 2027</h1>',
     '        <p class="ce-lede">' + esc(building) + ' of electricity generation and battery storage is under construction across ' + fmtInt(T.buildingProjects) + ' projects in Europe. A further ' + esc(consented) + ' (' + fmtInt(T.consentedProjects) + ' projects) has consent and sits in the pipeline behind it. Together, the pipeline (under construction plus consented) is ' + esc(combined) + ' across ' + T.countriesCount + ' European countries. The figures come directly from our free live map at <a href="https://app.connecting-energy.com/generation">app.connecting-energy.com</a>.</p>',
-    '        <div class="ce-page-actions"><a class="ce-btn" href="https://app.connecting-energy.com/generation">Open in the live map</a><a class="ce-btn ce-btn-ghost" href="https://app.connecting-energy.com/static/company-leaders.html?stage=Building,Consented">Top 10 companies view</a></div>',
+    '        <div class="ce-page-actions"><a class="ce-btn" href="' + snap.deepLinks.europe + '">Open in the live map</a><a class="ce-btn ce-btn-ghost" href="https://app.connecting-energy.com/static/company-leaders.html?stage=Building,Consented">Top 10 companies view</a></div>',
     '        <nav class="ce-e27-toc" aria-label="Page sections"><a href="#summary">Summary tables</a><a href="#largest-projects">Largest projects</a><a href="#top-owners">Top owners</a><a href="#by-country">By country</a><a href="#by-technology">By technology</a><a href="#data-gaps">Where data is incomplete</a></nav>',
     '        <div class="ce-e27-kpis" aria-label="Headline figures">',
     '          <div class="ce-e27-kpi"><strong>' + esc(fmtGw(snap.totals.buildingMw)) + '</strong><span>Under construction across ' + fmtInt(snap.totals.buildingProjects) + ' projects</span></div>',
@@ -456,7 +285,7 @@ function renderHtml(snap) {
     '          <div class="ce-e27-kpi"><strong>' + esc(combined) + '</strong><span>Pipeline (under construction plus consented), ' + fmtInt(T.totalProjects) + ' projects</span></div>',
     '          <div class="ce-e27-kpi"><strong>' + snap.totals.countriesCount + '</strong><span>European countries tracked (data date: ' + esc(snap.appDataDate) + ')</span></div>',
     '        </div>',
-    '        <figure class="ce-e27-hero-fig"><a href="https://app.connecting-energy.com/generation"><img src="/assets/img/europe-2027/europe-building-2027.webp" alt="Map of Europe showing power stations and battery storage projects under construction in 2027" width="1200" height="800" fetchpriority="high"></a><figcaption>European generation and storage projects under construction, snapshot (' + esc(snap.snapshotDate) + '). Map data: <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>, <a href="https://openfreemap.org/">OpenFreeMap</a>, national registers and Global Energy Monitor. <a href="https://app.connecting-energy.com/data-and-licences">All sources and licences</a>.</figcaption></figure>',
+    '        <figure class="ce-e27-hero-fig"><a href="' + snap.deepLinks.europe + '"><img src="/assets/img/europe-2027/europe-building-2027.webp" alt="Map of Europe showing power stations and battery storage projects under construction in 2027" width="1200" height="800" fetchpriority="high"></a><figcaption>European generation and storage projects under construction. Each circle adds up nearby projects, and its ring shows the technologies. Snapshot (' + esc(snap.snapshotDate) + '). Map data: <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>, <a href="https://openfreemap.org/">OpenFreeMap</a>, national registers and Global Energy Monitor. <a href="https://app.connecting-energy.com/data-and-licences">All sources and licences</a>.</figcaption></figure>',
     '      </div>',
     '    </section>',
     '    <section class="ce-section" id="summary" aria-labelledby="summary-heading">',
@@ -467,14 +296,14 @@ function renderHtml(snap) {
     '        <h3>By technology</h3>',
     '        <div class="ce-e27-table-wrap"><table class="ce-e27-table"><thead><tr><th>Technology</th><th class="num">Under construction (MW)</th><th class="num">Building projects</th><th class="num">Consented (MW)</th><th class="num">Consented projects</th><th class="num">Pipeline (under construction plus consented)</th></tr></thead><tbody>' + techRowsHtml + '</tbody></table></div>',
     '        <h3>By country (all 40 tracked markets)</h3>',
-    '        <p>Country totals reflect what is published in open national planning registers and Global Energy Monitor. Markets with full national registers, such as Great Britain and Germany, show higher consented totals than countries relying on international project trackers alone. See <a href="#data-gaps">Where the data is incomplete</a> below.</p>',
+    '        <p>Country totals reflect what is published in open national planning registers and Global Energy Monitor. Markets with full national registers, such as Great Britain and Germany, show higher consented totals than countries relying on international project trackers alone. See <a href="#data-gaps">Where the data is incomplete</a> below. Choose a country to open its full energy profile: electricity mix, power stations, owners and prices.</p>',
     '        <div class="ce-e27-table-wrap"><table class="ce-e27-table"><thead><tr><th>Country</th><th class="num">Under construction (MW)</th><th class="num">Building projects</th><th class="num">Consented (MW)</th><th class="num">Consented projects</th><th class="num">Pipeline (under construction plus consented)</th></tr></thead><tbody>' + countryRowsHtml + '</tbody></table></div>',
     '      </div>',
     '    </section>',
     '    <section class="ce-section" id="largest-projects" aria-labelledby="projects-heading" style="padding-top:0">',
     '      <div class="ce-wrap">',
     '        <h2 id="projects-heading">Largest projects under construction and consented</h2>',
-    '        <p>The 20 largest individual power generation, storage and hydrogen projects tracked in our January 2027 snapshot, ranked by capacity. Expected opening dates are taken directly from published register and CfD fields; where a register does not publish a target date, it is marked as "Not in data".</p>',
+    '        <p>The 20 largest individual power generation, storage and hydrogen projects tracked in our January 2027 snapshot, ranked by capacity. Expected opening years come from registers, CfD contracts and the owners. A grid connection date is not an opening date, so it is not used. Where no year is published, it is marked as "Not in data".</p>',
     '        <div class="ce-e27-table-wrap"><table class="ce-e27-table"><thead><tr><th>Project</th><th>Country</th><th>Technology</th><th class="num">Capacity (MW)</th><th>Owner / operator</th><th>Status</th><th>Expected opening</th></tr></thead><tbody>' + projectRowsHtml + '</tbody></table></div>',
     '      </div>',
     '    </section>',
@@ -510,7 +339,7 @@ function renderHtml(snap) {
     '            <li><strong>Countries with no tracked pipeline (0 MW under construction or consented, operating plants only):</strong> ' + esc(snap.gaps.zeroPipeline.join(', ')) + '.</li>',
     '            <li><strong>Countries with under-construction projects only (0 MW consented in the current register):</strong> ' + esc(snap.gaps.zeroConsented.join(', ')) + '.</li>',
     '            <li><strong>Countries with thin pipeline coverage (under 1 GW total, relying on international trackers rather than a live national planning register):</strong> ' + esc(snap.gaps.thinPipeline.join(', ')) + '.</li>',
-    '            <li><strong>National register differences:</strong> Great Britain (DESNZ REPD, major infrastructure pipeline and battery supplement) and Germany (Bundesnetzagentur MaStR) publish deep national planning registers, which is why they represent 62% of the tracked total. Great Britain\'s registers exclude Northern Ireland. Germany\'s MaStR and Sweden\'s Vindbrukskollen place most permitted projects under <em>Consented</em> rather than splitting out construction separately. Denmark\'s live national feed covers operating wind rather than a full construction pipeline.</li>',
+    '            <li><strong>National register differences:</strong> Great Britain (DESNZ REPD, major infrastructure pipeline and battery supplement) and Germany (Bundesnetzagentur MaStR) publish deep national planning registers, which is why they represent ' + Math.round(100 * (countryByCode.GB.totalMw + countryByCode.DE.totalMw) / T.totalMw) + '% of the tracked total. Great Britain\'s registers exclude Northern Ireland. Germany\'s MaStR does not record when building starts on onshore wind and solar farms, and Sweden\'s Vindbrukskollen places most permitted projects under <em>Consented</em>, so the figures under construction in both countries are minimums. Denmark\'s live national feed covers operating wind rather than a full construction pipeline.</li>',
     '            <li><strong>Expected opening dates and owners:</strong> Where a source register omits a commissioning date or company name, it is shown as "Not in data" and excluded from named company rankings while still counted in national totals.</li>',
     '          </ul>',
     '        </div>',
@@ -519,6 +348,7 @@ function renderHtml(snap) {
     '        <p>Working on project development, grid strategy or market entry across Europe and want to talk it through? <a href="/contact">Get in touch</a>.</p>',
     '        <div class="ce-e27-links" aria-label="Related maps and resources">',
     '          <a class="ce-e27-link-card" href="/electricity-maps"><strong>European electricity maps</strong><span>Overview of all seven live maps: generation, grid, data centres, prices and carbon.</span></a>',
+    '          <a class="ce-e27-link-card" href="https://app.connecting-energy.com/countries"><strong>Energy maps by country</strong><span>Electricity mix, plants, owners, projects and prices for 40 countries.</span></a>',
     '          <a class="ce-e27-link-card" href="https://app.connecting-energy.com/grid"><strong>Live European grid map</strong><span>High-voltage lines, cross-border interconnectors and live power flows.</span></a>',
     '          <a class="ce-e27-link-card" href="https://app.connecting-energy.com/data-centres"><strong>European data centres map</strong><span>Data centre projects by stage next to the high-voltage network.</span></a>',
     '          <a class="ce-e27-link-card" href="/vault"><strong>The Vault</strong><span>Free Connecting Energy infographics and charts for energy developers.</span></a>',
@@ -538,15 +368,7 @@ function renderHtml(snap) {
   ].join('\n') + '\n';
 }
 
-const rawIdx = process.argv.indexOf('--raw-dir');
-let snap;
-if (rawIdx !== -1 && process.argv[rawIdx + 1]) {
-  snap = buildSnapshotFromRaw(process.argv[rawIdx + 1]);
-  fs.writeFileSync(SNAPSHOT_PATH, JSON.stringify(snap, null, 2) + '\n', 'utf8');
-  console.log('Wrote snapshot:', SNAPSHOT_PATH);
-} else {
-  snap = JSON.parse(fs.readFileSync(SNAPSHOT_PATH, 'utf8'));
-}
+const snap = JSON.parse(fs.readFileSync(SNAPSHOT_PATH, 'utf8'));
 const html = renderHtml(snap);
 fs.writeFileSync(OUTPUT_HTML, html, 'utf8');
 const syncTeasers = () => {
@@ -565,6 +387,9 @@ const syncTeasers = () => {
   const llmsPath = path.join(SITE_DIR, 'llms.txt');
   const llms = fs.readFileSync(llmsPath, 'utf8');
   const llmsUpdated = llms.replace(/^- \[What Europe is building in 2027\]\(https:\/\/connecting-energy\.com\/europe-2027\).*$/m, () => llmsLine);
+  const mapPath = path.join(SITE_DIR, 'sitemap.xml');
+  const map = fs.readFileSync(mapPath, 'utf8');
+  fs.writeFileSync(mapPath, map.replace(/(<loc>https:\/\/connecting-energy\.com\/europe-2027<\/loc>\s*<lastmod>)[^<]*/, (_, head) => head + snap.snapshotDateIso), 'utf8');
   if (llmsUpdated !== llms) fs.writeFileSync(llmsPath, llmsUpdated, 'utf8');
 };
 syncTeasers();

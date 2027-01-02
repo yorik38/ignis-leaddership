@@ -11,7 +11,7 @@ test('europe-2027 page has required metadata, JSON-LD Article + Dataset + ImageO
   const html = read('europe-2027.html');
   assert.ok(html.includes('<title>What Europe is building in 2027: power projects map and data | Connecting Energy</title>'));
   assert.ok(html.includes('<link rel="canonical" href="https://connecting-energy.com/europe-2027">'));
-  assert.ok(html.includes('Data snapshot: 2 January 2027'));
+  assert.ok(html.includes('Data snapshot: ' + JSON.parse(read('scripts/europe-2027-snapshot.json')).snapshotDate));
   assert.ok(html.includes('https://app.connecting-energy.com/static/company-leaders.html?stage=Building,Consented'));
   assert.ok(html.includes('Where the data is incomplete'));
   // House rules: no em/en dashes, no Ignis/FORGE/IPP/book a call
@@ -86,4 +86,21 @@ test('Europe 2027 leads with capacity under construction and uses the Building m
   assert.ok(card && card[1].startsWith(first[1]));
   const llms = read('llms.txt').split('\n').find((line) => line.includes('https://connecting-energy.com/europe-2027'));
   assert.ok(llms && llms.startsWith('- [What Europe is building in 2027](https://connecting-energy.com/europe-2027): ' + first[1]));
+});
+
+test('Europe 2027 links every country to its profile on the maps app, and the home page links here', () => {
+  const html = read('europe-2027.html');
+  const snap = JSON.parse(read('scripts/europe-2027-snapshot.json'));
+  assert.equal(snap.countries.length, 40);
+  for (const country of snap.countries) {
+    assert.ok(html.includes('<a href="https://app.connecting-energy.com/countries/' + country.slug + '"><strong>'), country.name);
+  }
+  for (const stage of ['building', 'consented']) {
+    for (const rows of [snap.countries, snap.technologies]) {
+      assert.ok(Math.abs(rows.reduce((sum, row) => sum + row[stage + 'Mw'], 0) - snap.totals[stage + 'Mw']) <= rows.length, 'Tables must add up to the total');
+      assert.equal(rows.reduce((sum, row) => sum + row[stage + 'Projects'], 0), snap.totals[stage + 'Projects']);
+    }
+  }
+  assert.ok(read('index.html').includes('<a href="/europe-2027">What Europe is building in 2027</a>'));
+  assert.match(read('sitemap.xml'), new RegExp('/europe-2027</loc>\\s*<lastmod>' + snap.snapshotDateIso));
 });

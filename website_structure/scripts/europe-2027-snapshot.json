@@ -1,20 +1,21 @@
 {
   "snapshotDate": "2 January 2027",
   "snapshotDateIso": "2027-01-02",
-  "appDataDate": "2027-01-01",
+  "appDataDate": "2027-01-02",
   "totals": {
-    "totalMw": 387073,
-    "totalProjects": 8897,
-    "buildingMw": 104473,
-    "buildingProjects": 1261,
-    "consentedMw": 282600,
+    "buildingProjects": 1273,
     "consentedProjects": 7636,
+    "totalProjects": 8909,
+    "buildingMw": 108889,
+    "consentedMw": 282600,
+    "totalMw": 391488,
     "countriesCount": 40
   },
   "countries": [
     {
       "code": "GB",
       "name": "Great Britain",
+      "slug": "great-britain",
       "buildingMw": 34676,
       "buildingProjects": 332,
       "consentedMw": 148004,
@@ -28,12 +29,13 @@
     {
       "code": "DE",
       "name": "Germany",
-      "buildingMw": 3284,
-      "buildingProjects": 16,
+      "slug": "germany",
+      "buildingMw": 7700,
+      "buildingProjects": 28,
       "consentedMw": 52634,
       "consentedProjects": 3131,
-      "totalMw": 55918,
-      "totalProjects": 3147,
+      "totalMw": 60333,
+      "totalProjects": 3159,
       "operatingMw": 193142,
       "topTech": "Onshore wind",
       "topTechMw": 50604
@@ -41,6 +43,7 @@
     {
       "code": "ES",
       "name": "Spain",
+      "slug": "spain",
       "buildingMw": 7963,
       "buildingProjects": 132,
       "consentedMw": 32060,
@@ -54,6 +57,7 @@
     {
       "code": "PL",
       "name": "Poland",
+      "slug": "poland",
       "buildingMw": 11684,
       "buildingProjects": 32,
       "consentedMw": 9136,
@@ -67,22 +71,24 @@
     {
       "code": "FR",
       "name": "France",
+      "slug": "france",
       "buildingMw": 2669,
       "buildingProjects": 96,
-      "consentedMw": 9019,
+      "consentedMw": 9018,
       "consentedProjects": 458,
       "totalMw": 11687,
       "totalProjects": 554,
-      "operatingMw": 152811,
+      "operatingMw": 152812,
       "topTech": "Onshore wind",
       "topTechMw": 8166
     },
     {
       "code": "GR",
       "name": "Greece",
+      "slug": "greece",
       "buildingMw": 7363,
       "buildingProjects": 214,
-      "consentedMw": 3851,
+      "consentedMw": 3850,
       "consentedProjects": 221,
       "totalMw": 11213,
       "totalProjects": 435,
@@ -93,6 +99,7 @@
     {
       "code": "NL",
       "name": "Netherlands",
+      "slug": "netherlands",
       "buildingMw": 4348,
       "buildingProjects": 196,
       "consentedMw": 5718,
@@ -106,24 +113,26 @@
     {
       "code": "SE",
       "name": "Sweden",
+      "slug": "sweden",
       "buildingMw": 1073,
       "buildingProjects": 3,
       "consentedMw": 7242,
       "consentedProjects": 767,
-      "totalMw": 8315,
+      "totalMw": 8314,
       "totalProjects": 770,
       "operatingMw": 44225,
       "topTech": "Onshore wind",
-      "topTechMw": 5067
+      "topTechMw": 5066
     },
     {
       "code": "RO",
       "name": "Romania",
-      "buildingMw": 4493,
+      "slug": "romania",
+      "buildingMw": 4492,
       "buildingProjects": 23,
       "consentedMw": 2158,
       "consentedProjects": 7,
-      "totalMw": 6651,
+      "totalMw": 6650,
       "totalProjects": 30,
       "operatingMw": 19781,
       "topTech": "Gas and oil",
@@ -131,7 +140,8 @@
     },
     {
       "code": "TR",
-      "name": "Turkey",
+      "name": "Türkiye",
+      "slug": "turkiye",
       "buildingMw": 5866,
       "buildingProjects": 8,
       "consentedMw": 122,
@@ -145,6 +155,7 @@
     {
       "code": "IE",
       "name": "Ireland",
+      "slug": "ireland",
       "buildingMw": 1712,
       "buildingProjects": 20,
       "consentedMw": 3712,
@@ -158,6 +169,7 @@
     {
       "code": "HU",
       "name": "Hungary",
+      "slug": "hungary",
       "buildingMw": 4791,
       "buildingProjects": 8,
       "consentedMw": 29,
@@ -171,7 +183,8 @@
     {
       "code": "FI",
       "name": "Finland",
-      "buildingMw": 1547,
+      "slug": "finland",
+      "buildingMw": 1546,
       "buildingProjects": 18,
       "consentedMw": 2855,
       "consentedProjects": 39,
@@ -184,6 +197,7 @@
     {
       "code": "IT",
       "name": "Italy",
+      "slug": "italy",
       "buildingMw": 2783,
       "buildingProjects": 19,
       "consentedMw": 970,
@@ -197,7 +211,8 @@
     {
       "code": "NO",
       "name": "Norway",
-      "buildingMw": 1137,
+      "slug": "norway",
+      "buildingMw": 1136,
       "buildingProjects": 55,
       "consentedMw": 1779,
       "consentedProjects": 78,
@@ -210,6 +225,7 @@
     {
       "code": "DK",
       "name": "Denmark",
+      "slug": "denmark",
       "buildingMw": 1000,
       "buildingProjects": 1,
       "consentedMw": 400,
@@ -223,6 +239,7 @@
     {
       "code": "BE",
       "name": "Belgium",
+      "slug": "belgium",
       "buildingMw": 975,
       "buildingProjects": 6,
       "consentedMw": 99,
@@ -236,6 +253,7 @@
     {
       "code": "LV",
       "name": "Latvia",
+      "slug": "latvia",
       "buildingMw": 495,
       "buildingProjects": 5,
       "consentedMw": 400,
@@ -249,6 +267,7 @@
     {
       "code": "PT",
       "name": "Portugal",
+      "slug": "portugal",
       "buildingMw": 493,
       "buildingProjects": 10,
       "consentedMw": 365,
@@ -262,19 +281,21 @@
     {
       "code": "CZ",
       "name": "Czechia",
+      "slug": "czechia",
       "buildingMw": 525,
       "buildingProjects": 5,
       "consentedMw": 300,
       "consentedProjects": 1,
       "totalMw": 825,
       "totalProjects": 6,
-      "operatingMw": 17921,
+      "operatingMw": 17920,
       "topTech": "Gas and oil",
       "topTechMw": 675
     },
     {
       "code": "RS",
       "name": "Serbia",
+      "slug": "serbia",
       "buildingMw": 525,
       "buildingProjects": 3,
       "consentedMw": 180,
@@ -288,6 +309,7 @@
     {
       "code": "EE",
       "name": "Estonia",
+      "slug": "estonia",
       "buildingMw": 100,
       "buildingProjects": 1,
       "consentedMw": 550,
@@ -301,6 +323,7 @@
     {
       "code": "AT",
       "name": "Austria",
+      "slug": "austria",
       "buildingMw": 614,
       "buildingProjects": 8,
       "consentedMw": 0,
@@ -314,6 +337,7 @@
     {
       "code": "MK",
       "name": "North Macedonia",
+      "slug": "north-macedonia",
       "buildingMw": 592,
       "buildingProjects": 5,
       "consentedMw": 0,
@@ -327,6 +351,7 @@
     {
       "code": "UA",
       "name": "Ukraine",
+      "slug": "ukraine",
       "buildingMw": 573,
       "buildingProjects": 2,
       "consentedMw": 0,
@@ -340,6 +365,7 @@
     {
       "code": "BG",
       "name": "Bulgaria",
+      "slug": "bulgaria",
       "buildingMw": 163,
       "buildingProjects": 2,
       "consentedMw": 400,
@@ -353,6 +379,7 @@
     {
       "code": "BA",
       "name": "Bosnia and Herzegovina",
+      "slug": "bosnia-and-herzegovina",
       "buildingMw": 500,
       "buildingProjects": 5,
       "consentedMw": 0,
@@ -366,6 +393,7 @@
     {
       "code": "SK",
       "name": "Slovakia",
+      "slug": "slovakia",
       "buildingMw": 487,
       "buildingProjects": 3,
       "consentedMw": 0,
@@ -379,6 +407,7 @@
     {
       "code": "ME",
       "name": "Montenegro",
+      "slug": "montenegro",
       "buildingMw": 9,
       "buildingProjects": 1,
       "consentedMw": 428,
@@ -392,6 +421,7 @@
     {
       "code": "CY",
       "name": "Cyprus",
+      "slug": "cyprus",
       "buildingMw": 436,
       "buildingProjects": 3,
       "consentedMw": 0,
@@ -405,6 +435,7 @@
     {
       "code": "AL",
       "name": "Albania",
+      "slug": "albania",
       "buildingMw": 312,
       "buildingProjects": 3,
       "consentedMw": 73,
@@ -418,19 +449,21 @@
     {
       "code": "LT",
       "name": "Lithuania",
+      "slug": "lithuania",
       "buildingMw": 367,
       "buildingProjects": 5,
       "consentedMw": 0,
       "consentedProjects": 0,
       "totalMw": 367,
       "totalProjects": 5,
-      "operatingMw": 5567,
+      "operatingMw": 5566,
       "topTech": "Onshore wind",
       "topTechMw": 185
     },
     {
       "code": "XK",
       "name": "Kosovo",
+      "slug": "kosovo",
       "buildingMw": 335,
       "buildingProjects": 4,
       "consentedMw": 0,
@@ -444,6 +477,7 @@
     {
       "code": "CH",
       "name": "Switzerland",
+      "slug": "switzerland",
       "buildingMw": 213,
       "buildingProjects": 10,
       "consentedMw": 89,
@@ -457,6 +491,7 @@
     {
       "code": "HR",
       "name": "Croatia",
+      "slug": "croatia",
       "buildingMw": 175,
       "buildingProjects": 4,
       "consentedMw": 30,
@@ -470,6 +505,7 @@
     {
       "code": "IS",
       "name": "Iceland",
+      "slug": "iceland",
       "buildingMw": 198,
       "buildingProjects": 3,
       "consentedMw": 0,
@@ -483,6 +519,7 @@
     {
       "code": "LU",
       "name": "Luxembourg",
+      "slug": "luxembourg",
       "buildingMw": 0,
       "buildingProjects": 0,
       "consentedMw": 0,
@@ -496,6 +533,7 @@
     {
       "code": "MD",
       "name": "Moldova",
+      "slug": "moldova",
       "buildingMw": 0,
       "buildingProjects": 0,
       "consentedMw": 0,
@@ -509,19 +547,21 @@
     {
       "code": "MT",
       "name": "Malta",
+      "slug": "malta",
       "buildingMw": 0,
       "buildingProjects": 0,
       "consentedMw": 0,
       "consentedProjects": 0,
       "totalMw": 0,
       "totalProjects": 0,
-      "operatingMw": 567,
+      "operatingMw": 566,
       "topTech": "Not in data",
       "topTechMw": 0
     },
     {
       "code": "SI",
       "name": "Slovenia",
+      "slug": "slovenia",
       "buildingMw": 0,
       "buildingProjects": 0,
       "consentedMw": 0,
@@ -536,12 +576,12 @@
   "technologies": [
     {
       "name": "Solar",
-      "buildingMw": 25564,
-      "buildingProjects": 653,
+      "buildingMw": 25782,
+      "buildingProjects": 655,
       "consentedMw": 77453,
       "consentedProjects": 1920,
-      "totalMw": 103017,
-      "totalProjects": 2573,
+      "totalMw": 103235,
+      "totalProjects": 2575,
       "topCountries": [
         {
           "code": "ES",
@@ -588,17 +628,22 @@
     },
     {
       "name": "Battery storage",
-      "buildingMw": 10902,
-      "buildingProjects": 89,
+      "buildingMw": 13552,
+      "buildingProjects": 94,
       "consentedMw": 76840,
       "consentedProjects": 800,
-      "totalMw": 87742,
-      "totalProjects": 889,
+      "totalMw": 90392,
+      "totalProjects": 894,
       "topCountries": [
         {
           "code": "GB",
           "name": "Great Britain",
           "mw": 86504
+        },
+        {
+          "code": "DE",
+          "name": "Germany",
+          "mw": 2650
         },
         {
           "code": "GR",
@@ -609,12 +654,12 @@
     },
     {
       "name": "Offshore wind",
-      "buildingMw": 19296,
-      "buildingProjects": 18,
+      "buildingMw": 20621,
+      "buildingProjects": 20,
       "consentedMw": 37340,
       "consentedProjects": 43,
-      "totalMw": 56636,
-      "totalProjects": 61,
+      "totalMw": 57961,
+      "totalProjects": 63,
       "topCountries": [
         {
           "code": "GB",
@@ -635,12 +680,12 @@
     },
     {
       "name": "Gas and oil",
-      "buildingMw": 16378,
-      "buildingProjects": 43,
+      "buildingMw": 16601,
+      "buildingProjects": 46,
       "consentedMw": 464,
       "consentedProjects": 49,
-      "totalMw": 16842,
-      "totalProjects": 92,
+      "totalMw": 17065,
+      "totalProjects": 95,
       "topCountries": [
         {
           "code": "PL",
@@ -653,9 +698,9 @@
           "mw": 2690
         },
         {
-          "code": "IT",
-          "name": "Italy",
-          "mw": 1858
+          "code": "DE",
+          "name": "Germany",
+          "mw": 1908
         }
       ]
     },
@@ -675,7 +720,7 @@
         },
         {
           "code": "TR",
-          "name": "Turkey",
+          "name": "Türkiye",
           "mw": 4800
         },
         {
@@ -713,7 +758,7 @@
     },
     {
       "name": "Hydrogen",
-      "buildingMw": 63,
+      "buildingMw": 62,
       "buildingProjects": 3,
       "consentedMw": 3513,
       "consentedProjects": 20,
@@ -743,7 +788,7 @@
         },
         {
           "code": "TR",
-          "name": "Turkey",
+          "name": "Türkiye",
           "mw": 496
         },
         {
@@ -781,7 +826,7 @@
     },
     {
       "name": "Bioenergy",
-      "buildingMw": 541,
+      "buildingMw": 540,
       "buildingProjects": 18,
       "consentedMw": 642,
       "consentedProjects": 230,
@@ -837,8 +882,8 @@
         },
         {
           "code": "TR",
-          "name": "Turkey",
-          "mw": 25
+          "name": "Türkiye",
+          "mw": 24
         },
         {
           "code": "HR",
@@ -888,10 +933,10 @@
   "topOwners": [
     {
       "name": "RWE",
-      "buildingMw": 3819,
+      "buildingMw": 4564,
       "consentedMw": 11919,
-      "totalMw": 15738,
-      "projects": 109,
+      "totalMw": 16483,
+      "projects": 111,
       "countries": [
         "DE",
         "DK",
@@ -905,10 +950,11 @@
     {
       "name": "SSE",
       "buildingMw": 3177,
-      "consentedMw": 8855,
-      "totalMw": 12032,
-      "projects": 20,
+      "consentedMw": 8880,
+      "totalMw": 12056,
+      "projects": 21,
       "countries": [
+        "FR",
         "GB",
         "NL"
       ]
@@ -942,9 +988,9 @@
     {
       "name": "EDF",
       "buildingMw": 4594,
-      "consentedMw": 3786,
-      "totalMw": 8380,
-      "projects": 69,
+      "consentedMw": 3870,
+      "totalMw": 8464,
+      "projects": 73,
       "countries": [
         "BE",
         "DE",
@@ -1024,9 +1070,9 @@
     },
     {
       "name": "Vattenfall",
-      "buildingMw": 297,
+      "buildingMw": 617,
       "consentedMw": 3204,
-      "totalMw": 3501,
+      "totalMw": 3821,
       "projects": 118,
       "countries": [
         "DE",
@@ -1058,9 +1104,9 @@
     {
       "name": "EnBW",
       "buildingMw": 2431,
-      "consentedMw": 645,
-      "totalMw": 3076,
-      "projects": 44,
+      "consentedMw": 735,
+      "totalMw": 3166,
+      "projects": 50,
       "countries": [
         "DE",
         "FR"
@@ -1071,12 +1117,13 @@
     {
       "name": "Akkuyu nuclear power plant",
       "countryCode": "TR",
-      "country": "Turkey",
+      "country": "Türkiye",
       "technology": "Nuclear",
       "capacityMw": 4800,
       "owner": "Akkuyu Nuclear Joint Stock Company",
       "status": "Under construction",
-      "expectedOpening": "2027"
+      "expectedOpening": "2027",
+      "url": "https://www.gem.wiki/Akkuyu_nuclear_power_plant"
     },
     {
       "name": "Berwick Bank Offshore Wind Farm",
@@ -1084,9 +1131,10 @@
       "country": "Great Britain",
       "technology": "Offshore wind",
       "capacityMw": 4100,
-      "owner": "Scottish Southern Energy Renewables",
+      "owner": "SSE",
       "status": "Consented",
-      "expectedOpening": "2031-03-31"
+      "expectedOpening": "2031",
+      "url": ""
     },
     {
       "name": "Hinkley Point C",
@@ -1094,9 +1142,10 @@
       "country": "Great Britain",
       "technology": "Nuclear",
       "capacityMw": 3200,
-      "owner": "EDF Energy",
+      "owner": "EDF",
       "status": "Under construction",
-      "expectedOpening": "Not in data"
+      "expectedOpening": "2030",
+      "url": "https://www.gov.uk/government/publications/clean-power-2030-action-plan/clean-power-2030-action-plan-a-new-era-of-clean-electricity-main-report"
     },
     {
       "name": "Sizewell C",
@@ -1104,9 +1153,10 @@
       "country": "Great Britain",
       "technology": "Nuclear",
       "capacityMw": 3200,
-      "owner": "Sizewell C Ltd",
+      "owner": "Sizewell C",
       "status": "Under construction",
-      "expectedOpening": "Not in data"
+      "expectedOpening": "Not in data",
+      "url": "https://www.gov.uk/government/collections/sizewell-c"
     },
     {
       "name": "The Kintore Hydrogen Project, Kintore - Hydrogen Plant",
@@ -1114,9 +1164,10 @@
       "country": "Great Britain",
       "technology": "Hydrogen",
       "capacityMw": 3000,
-      "owner": "Statera Energy",
+      "owner": "Statera",
       "status": "Consented",
-      "expectedOpening": "Not in data"
+      "expectedOpening": "Not in data",
+      "url": ""
     },
     {
       "name": "Hornsea 3",
@@ -1124,9 +1175,10 @@
       "country": "Great Britain",
       "technology": "Offshore wind",
       "capacityMw": 2955,
-      "owner": "Orsted (formerly Dong Energy)",
+      "owner": "Ørsted",
       "status": "Under construction",
-      "expectedOpening": "2028-12-31"
+      "expectedOpening": "2028",
+      "url": ""
     },
     {
       "name": "Paks nuclear power plant",
@@ -1136,7 +1188,8 @@
       "capacityMw": 2530,
       "owner": "MVM",
       "status": "Under construction",
-      "expectedOpening": "2032"
+      "expectedOpening": "2032",
+      "url": "https://www.gem.wiki/Paks_nuclear_power_plant"
     },
     {
       "name": "Dogger Bank A & B (was Creyke Beck A & B)",
@@ -1144,9 +1197,10 @@
       "country": "Great Britain",
       "technology": "Offshore wind",
       "capacityMw": 2400,
-      "owner": "SSE/Equinor (formerly Statoil, formerly Forewind)",
+      "owner": "SSE",
       "status": "Under construction",
-      "expectedOpening": "Not in data"
+      "expectedOpening": "Not in data",
+      "url": ""
     },
     {
       "name": "Hornsea 4",
@@ -1154,19 +1208,10 @@
       "country": "Great Britain",
       "technology": "Offshore wind",
       "capacityMw": 2400,
-      "owner": "Orsted (formerly Dong Energy)",
+      "owner": "Ørsted",
       "status": "Consented",
-      "expectedOpening": "2029-10-31"
-    },
-    {
-      "name": "West of Orkney Wind Farm",
-      "countryCode": "GB",
-      "country": "Great Britain",
-      "technology": "Offshore wind",
-      "capacityMw": 2000,
-      "owner": "Total Energies & RIDG",
-      "status": "Consented",
-      "expectedOpening": "Not in data"
+      "expectedOpening": "Not in data",
+      "url": ""
     },
     {
       "name": "IJmuiden Ver Alpha Offshore wind farm",
@@ -1174,9 +1219,10 @@
       "country": "Netherlands",
       "technology": "Offshore wind",
       "capacityMw": 2000,
-      "owner": "ABP International + SSE",
+      "owner": "ABP + SSE",
       "status": "Consented",
-      "expectedOpening": "2029"
+      "expectedOpening": "2029",
+      "url": "https://www.gem.wiki/IJmuiden_Ver_Alpha_Offshore_wind_farm"
     },
     {
       "name": "IJmuiden Ver Beta Offshore wind farm",
@@ -1184,9 +1230,21 @@
       "country": "Netherlands",
       "technology": "Offshore wind",
       "capacityMw": 2000,
-      "owner": "Copenhagen Infrastructure Partners P/S + Vattenfall",
+      "owner": "Copenhagen Infrastructure Partners + Vattenfall",
       "status": "Consented",
-      "expectedOpening": "2028"
+      "expectedOpening": "2028",
+      "url": "https://www.gem.wiki/IJmuiden_Ver_Beta_Offshore_wind_farm"
+    },
+    {
+      "name": "West of Orkney Wind Farm",
+      "countryCode": "GB",
+      "country": "Great Britain",
+      "technology": "Offshore wind",
+      "capacityMw": 2000,
+      "owner": "TotalEnergies",
+      "status": "Consented",
+      "expectedOpening": "Not in data",
+      "url": ""
     },
     {
       "name": "Moy Lodge, Tulloch - Earba Pumped Storage Hydro",
@@ -1194,19 +1252,32 @@
       "country": "Great Britain",
       "technology": "Long-duration storage",
       "capacityMw": 1800,
-      "owner": "Gilkes Energy Ltd",
+      "owner": "Gilkes Energy",
       "status": "Consented",
-      "expectedOpening": "Not in data"
+      "expectedOpening": "2033",
+      "url": ""
     },
     {
-      "name": "Mintia-Deva power station CC, timepoint 1",
+      "name": "Mintia-Deva power station CC",
       "countryCode": "RO",
       "country": "Romania",
       "technology": "Gas and oil",
       "capacityMw": 1700,
       "owner": "Mass Group Holding",
       "status": "Under construction",
-      "expectedOpening": "2027"
+      "expectedOpening": "2027",
+      "url": "https://www.gem.wiki/Mintia-Deva_power_station"
+    },
+    {
+      "name": "Baltica II Offshore wind farm",
+      "countryCode": "PL",
+      "country": "Poland",
+      "technology": "Offshore wind",
+      "capacityMw": 1500,
+      "owner": "PGE + Ørsted",
+      "status": "Under construction",
+      "expectedOpening": "2027",
+      "url": "https://orsted.com/media/news/2026/05/orsted-and-pge-kick-off-offshore-installation-of-b-14922371"
     },
     {
       "name": "Coire Glas",
@@ -1214,9 +1285,21 @@
       "country": "Great Britain",
       "technology": "Long-duration storage",
       "capacityMw": 1500,
-      "owner": "SSE Renewables",
+      "owner": "SSE",
       "status": "Consented",
-      "expectedOpening": "2029-10-31"
+      "expectedOpening": "2033",
+      "url": ""
+    },
+    {
+      "name": "Dogger Bank South East",
+      "countryCode": "GB",
+      "country": "Great Britain",
+      "technology": "Offshore wind",
+      "capacityMw": 1500,
+      "owner": "RWE",
+      "status": "Consented",
+      "expectedOpening": "Not in data",
+      "url": ""
     },
     {
       "name": "Dogger Bank South West",
@@ -1224,9 +1307,10 @@
       "country": "Great Britain",
       "technology": "Offshore wind",
       "capacityMw": 1500,
-      "owner": "RWE Renewables UK Limited & Masdar",
+      "owner": "RWE",
       "status": "Consented",
-      "expectedOpening": "2031-11-30"
+      "expectedOpening": "Not in data",
+      "url": ""
     },
     {
       "name": "Mona Offshore Wind Farm",
@@ -1234,9 +1318,10 @@
       "country": "Great Britain",
       "technology": "Offshore wind",
       "capacityMw": 1500,
-      "owner": "BP Oil UK Limited & ENBW UK Limited",
+      "owner": "JERA Nex bp",
       "status": "Consented",
-      "expectedOpening": "2029-10-31"
+      "expectedOpening": "Not in data",
+      "url": "https://www.jnbp.com/project/mona/"
     },
     {
       "name": "Morgan Offshore Wind Farm",
@@ -1244,121 +1329,45 @@
       "country": "Great Britain",
       "technology": "Offshore wind",
       "capacityMw": 1500,
-      "owner": "Unknown",
+      "owner": "Ørsted",
       "status": "Consented",
-      "expectedOpening": "2029-11-30"
-    },
-    {
-      "name": "Outer Dowsing Offshore Wind Farm",
-      "countryCode": "GB",
-      "country": "Great Britain",
-      "technology": "Offshore wind",
-      "capacityMw": 1500,
-      "owner": "Green Investment Group & Total Energies",
-      "status": "Consented",
-      "expectedOpening": "Not in data"
-    },
-    {
-      "name": "Baltica II Offshore wind farm",
-      "countryCode": "PL",
-      "country": "Poland",
-      "technology": "Offshore wind",
-      "capacityMw": 1500,
-      "owner": "PGE + Ørsted",
-      "status": "Under construction",
-      "expectedOpening": "2027"
+      "expectedOpening": "Not in data",
+      "url": "https://www.energyglobal.com/wind/18122026/rsted-wins-auction-for-morgan-offshore-wind-agreement-for-lease/"
     }
   ],
   "largestByCountry": {
-    "TR": {
-      "name": "Akkuyu nuclear power plant",
-      "countryCode": "TR",
-      "country": "Turkey",
-      "technology": "Nuclear",
-      "capacityMw": 4800,
-      "owner": "Akkuyu Nuclear Joint Stock Company",
+    "AL": {
+      "name": "Lezhë wind farm BPGE1",
+      "countryCode": "AL",
+      "country": "Albania",
+      "technology": "Onshore wind",
+      "capacityMw": 150,
+      "owner": "Biopower Green Energy + Marseglia Group",
       "status": "Under construction",
-      "expectedOpening": "2027"
+      "expectedOpening": "Not in data",
+      "url": "https://www.gem.wiki/Lezhë_wind_farm"
     },
-    "GB": {
-      "name": "Berwick Bank Offshore Wind Farm",
-      "countryCode": "GB",
-      "country": "Great Britain",
-      "technology": "Offshore wind",
-      "capacityMw": 4100,
-      "owner": "Scottish Southern Energy Renewables",
-      "status": "Consented",
-      "expectedOpening": "2031-03-31"
-    },
-    "HU": {
-      "name": "Paks nuclear power plant",
-      "countryCode": "HU",
-      "country": "Hungary",
-      "technology": "Nuclear",
-      "capacityMw": 2530,
-      "owner": "MVM",
+    "AT": {
+      "name": "Kühtai 2 hydroelectric plant",
+      "countryCode": "AT",
+      "country": "Austria",
+      "technology": "Long-duration storage",
+      "capacityMw": 190,
+      "owner": "Tiroler Wasserkraft",
       "status": "Under construction",
-      "expectedOpening": "2032"
+      "expectedOpening": "2027",
+      "url": "https://www.gem.wiki/Kühtai_2_hydroelectric_plant"
     },
-    "NL": {
-      "name": "IJmuiden Ver Alpha Offshore wind farm",
-      "countryCode": "NL",
-      "country": "Netherlands",
-      "technology": "Offshore wind",
-      "capacityMw": 2000,
-      "owner": "ABP International + SSE",
-      "status": "Consented",
-      "expectedOpening": "2029"
-    },
-    "RO": {
-      "name": "Mintia-Deva power station CC, timepoint 1",
-      "countryCode": "RO",
-      "country": "Romania",
-      "technology": "Gas and oil",
-      "capacityMw": 1700,
-      "owner": "Mass Group Holding",
+    "BA": {
+      "name": "Dabar hydroelectric plant",
+      "countryCode": "BA",
+      "country": "Bosnia and Herzegovina",
+      "technology": "Hydro",
+      "capacityMw": 159,
+      "owner": "Elektroprivreda Republike Srpske + Pension Reserve Fund of the Republic of Srpska + Kristal Invest + Republic of Srpska Restitution Fund",
       "status": "Under construction",
-      "expectedOpening": "2027"
-    },
-    "PL": {
-      "name": "Baltica II Offshore wind farm",
-      "countryCode": "PL",
-      "country": "Poland",
-      "technology": "Offshore wind",
-      "capacityMw": 1500,
-      "owner": "PGE + Ørsted",
-      "status": "Under construction",
-      "expectedOpening": "2027"
-    },
-    "SE": {
-      "name": "Poseidon Nord",
-      "countryCode": "SE",
-      "country": "Sweden",
-      "technology": "Offshore wind",
-      "capacityMw": 1400,
-      "owner": "KonTiki Vind",
-      "status": "Consented",
-      "expectedOpening": "Not in data"
-    },
-    "DK": {
-      "name": "Thor Offshore wind farm",
-      "countryCode": "DK",
-      "country": "Denmark",
-      "technology": "Offshore wind",
-      "capacityMw": 1000,
-      "owner": "RWE",
-      "status": "Under construction",
-      "expectedOpening": "2027"
-    },
-    "IT": {
-      "name": "Ostiglia power station OS5, timepoint 1",
-      "countryCode": "IT",
-      "country": "Italy",
-      "technology": "Gas and oil",
-      "capacityMw": 890,
-      "owner": "EPH",
-      "status": "Under construction",
-      "expectedOpening": "Not in data"
+      "expectedOpening": "2027",
+      "url": "https://www.gem.wiki/Dabar_hydroelectric_plant"
     },
     "BE": {
       "name": "Seraing power station CC2",
@@ -1368,17 +1377,250 @@
       "capacityMw": 870,
       "owner": "EDF",
       "status": "Under construction",
-      "expectedOpening": "Not in data"
+      "expectedOpening": "Not in data",
+      "url": "https://www.gem.wiki/Seraing_power_station"
+    },
+    "BG": {
+      "name": "Gabare solar farm",
+      "countryCode": "BG",
+      "country": "Bulgaria",
+      "technology": "Solar",
+      "capacityMw": 400,
+      "owner": "OMV Petrom",
+      "status": "Consented",
+      "expectedOpening": "2027",
+      "url": "https://www.gem.wiki/Gabare_solar_farm"
+    },
+    "CH": {
+      "name": "Ritom Nuova hydroelectric plant",
+      "countryCode": "CH",
+      "country": "Switzerland",
+      "technology": "Long-duration storage",
+      "capacityMw": 120,
+      "owner": "Swiss Federal Railways + Canton of Ticino",
+      "status": "Under construction",
+      "expectedOpening": "2027",
+      "url": "https://www.gem.wiki/Ritom_Nuova_hydroelectric_plant"
+    },
+    "CY": {
+      "name": "Mari power station 1-1",
+      "countryCode": "CY",
+      "country": "Cyprus",
+      "technology": "Gas and oil",
+      "capacityMw": 260,
+      "owner": "Powerenergy Cyprus",
+      "status": "Under construction",
+      "expectedOpening": "Not in data",
+      "url": "https://www.gem.wiki/Mari_power_station"
+    },
+    "CZ": {
+      "name": "Chomutově power station 1-1",
+      "countryCode": "CZ",
+      "country": "Czechia",
+      "technology": "Gas and oil",
+      "capacityMw": 300,
+      "owner": "UCED Group",
+      "status": "Consented",
+      "expectedOpening": "2027",
+      "url": "https://www.gem.wiki/Chomutově_power_station"
+    },
+    "DE": {
+      "name": "Klostermansfeld battery",
+      "countryCode": "DE",
+      "country": "Germany",
+      "technology": "Battery storage",
+      "capacityMw": 1000,
+      "owner": "BW ESS",
+      "status": "Under construction",
+      "expectedOpening": "2028",
+      "url": "https://www.pv-magazine.de/2026/07/01/bw-ess-legt-den-grundstein-fuer-57-gigawattstunden-batteriespeicher-in-deutschland/"
+    },
+    "DK": {
+      "name": "Thor Offshore wind farm",
+      "countryCode": "DK",
+      "country": "Denmark",
+      "technology": "Offshore wind",
+      "capacityMw": 1000,
+      "owner": "RWE + Norges Bank Investment Management",
+      "status": "Under construction",
+      "expectedOpening": "2027",
+      "url": "https://www.gem.wiki/Thor_Offshore_wind_farm"
+    },
+    "EE": {
+      "name": "Zero Terrain hydroelectric plant",
+      "countryCode": "EE",
+      "country": "Estonia",
+      "technology": "Long-duration storage",
+      "capacityMw": 550,
+      "owner": "Alexela Group + Sunly Innovation",
+      "status": "Consented",
+      "expectedOpening": "2029",
+      "url": "https://www.gem.wiki/Zero_Terrain_hydroelectric_plant"
+    },
+    "ES": {
+      "name": "Navabuena solar farm",
+      "countryCode": "ES",
+      "country": "Spain",
+      "technology": "Solar",
+      "capacityMw": 425,
+      "owner": "Navabuena Solar",
+      "status": "Consented",
+      "expectedOpening": "Not in data",
+      "url": "https://www.gem.wiki/Navabuena_solar_farm"
+    },
+    "FI": {
+      "name": "Rajamäenkylä wind farm",
+      "countryCode": "FI",
+      "country": "Finland",
+      "technology": "Onshore wind",
+      "capacityMw": 430,
+      "owner": "OX2",
+      "status": "Under construction",
+      "expectedOpening": "2028",
+      "url": "https://www.gem.wiki/Rajamäenkylä_wind_farm"
+    },
+    "FR": {
+      "name": "Dunkirk wind farm",
+      "countryCode": "FR",
+      "country": "France",
+      "technology": "Offshore wind",
+      "capacityMw": 600,
+      "owner": "EDF + Enbridge",
+      "status": "Consented",
+      "expectedOpening": "2028",
+      "url": "https://www.gem.wiki/Dunkirk_wind_farm"
+    },
+    "GB": {
+      "name": "Berwick Bank Offshore Wind Farm",
+      "countryCode": "GB",
+      "country": "Great Britain",
+      "technology": "Offshore wind",
+      "capacityMw": 4100,
+      "owner": "SSE",
+      "status": "Consented",
+      "expectedOpening": "2031",
+      "url": ""
     },
     "GR": {
-      "name": "Alexandroupolis Industrial Area power station CC1, timepoint 1",
+      "name": "Alexandroupolis Industrial Area power station CC1",
       "countryCode": "GR",
       "country": "Greece",
       "technology": "Gas and oil",
       "capacityMw": 840,
       "owner": "Alexandroupolis Electricity Production",
       "status": "Under construction",
-      "expectedOpening": "Not in data"
+      "expectedOpening": "Not in data",
+      "url": "https://www.gem.wiki/Alexandroupolis_Industrial_Area_power_station"
+    },
+    "HR": {
+      "name": "Korlat solar farm",
+      "countryCode": "HR",
+      "country": "Croatia",
+      "technology": "Solar",
+      "capacityMw": 99,
+      "owner": "HEP",
+      "status": "Under construction",
+      "expectedOpening": "Not in data",
+      "url": "https://www.gem.wiki/Korlat_solar_farm"
+    },
+    "HU": {
+      "name": "Paks nuclear power plant",
+      "countryCode": "HU",
+      "country": "Hungary",
+      "technology": "Nuclear",
+      "capacityMw": 2530,
+      "owner": "MVM",
+      "status": "Under construction",
+      "expectedOpening": "2032",
+      "url": "https://www.gem.wiki/Paks_nuclear_power_plant"
+    },
+    "IE": {
+      "name": "Echelon DUB20 power station",
+      "countryCode": "IE",
+      "country": "Ireland",
+      "technology": "Gas and oil",
+      "capacityMw": 249,
+      "owner": "Echelon Data Centres",
+      "status": "Under construction",
+      "expectedOpening": "2027",
+      "url": "https://www.gem.wiki/Arklow_power_station"
+    },
+    "IS": {
+      "name": "Hvammur hydroelectric plant",
+      "countryCode": "IS",
+      "country": "Iceland",
+      "technology": "Hydro",
+      "capacityMw": 93,
+      "owner": "Landsvirkjun",
+      "status": "Under construction",
+      "expectedOpening": "Not in data",
+      "url": "https://www.gem.wiki/Hvammur_hydroelectric_plant"
+    },
+    "IT": {
+      "name": "Ostiglia power station OS5",
+      "countryCode": "IT",
+      "country": "Italy",
+      "technology": "Gas and oil",
+      "capacityMw": 890,
+      "owner": "EPH",
+      "status": "Under construction",
+      "expectedOpening": "Not in data",
+      "url": "https://www.gem.wiki/Ostiglia_power_station"
+    },
+    "LT": {
+      "name": "Izabelinė solar farm",
+      "countryCode": "LT",
+      "country": "Lithuania",
+      "technology": "Solar",
+      "capacityMw": 91,
+      "owner": "Green Genius",
+      "status": "Under construction",
+      "expectedOpening": "2027",
+      "url": "https://www.gem.wiki/Izabelinė_solar_farm"
+    },
+    "LV": {
+      "name": "Lazas solar farm",
+      "countryCode": "LV",
+      "country": "Latvia",
+      "technology": "Solar",
+      "capacityMw": 400,
+      "owner": "Sunotec Group",
+      "status": "Consented",
+      "expectedOpening": "2027",
+      "url": "https://www.gem.wiki/Lazas_solar_farm"
+    },
+    "ME": {
+      "name": "Dubrovsko solar farm",
+      "countryCode": "ME",
+      "country": "Montenegro",
+      "technology": "Solar",
+      "capacityMw": 220,
+      "owner": "Sunrise Europe",
+      "status": "Consented",
+      "expectedOpening": "Not in data",
+      "url": "https://www.gem.wiki/Šavnik_solar_farm"
+    },
+    "MK": {
+      "name": "Štip wind farm",
+      "countryCode": "MK",
+      "country": "North Macedonia",
+      "technology": "Onshore wind",
+      "capacityMw": 400,
+      "owner": "Alcazar Energy",
+      "status": "Under construction",
+      "expectedOpening": "Not in data",
+      "url": "https://www.gem.wiki/Štip_wind_farm"
+    },
+    "NL": {
+      "name": "IJmuiden Ver Alpha Offshore wind farm",
+      "countryCode": "NL",
+      "country": "Netherlands",
+      "technology": "Offshore wind",
+      "capacityMw": 2000,
+      "owner": "ABP + SSE",
+      "status": "Consented",
+      "expectedOpening": "2029",
+      "url": "https://www.gem.wiki/IJmuiden_Ver_Alpha_Offshore_wind_farm"
     },
     "NO": {
       "name": "Davvi vindkraftverk",
@@ -1388,7 +1630,107 @@
       "capacityMw": 800,
       "owner": "Grenselandet",
       "status": "Consented",
-      "expectedOpening": "Not in data"
+      "expectedOpening": "Not in data",
+      "url": "https://www.nve.no/konsesjon/konsesjonssaker/konsesjonssak?type=A-6&id=4606"
+    },
+    "PL": {
+      "name": "Baltica II Offshore wind farm",
+      "countryCode": "PL",
+      "country": "Poland",
+      "technology": "Offshore wind",
+      "capacityMw": 1500,
+      "owner": "PGE + Ørsted",
+      "status": "Under construction",
+      "expectedOpening": "2027",
+      "url": "https://orsted.com/media/news/2026/05/orsted-and-pge-kick-off-offshore-installation-of-b-14922371"
+    },
+    "PT": {
+      "name": "Cibele solar farm",
+      "countryCode": "PT",
+      "country": "Portugal",
+      "technology": "Solar",
+      "capacityMw": 130,
+      "owner": "Exus Renewables",
+      "status": "Consented",
+      "expectedOpening": "Not in data",
+      "url": "https://www.gem.wiki/Cibele_solar_farm"
+    },
+    "RO": {
+      "name": "Mintia-Deva power station CC",
+      "countryCode": "RO",
+      "country": "Romania",
+      "technology": "Gas and oil",
+      "capacityMw": 1700,
+      "owner": "Mass Group Holding",
+      "status": "Under construction",
+      "expectedOpening": "2027",
+      "url": "https://www.gem.wiki/Mintia-Deva_power_station"
+    },
+    "RS": {
+      "name": "Vetrozelena wind farm",
+      "countryCode": "RS",
+      "country": "Serbia",
+      "technology": "Onshore wind",
+      "capacityMw": 291,
+      "owner": "CWP Global + Power Construction Corporation of China",
+      "status": "Under construction",
+      "expectedOpening": "Not in data",
+      "url": "https://www.gem.wiki/Vetrozelena_wind_farm"
+    },
+    "SE": {
+      "name": "Poseidon Nord",
+      "countryCode": "SE",
+      "country": "Sweden",
+      "technology": "Offshore wind",
+      "capacityMw": 1400,
+      "owner": "KonTiki Vind",
+      "status": "Consented",
+      "expectedOpening": "Not in data",
+      "url": "https://www.energimyndigheten.se/energisystem-och-analys/el--och-varmeproduktion/vindkraft/vindbrukskollen/"
+    },
+    "SK": {
+      "name": "Mochovce nuclear power plant 4",
+      "countryCode": "SK",
+      "country": "Slovakia",
+      "technology": "Nuclear",
+      "capacityMw": 471,
+      "owner": "Slovenské Elektrárne",
+      "status": "Under construction",
+      "expectedOpening": "Not in data",
+      "url": "https://www.gem.wiki/Mochovce_nuclear_power_plant"
+    },
+    "TR": {
+      "name": "Akkuyu nuclear power plant",
+      "countryCode": "TR",
+      "country": "Türkiye",
+      "technology": "Nuclear",
+      "capacityMw": 4800,
+      "owner": "Akkuyu Nuclear Joint Stock Company",
+      "status": "Under construction",
+      "expectedOpening": "2027",
+      "url": "https://www.gem.wiki/Akkuyu_nuclear_power_plant"
+    },
+    "UA": {
+      "name": "Tyligulska wind farm 2",
+      "countryCode": "UA",
+      "country": "Ukraine",
+      "technology": "Onshore wind",
+      "capacityMw": 384,
+      "owner": "DTEK Renewables",
+      "status": "Under construction",
+      "expectedOpening": "Not in data",
+      "url": "https://www.gem.wiki/Tyligulska_wind_farm"
+    },
+    "XK": {
+      "name": "Gjakova solar farm",
+      "countryCode": "XK",
+      "country": "Kosovo",
+      "technology": "Solar",
+      "capacityMw": 150,
+      "owner": "Solar Energy Group Europe",
+      "status": "Under construction",
+      "expectedOpening": "Not in data",
+      "url": "https://www.gem.wiki/Gjakova_solar_farm"
     }
   },
   "gaps": {
@@ -1422,21 +1764,57 @@
       "Croatia"
     ]
   },
+  "mapViews": {
+    "gb": [
+      -2.8,
+      54.8,
+      5.2
+    ],
+    "de": [
+      10.4,
+      51.2,
+      5.6
+    ],
+    "es": [
+      -3.7,
+      40.0,
+      5.5
+    ],
+    "pl": [
+      19.3,
+      52.4,
+      5.5
+    ],
+    "fr": [
+      2.4,
+      46.6,
+      5.3
+    ],
+    "gr": [
+      24.0,
+      38.4,
+      6.0
+    ],
+    "nl": [
+      5.3,
+      52.4,
+      6.6
+    ],
+    "se": [
+      16.5,
+      62.5,
+      4.3
+    ]
+  },
   "deepLinks": {
-    "europe-pipeline-2027": "https://app.connecting-energy.com/m/AQAM-FAATpUwDtgAAAAAAAB4nFVQQWrDQAz8yqJTA-4HfEww6aFtDm1OIQeRldeCrQRamWBC_t5dl0BzGkbSMDO6wcjZyQr0NyiOiaA_wXbmHFkSdLBTKSROEc4dOF2mdY9eNUsortYkHXxpRqt4kDKpUbiyxEbH8Ym_q6TXOBs6q_yTD0KWljCa_oQrFm-ztyWaVvxAY2mDLSutd49lImkJd_vv8JKwbJrhE_GJLFSy9sBc4XO-ZPpLyjmgxBCZCuXHNZzvHWRc1o-cIA_zvprU6miE0MNwhPsvDpNkIg",
-    "country-gb": "https://app.connecting-energy.com/m/Af_7ukAAU55AFFAAAAAAAAB4nFVQy2oDMQz8FaNTC9sfyDGhtIe-oL2FHESs9aooEshawhL677W3BJrTMDMaNNIFRpYgr7C5QA0sBJs9bGeWzFpggJ1pJQ3KcBgg6DitPkbLLKmGeY8M8GmC3vBd62RO6cyaOx3HG_5iWh7y7Bhs-i_-qORlSaPbKZ2xRteel-zW8BWdtQtbNlrnrmYh7Q13T1_prmC97wtvSEzkqZH1DpQGb_NR6K8pS0LNKTNVkus0HH4GEFzWj-xBPty-m_YLD41gyA",
-    "country-de": "https://app.connecting-energy.com/m/AQAP3oAATiAAFeAAAAAAAAB4nFWQy2oDMQxFf8Vo1cL0B2aZdEgXfSzarkIWYqzxGFwZZJlgQv698pRAs7oc6V70uMASk5IUGC9QFAPBeIRdjclHDjDAPnMhVvJwGkBpXrc-qmWaK5qlRwb4zAnF9IPLmoXcObLvuCx3_Jo5PPkqqDHzv_jEJKG5RfKPO2PRXntpXrLpG0rkXtjFTJvv1gzEfcP94cs9BCyPfeAd6EriDLY7MJm81znR36YxOWTvfKRC6eaG03WAhG37yBHSVA82xE5HIYQRpm9zzrmySjN8Nr7-AnoPaQI",
-    "country-es": "https://app.connecting-energy.com/m/Af_6WrAAPVcgFXwAAAAAAAB4nFWQy2oDMQxFf8Vo1cL0B2aZMKSLviDNKmQhxhqPwZFA1hBMyL_HnhJoVpcj3YseV5hiMtIM_RWyYSDoj7BZYvKRA3SwFc7ERh5OHRiN89pHq5nisom2SAd7SahVvznPouQukX3DaXriD-Hw5hdFi8L_4gOThuImlbO7YLZWey9epeonauRW2ESh1fdoBuK24Xb3614C5tc28AlsJnUV1jswVflaxkR_m8bkkL3zkTKlhxtOtw4SlvUjR0jDsqtD6umohNDDcKjOURY2LQ33P3C7A3o9aQw",
-    "country-pl": "https://app.connecting-energy.com/m/AQAdJPAAT3-QFkQAAAAAAAB4nFWQTWoDMQyFr2K0amB6gVkmDOkibQptViELMdZ4DK4EskwYQu5ee0qgWT0-6T30c4MpJiPN0N8gGwaC_gzbEpOPHKCDnXAmNvJw6cBonNc-Ws0sLptoi3TwJQm16pHzLEruGtk3nKYnPgiHV18ULQr_iw9MGhY3qfy4K2ZrtbfFq1R9R43cCtsotPoezUDcNtztv91LwLxpA5_AZlJXYb0DU5WPMib62zQmh-ydj5QpPdxwuXeQcFk_coY0lH0dUk9HJYQehlN1jlLYdKn4eTzA_Rd6WGkP",
-    "country-fr": "https://app.connecting-energy.com/m/AQADW2AARxsgFRgAAAAAAAB4nFVQQWoDMQz8itGphe0H9taEpD00LbS9hRxErPUaHAkkLWEJ-XvtDYHmNMxIg2Z0gSEXJzXoL2COiaDfw2rKJWZO0MFa2IidIhw6cDqOyxy9euZgLtosHfxIQa34xTaKUjhnjo0OwwP_EE4vcVL0LPzPvmHSNIdB5RTOaN609zmqVNyhZm7CKgste_dhIm4J12-_4SmhPbeDD8RH0lDJ0gNLhc_pWOiWNJeAHEPMZFTu23C4dlBwXj6yh7LVVzNya-1RCaGH7Tdc_wBFeGV3",
-    "country-gr": "https://app.connecting-energy.com/m/AQAjGGAAOuYgF3AAAAAAAAB4nFWQy2rEMAxFf8Vo1UL6A1lOCOmiD-hjNcxCxIpjcCWQFQYzzL_XThnorC5Huhc9LrDEZKQZ-gtkw0DQH-GwxeQjB-hgEM7ERh5OHRjN695Hq5nisom2SAefklCrvnNeRcmdI_uGy3LHL8LhyW-KFoX_xUcmDcUtKj_ujNla7bl4laqvqJFb4RCFdt-tGYjbhsP05R4C5sc28A5sJXUV9jswVXnb5kR_m8bkkL3zkTKlmxtO1w4Slv0jR0jjNtUh9XRUQuhh_K7OWTY2LRWnjwGuv3ocaQA",
-    "country-nl": "https://app.connecting-energy.com/m/AQAIFlAAT6agGpAAAAAAAAB4nFWQTWoDMQyFr2K0amB6gVkmHdJFmi7arEIWYqzxGFwJZA3BhNy99pRAs3p80nvo5wZTTEaaob9BNgwE_Rm2S0w-coAOdsKZ2MjDpQOjcV77aDVTXDbRFungSxJq1U_Osyi5a2TfcJqe-CAcXv2iaFH4X3xg0lDcpPLjrpit1d6LV6n6gRq5FbZRaPU9moG4bbjbf7uXgHnTBj6BzaSuwnoHpirHZUz0t2lMDtk7HylTerjhcu8gYVk_coY0LPs6pJ6OSgg9DKfqHGVh01LxeHiD-y96KmkC",
-    "country-se": "https://app.connecting-energy.com/m/AQAZLVAAXprAEZQAAAAAAAB4nFWQy2oDMQxFf8Vo1cD0B2aZMKSLPhZp6CJkIcYaj8GRQJYJQ8i_154SaFaXI92LHjeYYjLSDP0NsmEg6E-wLTH5yAE62AlnYiMP5w6Mxnnto9XM4rKJtkgHB0moVb84z6LkrpF9w2l64nfh8OqLokXhf_GBScPiJpWLu2K2VntbvErVD9TIrbCNQqvv0QzEbcPd_tu9BMybNvAJbCZ1FdY7MFX5LGOiv01jcsje-UiZ0sMN53sHCZf1IydIQ9nXIfV0VELoYThW5yiFTZeKh58B7r96cmkT",
-    "tech-solar": "https://app.connecting-energy.com/m/AQAM-FAAS4fwDtgAAAAAAAB4nB3LSwqAIBRG4b38Y1fgsJAWEI3EwSVvJlwUfAxC3HvU-Hxn4IrSuFTogdooMLTF0qP4mAIU1pwqp8YeTqHxeX99z0IFbioIPf9sIaZvnD5FhQka5sB8AQX2Hxk",
-    "tech-onshore-wind": "https://app.connecting-energy.com/m/AQAM-FAAUN8gDtgAAAAAAAB4nB2MOwqAMBAFryKvzglSKmJpZRUsgq4aWFbIbhAR7-6nnRnmwpLYKCv8BbW4EnxAXRLPSVY4NLsoidGM0cFo2j7fi257pupI8vLbgeP5PwK4LR3JF8dMER7tgPsB_XYhyA",
-    "tech-battery-storage": "https://app.connecting-energy.com/m/AQAG3dAAUJEAEfgAAAAAAAB4nB2MOwqAMAyGryL_3BN0VMQTOEmHoFELIYU2HUR6dx_z97ixRzHOBf5GMToYfkFfo2xRDzgMSQur8YbgYLyePyd7m6srlvKXhOYgdP2bBTLWifXzKTPBY5zRHnDQIwg",
-    "tech-offshore-wind": "https://app.connecting-energy.com/m/AQAJJ8AAVDqAEfgAAAAAAAB4nB3MOwqAMBBF0a3Iq7OClEqwtLISi6CTGBhGyAeRkL37qc_lVrjAmWKCrkjZeoJe0JfAexAPheGURJJpx6qQaTs-n5xLxxmpu4K80BTY3v9kAZsykny1jWShYWa0ByGEIiY",
-    "tech-gas-oil": "https://app.connecting-energy.com/m/AQAQyOAAS4fwDzwAAAAAAAB4nFWNMQrDMBAEvyK2SkAvUBlhXKZJKuPiiC6y4LiAdC6C8d9tpUu3ww67G95FjGtD2NCMMiNMuK1FUtEMj_jRxmqcMHsYv5bexzg-3CVTu57G_Q9s4epO6LmII00uFW4smHcPoe_va4IM68jaR6kyIWB4Yj8AqwsseA",
-    "tech-nuclear": "https://app.connecting-energy.com/m/AQAT1iAAST4ADhAAAAAAAAB4nB3LvQqAIBSG4Xv5Zq_AsZC2tiZxOOjJhIOBP0OI9x41v887cCZpXCr0QG0UGdpi6UlCyhEK650r58YBTqGxv76-dy9MBW4qCD3_biGmb5w_R4UJGubAfAFLWR_i"
+    "country-gb": "https://app.connecting-energy.com/m/Af_7ukAAU55AFFAAAAAAAAB4nFWQwWoCQQyGX2XISWF9AY9KaQ_WLdSbeAhOdjZlTCAziyziu5sRBHv6vyTk_0luMHCuZAXWN6h0HmF9hA1Wb82hVDVMBB1sWEnI0uy83X4ewiJhWbZCMbt8PIdhML2EK5badr7maPrSROK4U0mrOBlWVnmz_0ZjabCfzpnQnPr3lH4YyqhG4coSW805oMQQmQq1_F7-z-tI9tLgJs6_mt341EGpLbSdOXGOLAlO9w4yzs8vHCH_mP557wGD9Vy1",
+    "country-de": "https://app.connecting-energy.com/m/AQAP3oAATiAAFeAAAAAAAAB4nFVQy2oDMQz8FaNTC9sf2GPSJT203UPbU8hBrLVegyuBbBNMyL9XDgTS08zoMWPrAmtMhTTDeIFCywbjEXZYrNRcLqIYCAbYRSEmDc34fn_4dk8B83MXgslgujXdqvLrzphL33lrXuWOgdjou3B48VWxROEH-w_UyJ181iURqrH5MWVe17yJkjtH9l3H5JC985Ey9fyZ__fLRnpHZybGvySZ8WmAXHpo_2aNyUcOcLoOkLDdrnCENNWDvdYmUQlhhOnH1hepXLSZfDV9_QN4UGTv",
+    "country-es": "https://app.connecting-energy.com/m/Af_6WrAAPQkAFXwAAAAAAAB4nFVQy2oDMQz8FaNTA9sf2GPCkh7abiHNKeQg1lqvwZFAtglLyL9XDgTS08zoMWPrBnNMhTRDf4NC0wL9CbZYrLS6XEQxEHSwjUJMGlbju93-170FzJsmBJPB8Gi6WeXirphL2_lYvcoTA7HRT-Hw7qtiicIv9l-okRv5rlMiVGPja8o4z3kRJXeN7JuOySF75yNlavkj_--XhfSJzkyMHySZ8bmDXFpo-2aNyUcOcL53kHB9XOEEaah7e61NohJCD8PR1iepXHRt8vAD9z94fmT5",
+    "country-pl": "https://app.connecting-energy.com/m/AQAdcxAAT_TAFXwAAAAAAAB4nFVQy2oDMQz8FaNTA9sf2GPCkh7SbqHpKeQg1lqvwZFAtglLyL9XDgTS08zoMWPrBnNMhTRDf4NC0wL9CbZYrLS6XEQxEHSwjUJMGlbju93-6N4C5k0TgslgeDTdrHJxV8yl7XysXuWJgdjoQTi8-6pYovCL_Sdq5Ea-6pQI1dj4mjLOc15EyV0j-6Zjcsje-UiZWv7I__tlIX2iMxPjP5LM-NxBLi20fbPG5CMHON87SLg-rnCCNNS9vdYmUQmhh-HX1iepXHQ1-T0e4P4HeJlk_A",
+    "country-fr": "https://app.connecting-energy.com/m/AQADqYAARxsgFLQAAAAAAAB4nFWQTWoDMQyFr2K0amF6gdk1oUkXTQfa7kIWItZ4BI4MkoYwhNy9diCQrN6nv_ewLzBydlKD_gJOxwn6PazQa2sJ5kUxEXSw4kJCmpbK6_X2L7wktNdWFMxVPm7DMGo5hTOat5vPJWq5ayKp-FUkvcVZ0bnIg_0OlaXB93zMhFppeEwZxtGmohTOLLHVnANKDJHJqOUP8jz3ifSuoZpU_i25Gh86MG-h7Zkz58iS4HDtIONy-4U95I2-m5FbW0YlhB42P3D9B3iwYWQ",
+    "country-gr": "https://app.connecting-energy.com/m/AQAknwAAOpgAF3AAAAAAAAB4nFVQy2rDMBD8FbGnFtwf8DHGuIe2hj5OIYfFWssCdRdWMkGE_HtXgUB6mpl9zEh7gTWmQpqhv0ChZYP-CAcsVqouF1EMBB0cohCThmp8GKZv9xQwPzchmAzGW9OtKr_ujLm0ndfqVe4YiI2-CYcXvyuWKPxg_44auZGPfUmEamx-TJnXNW-i5M6RfdMxOWTvfKRMLX_m__2ykd7RmYnxL0lmfOoglxbavrnH5CMHOF07SFhvVzhCGvfJXmuTqITQw_hj64vsXLSanD4HuP4BeF1k7Q",
+    "country-nl": "https://app.connecting-energy.com/m/AQAIFlAAT_TAGcgAAAAAAAB4nFVQy2oDMQz8FaNTC9sf2GPSJT2k2UObU8hBrLVegyuBbBOWkH-PHAikp5nRY8bWFeaYCmmG_gqFpgX6E2ywWGl1uYhiIOhgE4WYNKzGt9vdr3sLmN-bEEwGw6PpZpU_d8Fc2s7X6lWeGIiN7oXDh6-KJQq_2H-jRm7kUKdEqMbG15RxnvMiSu4S2Tcdk0P2zkfK1PJH_t8vC-kTnZkY_5FkxucOcmmh7Zs1Jh85wPnWQcL1cYUTpKHu7LU2iUoIPQxHW5-kctHV5GH_Cbc7eGtk7w",
+    "country-se": "https://app.connecting-energy.com/m/AQAZLVAAX14QEMwAAAAAAAB4nFVQy2oDMQz8FaNTA9sf2GPCkh7a7iEtOYQcxFrrNTgSyDZhCfn3yoFAepoZPWZs3WCOqZBm6G9QaFqgP8EWi5VWl4soBoIOtlGIScNqfLfb_7i3gHnThGAyGB5NN6tc3BVzaTsfq1d5YiA2-ikc3n1VLFH4xf4LNXIj33VKhGpsfE0Z5zkvouSukX3TMTlk73ykTC1_5P_9spA-0ZmJ8YMkMz53kEsLbd-sMfnIAc73DhKujyucIA11b6-1SVRC6GH4tfVJKhddTR6OA9z_AHizZQA",
+    "europe": "https://app.connecting-energy.com/m/AQAVXMAAT6agDXoAAAAAAAB4nFWQwWrDMAyGX8XotEL2Ajm2hO6wLYdup9KDqBVH4EkgO5RQ-u6VC4Xu9H-y7P-3dIWJcyUr0F-h0nmG_ghbrH60hlLVMBF0sGUlIUur8263_wlvCcumFYrZZXg0w2T6Fy5YanvzsUbTpyYSx0-V9B4Xw8oqL_ZfaCwNvpdzJjSn8TVlnKYyq1G4sMRWcw4oMUSmQi1_lP_9OpM9NbiJ80GzG586KLWFtjEXzpElwenWQcb1sYUj5GHZ-2_9Jhoh9DD8wu0OTgRgDw"
   }
 }
