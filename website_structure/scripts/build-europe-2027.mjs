@@ -31,23 +31,23 @@ const COUNTRY_NAMES = {
 };
 
 const FEATURED_COUNTRIES = [
-  { code: 'GB', img: '/assets/img/europe-2027/country-gb.webp', linkKey: 'country-gb', note: 'Great Britain has the deepest planning and construction register in the dataset, combining DESNZ REPD, major infrastructure pipeline records and battery storage data. Northern Ireland is not included in the British national registers.' },
-  { code: 'DE', img: '/assets/img/europe-2027/country-de.webp', linkKey: 'country-de', note: 'Germany draws from Bundesnetzagentur MaStR. Most permitted projects sit under the Consented stage in MaStR, while only 16 large projects are separately tagged under construction.' },
-  { code: 'ES', img: '/assets/img/europe-2027/country-es.webp', linkKey: 'country-es', note: 'Spain leads continental Europe in utility-scale solar projects moving through permitting and construction, alongside a strong onshore wind pipeline.' },
-  { code: 'PL', img: '/assets/img/europe-2027/country-pl.webp', linkKey: 'country-pl', note: 'Poland combines major Baltic offshore wind projects under construction, including Baltica II and Baltic Power, with large gas-fired capacity and utility solar.' },
-  { code: 'FR', img: '/assets/img/europe-2027/country-fr.webp', linkKey: 'country-fr', note: 'France combines RTE operating records with Global Energy Monitor and tender records for offshore wind, solar and onshore wind projects moving towards construction.' },
-  { code: 'GR', img: '/assets/img/europe-2027/country-gr.webp', linkKey: 'country-gr', note: 'Greece shows one of the highest shares of solar and wind projects already under construction relative to its total tracked pipeline.' },
-  { code: 'NL', img: '/assets/img/europe-2027/country-nl.webp', linkKey: 'country-nl', note: 'The Netherlands uses RVO onshore and offshore wind registers alongside RES project data, anchored by large North Sea wind farms such as IJmuiden Ver Alpha and Beta.' },
-  { code: 'SE', img: '/assets/img/europe-2027/country-se.webp', linkKey: 'country-se', note: 'Sweden draws wind permitting records from Vindbrukskollen, where permitted projects are recorded under Consented rather than separately split into construction.' },
+  { code: 'GB', img: '/assets/img/europe-2027/country-gb-building.webp', linkKey: 'country-gb', note: 'Great Britain has the deepest planning and construction register in the dataset, combining DESNZ REPD, major infrastructure pipeline records and battery storage data. Northern Ireland is not included in the British national registers.' },
+  { code: 'DE', img: '/assets/img/europe-2027/country-de-building.webp', linkKey: 'country-de', note: 'Germany draws from Bundesnetzagentur MaStR. Most permitted projects sit under the Consented stage in MaStR, while only 16 large projects are separately tagged under construction.' },
+  { code: 'ES', img: '/assets/img/europe-2027/country-es-building.webp', linkKey: 'country-es', note: 'Spain leads continental Europe in utility-scale solar projects moving through permitting and construction, alongside a strong onshore wind pipeline.' },
+  { code: 'PL', img: '/assets/img/europe-2027/country-pl-building.webp', linkKey: 'country-pl', note: 'Poland combines major Baltic offshore wind projects under construction, including Baltica II and Baltic Power, with large gas-fired capacity and utility solar.' },
+  { code: 'FR', img: '/assets/img/europe-2027/country-fr-building.webp', linkKey: 'country-fr', note: 'France combines RTE operating records with Global Energy Monitor and tender records for offshore wind, solar and onshore wind projects moving towards construction.' },
+  { code: 'GR', img: '/assets/img/europe-2027/country-gr-building.webp', linkKey: 'country-gr', note: 'Greece shows one of the highest shares of solar and wind projects already under construction relative to its total tracked pipeline.' },
+  { code: 'NL', img: '/assets/img/europe-2027/country-nl-building.webp', linkKey: 'country-nl', note: 'The Netherlands uses RVO onshore and offshore wind registers alongside RES project data, anchored by large North Sea wind farms such as IJmuiden Ver Alpha and Beta.' },
+  { code: 'SE', img: '/assets/img/europe-2027/country-se-building.webp', linkKey: 'country-se', note: 'Sweden draws wind permitting records from Vindbrukskollen, where permitted projects are recorded under Consented rather than separately split into construction.' },
 ];
 
 const FEATURED_TECHS = [
-  { name: 'Solar', slug: 'solar', img: '/assets/img/europe-2027/tech-solar.webp', note: "Solar is the single largest technology in Europe's 2027 pipeline, led by Great Britain, Spain, Germany and Greece." },
-  { name: 'Onshore wind', slug: 'onshore-wind', img: '/assets/img/europe-2027/tech-onshore-wind.webp', note: 'Onshore wind accounts for the highest number of individual consented projects across Europe, heavily concentrated in Germany, Sweden, Great Britain and Spain.' },
-  { name: 'Battery storage', slug: 'battery-storage', img: '/assets/img/europe-2027/tech-battery-storage.webp', note: "Utility-scale battery storage has become one of Europe's largest build-out categories, dominated in current public registers by Great Britain." },
-  { name: 'Offshore wind', slug: 'offshore-wind', img: '/assets/img/europe-2027/tech-offshore-wind.webp', note: "Offshore wind delivers Europe's largest individual renewable projects, led by North Sea and Baltic build-out in Great Britain, Poland, the Netherlands and Germany." },
-  { name: 'Gas and oil', slug: 'gas-and-oil', img: '/assets/img/europe-2027/tech-gas-oil.webp', note: 'Gas-fired power stations remain under construction in several European markets for firm capacity and backup, including Romania, Poland, Italy and Germany.' },
-  { name: 'Nuclear', slug: 'nuclear', img: '/assets/img/europe-2027/tech-nuclear.webp', note: 'Nuclear capacity under construction is concentrated in five large projects across Great Britain (Hinkley Point C and Sizewell C), Turkey (Akkuyu) and Hungary (Paks II).' },
+  { name: 'Solar', slug: 'solar', img: '/assets/img/europe-2027/tech-solar-building.webp', note: "Solar is the single largest technology in Europe's 2027 pipeline (under construction plus consented)." },
+  { name: 'Onshore wind', slug: 'onshore-wind', img: '/assets/img/europe-2027/tech-onshore-wind-building.webp', note: 'Onshore wind accounts for the highest number of individual consented projects across Europe, heavily concentrated in Germany, Sweden, Great Britain and Spain.' },
+  { name: 'Battery storage', slug: 'battery-storage', img: '/assets/img/europe-2027/tech-battery-storage-building.webp', note: "Utility-scale battery storage has become one of Europe's largest build-out categories, dominated in current public registers by Great Britain." },
+  { name: 'Offshore wind', slug: 'offshore-wind', img: '/assets/img/europe-2027/tech-offshore-wind-building.webp', note: "Offshore wind delivers Europe's largest individual renewable projects, led by North Sea and Baltic build-out in Great Britain, Poland, the Netherlands and Germany." },
+  { name: 'Gas and oil', slug: 'gas-and-oil', img: '/assets/img/europe-2027/tech-gas-oil-building.webp', note: 'Gas-fired power stations remain under construction in several European markets for firm capacity and backup, including Romania, Poland, Italy and Germany.' },
+  { name: 'Nuclear', slug: 'nuclear', img: '/assets/img/europe-2027/tech-nuclear-building.webp', note: 'Nuclear capacity under construction is concentrated in five large projects across Great Britain (Hinkley Point C and Sizewell C), Turkey (Akkuyu) and Hungary (Paks II).' },
 ];
 
 function cleanText(s) {
@@ -257,8 +257,11 @@ function renderHtml(snap) {
 
   const canonical = 'https://connecting-energy.com/europe-2027';
   const title = 'What Europe is building in 2027: power projects map and data | Connecting Energy';
-  const description = 'Energy projects under construction in Europe 2027: 387.1 GW under construction and consented across 40 countries, by country, technology and owner.';
-  const shareImg = 'https://connecting-energy.com/assets/img/europe-2027/share-card-1200x630.png';
+  const T = snap.totals;
+  const building = fmtGw(T.buildingMw), consented = fmtGw(T.consentedMw), combined = fmtGw(T.totalMw);
+  const description = building + ' under construction across ' + fmtInt(T.buildingProjects) + ' energy projects in Europe in 2027, plus ' + consented + ' consented, by country, technology and owner.';
+  const shareAlt = 'What Europe is building in 2027: ' + building + ' under construction across ' + fmtInt(T.buildingProjects) + ' projects';
+  const shareImg = 'https://connecting-energy.com/assets/img/europe-2027/share-card-building-1200x630.png';
   const licenseUrl = 'https://connecting-energy.com/image-use';
 
   const makeImageObject = (url, caption, width = 1200, height = 800) => ({
@@ -268,10 +271,10 @@ function renderHtml(snap) {
   });
 
   const imageObjects = [
-    makeImageObject(shareImg, 'What Europe is building in 2027: 387.1 GW of power projects under construction and consented across 40 countries', 1200, 630),
-    makeImageObject('https://connecting-energy.com/assets/img/europe-2027/europe-pipeline-2027.webp', 'Map of European power generation and battery storage projects under construction and consented in 2027'),
-    ...FEATURED_COUNTRIES.map((fc) => makeImageObject('https://connecting-energy.com' + fc.img, COUNTRY_NAMES[fc.code] + ' power projects under construction and consented in 2027')),
-    ...FEATURED_TECHS.map((ft) => makeImageObject('https://connecting-energy.com' + ft.img, 'Europe ' + ft.name.toLowerCase() + ' projects under construction and consented in 2027')),
+    makeImageObject(shareImg, shareAlt, 1200, 630),
+    makeImageObject('https://connecting-energy.com/assets/img/europe-2027/europe-building-2027.webp', 'Map of European power generation and battery storage projects under construction in 2027'),
+    ...FEATURED_COUNTRIES.map((fc) => makeImageObject('https://connecting-energy.com' + fc.img, COUNTRY_NAMES[fc.code] + ' power projects under construction in 2027')),
+    ...FEATURED_TECHS.map((ft) => makeImageObject('https://connecting-energy.com' + ft.img, 'Europe ' + ft.name.toLowerCase() + ' projects under construction in 2027')),
   ];
 
   const jsonLdArticle = {
@@ -284,7 +287,7 @@ function renderHtml(snap) {
 
   const jsonLdDataset = {
     '@context': 'https://schema.org', '@type': 'Dataset', name: 'Europe 2027 power generation and storage build-out snapshot',
-    description: 'Snapshot of 387.1 GW of electricity generation and battery storage projects under construction or consented across 40 European countries, compiled from national registers and Global Energy Monitor via app.connecting-energy.com.',
+    description: ('Snapshot: ' + building + ' of electricity generation and battery storage is under construction across ' + fmtInt(T.buildingProjects) + ' projects in ' + T.countriesCount + ' European countries. A further ' + consented + ' (' + fmtInt(T.consentedProjects) + ' projects) is consented. The pipeline (under construction plus consented) totals ' + combined + '. Compiled from national registers and Global Energy Monitor via app.connecting-energy.com.'),
     url: canonical, temporalCoverage: snap.appDataDate, spatialCoverage: { '@type': 'Place', name: 'Europe' },
     creator: { '@type': 'Person', name: 'Yorik Tisseau', url: 'https://connecting-energy.com/about' },
     publisher: { '@type': 'Organization', name: 'Connecting Energy', url: 'https://connecting-energy.com' },
@@ -297,8 +300,8 @@ function renderHtml(snap) {
 
   const countryChartItems = snap.countries.slice(0, 10).map((c) => ({ label: c.name, buildingMw: c.buildingMw, consentedMw: c.consentedMw, totalMw: c.totalMw }));
   const techChartItems = snap.technologies.slice(0, 8).map((t) => ({ label: t.name, buildingMw: t.buildingMw, consentedMw: t.consentedMw, totalMw: t.totalMw }));
-  const countryChartSvg = buildStackedBarSvg(countryChartItems, 'Top 10 European countries by capacity under construction and consented (GW)', Math.ceil(countryChartItems[0].totalMw / 1000 / 20) * 20);
-  const techChartSvg = buildStackedBarSvg(techChartItems, 'Top 8 technologies in Europe under construction and consented (GW)', Math.ceil(techChartItems[0].totalMw / 1000 / 10) * 10);
+  const countryChartSvg = buildStackedBarSvg(countryChartItems, 'Top 10 European countries by pipeline (under construction plus consented)', Math.ceil(countryChartItems[0].totalMw / 1000 / 20) * 20);
+  const techChartSvg = buildStackedBarSvg(techChartItems, 'Top 8 technologies by pipeline (under construction plus consented)', Math.ceil(techChartItems[0].totalMw / 1000 / 10) * 10);
 
   const countryRowsHtml = snap.countries.map((c) =>
     '<tr><td><strong>' + esc(c.name) + '</strong></td><td class="num">' + fmtInt(c.buildingMw) + '</td><td class="num">' + fmtInt(c.buildingProjects) + '</td><td class="num">' + fmtInt(c.consentedMw) + '</td><td class="num">' + fmtInt(c.consentedProjects) + '</td><td class="num"><strong>' + (c.totalMw > 0 ? esc(fmtGw(c.totalMw)) : '0 GW') + '</strong></td></tr>'
@@ -324,16 +327,16 @@ function renderHtml(snap) {
     return [
       '<article class="ce-e27-card" id="country-' + fc.code.toLowerCase() + '">',
       '<div class="ce-e27-card-body">',
-      '<h3>' + esc(c.name) + ': ' + esc(fmtGw(c.totalMw)) + '</h3>',
-      '<p class="ce-e27-meta-line"><strong>' + esc(fmtMwOrGw(c.buildingMw)) + '</strong> under construction (' + fmtInt(c.buildingProjects) + ' projects) · <strong>' + esc(fmtMwOrGw(c.consentedMw)) + '</strong> consented (' + fmtInt(c.consentedProjects) + ' projects)</p>',
+      '<h3>' + esc(c.name) + ': ' + esc(fmtMwOrGw(c.buildingMw)) + ' under construction</h3>',
+      '<p class="ce-e27-meta-line"><strong>' + esc(fmtMwOrGw(c.buildingMw)) + '</strong> under construction (' + fmtInt(c.buildingProjects) + ' projects) · <strong>' + esc(fmtMwOrGw(c.consentedMw)) + '</strong> consented (' + fmtInt(c.consentedProjects) + ' projects) · Pipeline (under construction plus consented): ' + fmtGw(c.totalMw) + '</p>',
       '<p>' + esc(fc.note) + '</p>',
       '<ul class="ce-e27-bullets">',
-      '<li><strong>Leading technology:</strong> ' + esc(c.topTech) + ' (' + esc(fmtMwOrGw(c.topTechMw)) + ')</li>',
+      '<li><strong>Leading technology in the pipeline (under construction plus consented):</strong> ' + esc(c.topTech) + ' (' + esc(fmtMwOrGw(c.topTechMw)) + ')</li>',
       topP ? '<li><strong>Largest tracked project:</strong> ' + esc(topP.name) + ' (' + fmtInt(topP.capacityMw) + ' MW, ' + esc(topP.technology) + ', ' + esc(topP.status.toLowerCase()) + ')</li>' : '',
       '</ul>',
       '<div class="ce-e27-actions"><a class="ce-btn" href="' + esc(deepUrl) + '">Open in the live map</a><a class="ce-btn ce-btn-ghost" href="https://app.connecting-energy.com/static/company-leaders.html?country=' + fc.code + '&amp;stage=Building,Consented">Top owners in ' + esc(c.name) + '</a></div>',
       '</div>',
-      '<figure class="ce-e27-fig"><a href="' + esc(deepUrl) + '"><img src="' + fc.img + '" alt="' + esc(c.name) + ' map showing power projects under construction and consented in 2027" width="1200" height="800" loading="lazy"></a><figcaption>Live map snapshot of ' + esc(c.name) + '. Map data: OpenStreetMap contributors, OpenFreeMap, national registers and Global Energy Monitor.</figcaption></figure>',
+      '<figure class="ce-e27-fig"><a href="' + esc(deepUrl) + '"><img src="' + fc.img + '" alt="' + esc(c.name) + ' map showing power projects under construction in 2027" width="1200" height="800" loading="lazy"></a><figcaption>Live map of projects under construction in ' + esc(c.name) + '. Map data: OpenStreetMap contributors, OpenFreeMap, national registers and Global Energy Monitor.</figcaption></figure>',
       '</article>',
     ].join('\n');
   }).join('\n');
@@ -347,13 +350,13 @@ function renderHtml(snap) {
     return [
       '<article class="ce-e27-card" id="tech-' + ft.slug + '">',
       '<div class="ce-e27-card-body">',
-      '<h3>' + esc(ft.name) + ': ' + esc(fmtGw(t.totalMw)) + '</h3>',
-      '<p class="ce-e27-meta-line"><strong>' + esc(fmtMwOrGw(t.buildingMw)) + '</strong> under construction (' + fmtInt(t.buildingProjects) + ' projects) · <strong>' + esc(fmtMwOrGw(t.consentedMw)) + '</strong> consented (' + fmtInt(t.consentedProjects) + ' projects)</p>',
+      '<h3>' + esc(ft.name) + ': ' + esc(fmtMwOrGw(t.buildingMw)) + ' under construction</h3>',
+      '<p class="ce-e27-meta-line"><strong>' + esc(fmtMwOrGw(t.buildingMw)) + '</strong> under construction (' + fmtInt(t.buildingProjects) + ' projects) · <strong>' + esc(fmtMwOrGw(t.consentedMw)) + '</strong> consented (' + fmtInt(t.consentedProjects) + ' projects) · Pipeline (under construction plus consented): ' + fmtGw(t.totalMw) + '</p>',
       '<p>' + esc(ft.note) + '</p>',
-      '<ul class="ce-e27-bullets"><li><strong>Leading markets:</strong> ' + esc(leaders) + '</li></ul>',
-      '<div class="ce-e27-actions"><a class="ce-btn" href="' + esc(deepUrl) + '">Open in the live map</a><a class="ce-btn ce-btn-ghost" href="' + esc(companyUrl) + '">Top ' + esc(ft.name.toLowerCase()) + ' owners</a></div>',
+      '<ul class="ce-e27-bullets"><li><strong>Leading markets in the pipeline (under construction plus consented):</strong> ' + esc(leaders) + '</li></ul>',
+      '<div class="ce-e27-actions"><a class="ce-btn" href="' + esc(deepUrl) + '">Open the Europe map</a><a class="ce-btn ce-btn-ghost" href="' + esc(companyUrl) + '">Top ' + esc(ft.name.toLowerCase()) + ' owners</a></div>',
       '</div>',
-      '<figure class="ce-e27-fig"><a href="' + esc(deepUrl) + '"><img src="' + ft.img + '" alt="Europe map showing ' + esc(ft.name.toLowerCase()) + ' projects under construction and consented in 2027" width="1200" height="800" loading="lazy"></a><figcaption>European ' + esc(ft.name.toLowerCase()) + ' build-out view. Open the live map to filter by stage, country and owner.</figcaption></figure>',
+      '<figure class="ce-e27-fig"><a href="' + esc(deepUrl) + '"><img src="' + ft.img + '" alt="Europe map showing ' + esc(ft.name.toLowerCase()) + ' projects under construction in 2027" width="1200" height="800" loading="lazy"></a><figcaption>European ' + esc(ft.name.toLowerCase()) + ' projects under construction. Open the Europe map to filter by stage, country and owner.</figcaption></figure>',
       '</article>',
     ].join('\n');
   }).join('\n');
@@ -373,14 +376,14 @@ function renderHtml(snap) {
     '  <meta property="og:url" content="' + canonical + '">',
     '  <meta property="og:image" content="' + shareImg + '">',
     '  <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">',
-    '  <meta property="og:image:alt" content="What Europe is building in 2027: 387.1 GW of power projects under construction and consented across 40 European countries">',
+    '  <meta property="og:image:alt" content="What Europe is building in 2027: ' + esc(building) + ' under construction across ' + fmtInt(T.buildingProjects) + ' projects">',
     '  <meta property="og:locale" content="en_GB">',
     '  <meta name="twitter:card" content="summary_large_image">',
     '  <meta name="twitter:site" content="@ConnectingEnrgy"><meta name="twitter:creator" content="@ConnectingEnrgy">',
     '  <meta name="twitter:title" content="' + esc(title) + '">',
     '  <meta name="twitter:description" content="' + esc(description) + '">',
     '  <meta name="twitter:image" content="' + shareImg + '">',
-    '  <meta name="twitter:image:alt" content="What Europe is building in 2027: 387.1 GW of power projects under construction and consented across 40 European countries">',
+    '  <meta name="twitter:image:alt" content="What Europe is building in 2027: ' + esc(building) + ' under construction across ' + fmtInt(T.buildingProjects) + ' projects">',
     '  <style>@font-face{font-family:"Inter";font-style:normal;font-weight:400 700;font-display:swap;src:url("/assets/fonts/inter-latin.woff2") format("woff2")}@font-face{font-family:"Inter Fallback";src:local("Arial"),local("Liberation Sans"),local("Nimbus Sans");font-style:normal;font-weight:400 700;size-adjust:105.31%;ascent-override:92%;descent-override:22.91%;line-gap-override:0%}@font-face{font-family:"Source Serif 4";font-style:italic;font-weight:500;font-display:swap;src:url("/assets/fonts/source-serif-4-italic-latin.woff2") format("woff2")}</style>',
     '  <link rel="stylesheet" href="/assets/capability.css?v=222">',
     '  <link rel="stylesheet" href="/assets/site-chrome.css?v=54">',
@@ -444,28 +447,28 @@ function renderHtml(snap) {
     '      <div class="ce-wrap">',
     '        <span class="ce-e27-badge">Data snapshot: ' + esc(snap.snapshotDate) + '</span>',
     '        <h1 id="e27-title">What Europe is building in 2027</h1>',
-    '        <p class="ce-lede">A country-by-country and technology-by-technology view of electricity generation and battery storage projects under construction or consented across 40 European countries, taken directly from our free live map at <a href="https://app.connecting-energy.com/generation">app.connecting-energy.com</a>.</p>',
+    '        <p class="ce-lede">' + esc(building) + ' of electricity generation and battery storage is under construction across ' + fmtInt(T.buildingProjects) + ' projects in Europe. A further ' + esc(consented) + ' (' + fmtInt(T.consentedProjects) + ' projects) has consent and sits in the pipeline behind it. Together, the pipeline (under construction plus consented) is ' + esc(combined) + ' across ' + T.countriesCount + ' European countries. The figures come directly from our free live map at <a href="https://app.connecting-energy.com/generation">app.connecting-energy.com</a>.</p>',
     '        <div class="ce-page-actions"><a class="ce-btn" href="https://app.connecting-energy.com/generation">Open in the live map</a><a class="ce-btn ce-btn-ghost" href="https://app.connecting-energy.com/static/company-leaders.html?stage=Building,Consented">Top 10 companies view</a></div>',
     '        <nav class="ce-e27-toc" aria-label="Page sections"><a href="#summary">Summary tables</a><a href="#largest-projects">Largest projects</a><a href="#top-owners">Top owners</a><a href="#by-country">By country</a><a href="#by-technology">By technology</a><a href="#data-gaps">Where data is incomplete</a></nav>',
     '        <div class="ce-e27-kpis" aria-label="Headline figures">',
-    '          <div class="ce-e27-kpi"><strong>' + esc(fmtGw(snap.totals.totalMw)) + '</strong><span>Total under construction and consented (' + fmtInt(snap.totals.totalProjects) + ' projects)</span></div>',
     '          <div class="ce-e27-kpi"><strong>' + esc(fmtGw(snap.totals.buildingMw)) + '</strong><span>Under construction across ' + fmtInt(snap.totals.buildingProjects) + ' projects</span></div>',
-    '          <div class="ce-e27-kpi"><strong>' + esc(fmtGw(snap.totals.consentedMw)) + '</strong><span>Consented / permitted across ' + fmtInt(snap.totals.consentedProjects) + ' projects</span></div>',
+    '          <div class="ce-e27-kpi"><strong>' + esc(consented) + '</strong><span>Consented pipeline behind construction (' + fmtInt(T.consentedProjects) + ' projects)</span></div>',
+    '          <div class="ce-e27-kpi"><strong>' + esc(combined) + '</strong><span>Pipeline (under construction plus consented), ' + fmtInt(T.totalProjects) + ' projects</span></div>',
     '          <div class="ce-e27-kpi"><strong>' + snap.totals.countriesCount + '</strong><span>European countries tracked (data date: ' + esc(snap.appDataDate) + ')</span></div>',
     '        </div>',
-    '        <figure class="ce-e27-hero-fig"><a href="https://app.connecting-energy.com/generation"><img src="/assets/img/europe-2027/europe-pipeline-2027.webp" alt="Map of Europe showing power stations and battery storage projects under construction and consented in 2027" width="1200" height="800" fetchpriority="high"></a><figcaption>European generation and storage pipeline snapshot (' + esc(snap.snapshotDate) + '). Map data: <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>, <a href="https://openfreemap.org/">OpenFreeMap</a>, national registers and Global Energy Monitor. <a href="https://app.connecting-energy.com/data-and-licences">All sources and licences</a>.</figcaption></figure>',
+    '        <figure class="ce-e27-hero-fig"><a href="https://app.connecting-energy.com/generation"><img src="/assets/img/europe-2027/europe-building-2027.webp" alt="Map of Europe showing power stations and battery storage projects under construction in 2027" width="1200" height="800" fetchpriority="high"></a><figcaption>European generation and storage projects under construction, snapshot (' + esc(snap.snapshotDate) + '). Map data: <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>, <a href="https://openfreemap.org/">OpenFreeMap</a>, national registers and Global Energy Monitor. <a href="https://app.connecting-energy.com/data-and-licences">All sources and licences</a>.</figcaption></figure>',
     '      </div>',
     '    </section>',
     '    <section class="ce-section" id="summary" aria-labelledby="summary-heading">',
     '      <div class="ce-wrap">',
-    '        <h2 id="summary-heading">Under construction and consented capacity across Europe</h2>',
-    '        <p>Across the 40 European countries in our register, <strong>' + esc(fmtGw(snap.totals.buildingMw)) + '</strong> is under construction and a further <strong>' + esc(fmtGw(snap.totals.consentedMw)) + '</strong> has planning consent. Solar (103.0 GW), onshore wind (91.4 GW), battery storage (87.7 GW) and offshore wind (56.6 GW) account for 87% of the tracked build-out, alongside 16.8 GW of gas and oil capacity and 14.2 GW of nuclear under construction.</p>',
-    '        <div class="ce-e27-charts"><div class="ce-e27-chart-box"><h3>Top 10 countries by pipeline capacity (GW)</h3>' + countryChartSvg + '</div><div class="ce-e27-chart-box"><h3>Top 8 technologies by pipeline capacity (GW)</h3>' + techChartSvg + '</div></div>',
+    '        <h2 id="summary-heading">Capacity under construction and the consented pipeline across Europe</h2>',
+    '        <p>Across the ' + T.countriesCount + ' European countries in our register, <strong>' + esc(building) + '</strong> is under construction (' + fmtInt(T.buildingProjects) + ' projects). Behind it, <strong>' + esc(consented) + '</strong> (' + fmtInt(T.consentedProjects) + ' projects) is consented. The tables and charts below cover both stages separately and give the pipeline (under construction plus consented) of <strong>' + esc(combined) + '</strong>.</p>',
+    '        <div class="ce-e27-charts"><div class="ce-e27-chart-box"><h3>Top 10 countries by pipeline (under construction plus consented)</h3>' + countryChartSvg + '</div><div class="ce-e27-chart-box"><h3>Top 8 technologies by pipeline (under construction plus consented)</h3>' + techChartSvg + '</div></div>',
     '        <h3>By technology</h3>',
-    '        <div class="ce-e27-table-wrap"><table class="ce-e27-table"><thead><tr><th>Technology</th><th class="num">Under construction (MW)</th><th class="num">Building projects</th><th class="num">Consented (MW)</th><th class="num">Consented projects</th><th class="num">Total</th></tr></thead><tbody>' + techRowsHtml + '</tbody></table></div>',
+    '        <div class="ce-e27-table-wrap"><table class="ce-e27-table"><thead><tr><th>Technology</th><th class="num">Under construction (MW)</th><th class="num">Building projects</th><th class="num">Consented (MW)</th><th class="num">Consented projects</th><th class="num">Pipeline (under construction plus consented)</th></tr></thead><tbody>' + techRowsHtml + '</tbody></table></div>',
     '        <h3>By country (all 40 tracked markets)</h3>',
     '        <p>Country totals reflect what is published in open national planning registers and Global Energy Monitor. Markets with full national registers, such as Great Britain and Germany, show higher consented totals than countries relying on international project trackers alone. See <a href="#data-gaps">Where the data is incomplete</a> below.</p>',
-    '        <div class="ce-e27-table-wrap"><table class="ce-e27-table"><thead><tr><th>Country</th><th class="num">Under construction (MW)</th><th class="num">Building projects</th><th class="num">Consented (MW)</th><th class="num">Consented projects</th><th class="num">Total</th></tr></thead><tbody>' + countryRowsHtml + '</tbody></table></div>',
+    '        <div class="ce-e27-table-wrap"><table class="ce-e27-table"><thead><tr><th>Country</th><th class="num">Under construction (MW)</th><th class="num">Building projects</th><th class="num">Consented (MW)</th><th class="num">Consented projects</th><th class="num">Pipeline (under construction plus consented)</th></tr></thead><tbody>' + countryRowsHtml + '</tbody></table></div>',
     '      </div>',
     '    </section>',
     '    <section class="ce-section" id="largest-projects" aria-labelledby="projects-heading" style="padding-top:0">',
@@ -478,22 +481,22 @@ function renderHtml(snap) {
     '    <section class="ce-section" id="top-owners" aria-labelledby="owners-heading" style="padding-top:0">',
     '      <div class="ce-wrap">',
     '        <h2 id="owners-heading">Top owners building across Europe</h2>',
-    '        <p>The 15 largest named company groups by combined capacity under construction and consented across all 40 countries. Where a project has multiple owners, equity splits are not guessed; consult the live <a href="https://app.connecting-energy.com/static/company-leaders.html?stage=Building,Consented">Top 10 companies view</a> to inspect individual sites behind each company group and filter by country or technology.</p>',
-    '        <div class="ce-e27-table-wrap"><table class="ce-e27-table"><thead><tr><th class="num">#</th><th>Company group</th><th class="num">Under construction (MW)</th><th class="num">Consented (MW)</th><th class="num">Total</th><th class="num">Projects</th><th>Countries</th></tr></thead><tbody>' + ownerRowsHtml + '</tbody></table></div>',
+    '        <p>The 15 largest named company groups by pipeline (under construction plus consented) across all 40 countries. Where a project has multiple owners, equity splits are not guessed; consult the live <a href="https://app.connecting-energy.com/static/company-leaders.html?stage=Building,Consented">Top 10 companies view</a> to inspect individual sites behind each company group and filter by country or technology.</p>',
+    '        <div class="ce-e27-table-wrap"><table class="ce-e27-table"><thead><tr><th class="num">#</th><th>Company group</th><th class="num">Under construction (MW)</th><th class="num">Consented (MW)</th><th class="num">Pipeline (under construction plus consented)</th><th class="num">Projects</th><th>Countries</th></tr></thead><tbody>' + ownerRowsHtml + '</tbody></table></div>',
     '        <p><a class="ce-btn" href="https://app.connecting-energy.com/static/company-leaders.html?stage=Building,Consented">Open the Top 10 companies view</a></p>',
     '      </div>',
     '    </section>',
     '    <section class="ce-section" id="by-country" aria-labelledby="country-views-heading" style="padding-top:0">',
     '      <div class="ce-wrap">',
-    '        <h2 id="country-views-heading">Country views: Europe\'s eight largest pipelines</h2>',
-    '        <p>Each country below holds more than 8 GW of tracked capacity under construction or consented. Open any map to zoom into individual sites, inspect project owners and switch between construction, consented and operating stages.</p>',
+    '        <h2 id="country-views-heading">Country views: Europe\'s eight largest pipelines (under construction plus consented)</h2>',
+    '        <p>Each country below is among the eight largest by pipeline (under construction plus consented). The maps show projects under construction. Open any map to zoom into individual sites, inspect project owners and switch between construction, consented and operating stages.</p>',
     countrySectionsHtml,
     '      </div>',
     '    </section>',
     '    <section class="ce-section" id="by-technology" aria-labelledby="tech-views-heading" style="padding-top:0">',
     '      <div class="ce-wrap">',
     '        <h2 id="tech-views-heading">Technology views: what is being built</h2>',
-    '        <p>Six technologies each exceed 14 GW in Europe\'s active construction and consented pipeline. Together they show the shift towards solar, wind and battery storage alongside targeted firm gas and nuclear builds.</p>',
+    '        <p>These six technologies are the largest in Europe\'s pipeline (under construction plus consented). The maps show projects under construction.</p>',
     techSectionsHtml,
     '      </div>',
     '    </section>',
@@ -546,4 +549,23 @@ if (rawIdx !== -1 && process.argv[rawIdx + 1]) {
 }
 const html = renderHtml(snap);
 fs.writeFileSync(OUTPUT_HTML, html, 'utf8');
+const syncTeasers = () => {
+  const T = snap.totals;
+  const cardTeaser = fmtGw(T.buildingMw) + ' of power stations and battery storage is under construction across ' + fmtInt(T.buildingProjects) + ' projects in Europe, with a further ' + fmtGw(T.consentedMw) + ' consented behind it.';
+  const llmsLine = '- [What Europe is building in 2027](https://connecting-energy.com/europe-2027): ' + fmtGw(T.buildingMw) + ' of European power generation and battery storage is under construction across ' + fmtInt(T.buildingProjects) + ' projects. A further ' + fmtGw(T.consentedMw) + ' (' + fmtInt(T.consentedProjects) + ' projects) is consented: pipeline (under construction plus consented) of ' + fmtGw(T.totalMw) + ' across ' + T.countriesCount + ' countries.';
+  const cardPath = path.join(SITE_DIR, 'electricity-maps.html');
+  const cardSource = fs.readFileSync(cardPath, 'utf8');
+  const cardPattern = /<section class="ce-map-part" aria-labelledby="maps-europe-2027">[\s\S]*?<\/section>/;
+  if (!cardPattern.test(cardSource)) throw new Error('Could not find Europe 2027 card');
+  const updatedCard = cardSource.replace(cardPattern, (card) => card
+    .replace(/<p>[\s\S]*?<\/p>/, () => '<p>' + esc(cardTeaser) + '</p>')
+    .replace(/<img [^>]*>/, () => '<img src="/assets/img/europe-2027/europe-building-2027.webp" alt="Map of Europe showing power stations and battery storage projects under construction in 2027" width="1200" height="800" loading="lazy">')
+    .replace(/Data snapshot: [^<]+?\. Map data:/, () => 'Data snapshot: ' + esc(snap.snapshotDate) + '. Map data:'));
+  if (updatedCard !== cardSource) fs.writeFileSync(cardPath, updatedCard, 'utf8');
+  const llmsPath = path.join(SITE_DIR, 'llms.txt');
+  const llms = fs.readFileSync(llmsPath, 'utf8');
+  const llmsUpdated = llms.replace(/^- \[What Europe is building in 2027\]\(https:\/\/connecting-energy\.com\/europe-2027\).*$/m, () => llmsLine);
+  if (llmsUpdated !== llms) fs.writeFileSync(llmsPath, llmsUpdated, 'utf8');
+};
+syncTeasers();
 console.log('Wrote HTML:', OUTPUT_HTML, html.length, 'bytes');
