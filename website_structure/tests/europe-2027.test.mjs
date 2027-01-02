@@ -53,3 +53,37 @@ test('electricity-maps.html, sitemap.xml and llms.txt link to /europe-2027', () 
   assert.ok(read('sitemap.xml').includes('https://connecting-energy.com/europe-2027'));
   assert.ok(read('llms.txt').includes('https://connecting-energy.com/europe-2027'));
 });
+
+test('Europe 2027 leads with capacity under construction and uses the Building map images', () => {
+  const html = read('europe-2027.html');
+  const snap = JSON.parse(read('scripts/europe-2027-snapshot.json'));
+  const first = html.match(/<div class="ce-e27-kpi"><strong>([^<]+)<\/strong><span>([^<]+)<\/span>/);
+  assert.ok(first);
+  assert.equal(first[1], (snap.totals.buildingMw / 1000).toFixed(1) + ' GW');
+  assert.ok(first[2].startsWith('Under construction'));
+  assert.ok(html.includes('Pipeline (under construction plus consented)'));
+  assert.ok(html.includes('<p class="ce-lede">' + first[1] + ' of electricity generation'));
+  for (const attr of ['name="description"', 'property="og:description"', 'name="twitter:description"']) {
+    assert.ok(html.includes('<meta ' + attr + ' content="' + first[1] + ' under construction'));
+  }
+  const images = ['europe-building-2027.webp'];
+  for (const file of images) {
+    assert.ok(html.includes('src="/assets/img/europe-2027/' + file + '"'));
+    assert.ok(read('electricity-maps.html').includes('src="/assets/img/europe-2027/' + file + '"'));
+  }
+  assert.ok(html.includes('property="og:image" content="https://connecting-energy.com/assets/img/europe-2027/share-card-building-1200x630.png"'));
+  assert.equal(html.includes('europe-pipeline-2027.webp'), false);
+  for (const img of [...html.matchAll(/src="(\/assets\/img\/europe-2027\/[^"]+)"/g)]) {
+    assert.ok(img[1].endsWith('-building.webp') || img[1].endsWith('/europe-building-2027.webp'), img[1]);
+  }
+  const blocks = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((m) => JSON.parse(m[1]));
+  const article = blocks.find((b) => b['@type'] === 'Article');
+  const dataset = blocks.find((b) => b['@type'] === 'Dataset');
+  assert.ok(article.image.some((img) => img.url.endsWith('/europe-building-2027.webp')));
+  assert.ok(dataset.description.includes(first[1] + ' of electricity generation and battery storage is under construction'));
+  assert.equal((html.match(/>Open the Europe map</g) || []).length, 6);
+  const card = read('electricity-maps.html').match(/aria-labelledby="maps-europe-2027"[\s\S]*?<p>([\s\S]*?)<\/p>/);
+  assert.ok(card && card[1].startsWith(first[1]));
+  const llms = read('llms.txt').split('\n').find((line) => line.includes('https://connecting-energy.com/europe-2027'));
+  assert.ok(llms && llms.startsWith('- [What Europe is building in 2027](https://connecting-energy.com/europe-2027): ' + first[1]));
+});
