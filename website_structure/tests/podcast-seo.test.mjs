@@ -27,7 +27,7 @@ test('launch trailer has complete PodcastEpisode data and visible episode conten
   const description = html.match(/<meta name="description" content="([^"]+)"/)?.[1] ?? '';
   assert.equal(data['@type'], 'PodcastEpisode');
   assert.equal(data.partOfSeries.url, 'https://connecting-energy.com/podcast');
-  assert.equal(data.datePublished, '2026-12-07');
+  assert.equal(data.datePublished, '2026-12-07T00:00:00+00:00');
   assert.equal(data.associatedMedia['@type'], 'VideoObject');
   assert.match(data.associatedMedia.embedUrl, /riverside\.fm/);
   assert.equal(data.contributor.sameAs, 'https://www.linkedin.com/in/yorik-tisseau/');
@@ -83,7 +83,7 @@ test('each episode has a playable poster and all verified listening icons on bot
     const episode = series.episode.find(e => e.url.endsWith('/podcast/' + slug));
     assert.ok(episode.name.endsWith(' | ' + guest));
     assert.ok(card.includes(episode.name.split(' | ')[0]));
-    assert.equal(episode.datePublished, date);
+    assert.equal(episode.datePublished, `${date}T00:00:00+00:00`);
     assert.equal(episode.sameAs.length, [video, spotify, apple].filter(Boolean).length);
     for (const id of [video, spotify, apple].filter(Boolean)) {
       const href = episode.sameAs.find(url => url.endsWith(id));
