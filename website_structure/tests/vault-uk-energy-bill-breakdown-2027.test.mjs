@@ -23,7 +23,7 @@ test('January 2027 energy price cap vault page has searchable metadata and struc
   assert.equal(data.length, 2);
   assert.equal(data[0]['@type'], 'ImageObject');
   assert.equal(data[0].description, description);
-  assert.equal(data[0].datePublished, '2026-12-30');
+  assert.equal(data[0].datePublished, '2026-12-30T00:00:00+00:00');
   assert.ok(existsSync(join(site, new URL(data[0].contentUrl).pathname)));
   assert.equal(data[1]['@type'], 'BreadcrumbList');
   assert.equal(data[1].itemListElement.at(-1).item, canonical);
