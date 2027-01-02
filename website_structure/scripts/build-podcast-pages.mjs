@@ -1,3 +1,5 @@
+const isoDate = (d) => (typeof d === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(d) ? `${d}T00:00:00+00:00` : d);
+
 // Builds one page per podcast episode, and every place that lists the episodes for search engines.
 // To add an episode: add it at the top of scripts/podcast-episodes.json, add its card to podcast.html
 // and index.html as usual, then run: node scripts/build-podcast-pages.mjs
@@ -25,14 +27,14 @@ const getLd = (html) => JSON.parse(html.match(/<script type="application\/ld\+js
 function schema(episode) {
   return {
     '@type': 'PodcastEpisode', '@id': `${url(episode)}#episode`, url: url(episode), name: episode.title,
-    description: episode.summary, datePublished: episode.date, inLanguage: 'en-GB', image: image(episode),
+    description: episode.summary, datePublished: isoDate(episode.date), inLanguage: 'en-GB', image: image(episode),
     duration: `PT${episode.seconds}S`, sameAs: links(episode),
     partOfSeries: {'@type': 'PodcastSeries', '@id': `${origin}/podcast#series`, name: 'Connecting Energy', url: `${origin}/podcast`},
     creator: {'@type': 'Person', '@id': `${origin}/#yorik-tisseau`, name: 'Yorik Tisseau', url: `${origin}/`},
     contributor: {'@type': 'Person', name: episode.guest, description: episode.role},
     associatedMedia: {
       '@type': 'VideoObject', '@id': `${url(episode)}#video`, name: episode.title, description: episode.summary, thumbnailUrl: [image(episode)],
-      uploadDate: episode.uploaded, duration: `PT${episode.seconds}S`, embedUrl: `https://www.youtube.com/embed/${episode.youtube}`,
+      uploadDate: isoDate(episode.uploaded), duration: `PT${episode.seconds}S`, embedUrl: `https://www.youtube.com/embed/${episode.youtube}`,
       hasPart: episode.chapters.map(([start, name], i) => ({
         '@type': 'Clip', name, startOffset: seconds(start),
         endOffset: episode.chapters[i + 1] ? seconds(episode.chapters[i + 1][0]) : episode.seconds,
@@ -89,7 +91,7 @@ for (const episode of episodes) {
 let show = read('podcast.html');
 const series = getLd(show);
 series.episode = episodes.map((episode) => ({'@type': 'PodcastEpisode', '@id': `${url(episode)}#episode`, url: url(episode),
-  name: `${episode.title} | ${episode.guest}`, datePublished: episode.date, image: image(episode), description: episode.summary,
+  name: `${episode.title} | ${episode.guest}`, datePublished: isoDate(episode.date), image: image(episode), description: episode.summary,
   sameAs: links(episode), partOfSeries: {'@id': `${origin}/podcast#series`}}));
 show = setLd(show, series);
 let home = read('index.html');
