@@ -75,6 +75,7 @@
     return card;
   }
   var vaultCategories = {
+    "uk-gas-networks-18bn-riio3": { label: "Grid", topics: ["grid", "energy-market"] },
     "uk-energy-bill-breakdown-2027": { label: "Energy market", topics: ["energy-market"] },
     "gas-sets-britain-power-price": { label: "Energy market", topics: ["energy-market", "energy-system"] },
     "gb-offshore-wind-owners": { label: "Offshore wind", topics: ["offshore-wind"] },
