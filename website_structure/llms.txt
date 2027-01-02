@@ -8,6 +8,7 @@ Connecting Energy is Yorik Tisseau's work on the whole energy system: the Connec
 
 - [Home](https://connecting-energy.com/): The Connecting Energy podcast, free European electricity maps covering generation, the grid and data centres, and weekly articles by Yorik Tisseau.
 - [European electricity maps](https://connecting-energy.com/electricity-maps): what the free maps cover, from power stations and their owners to the grid and data centres.
+- [What Europe is building in 2027](https://connecting-energy.com/europe-2027): 104.5 GW of European power generation and battery storage is under construction across 1,261 projects. A further 282.6 GW (7,636 projects) is consented: pipeline (under construction plus consented) of 387.1 GW across 40 countries.
 - [Connecting Energy podcast](https://connecting-energy.com/podcast): Yorik Tisseau talks to the people who build, run and regulate the energy system about the grid, nuclear, storage, bills and net zero. Watch or listen here.
 - [The vault](https://connecting-energy.com/vault): Free Connecting Energy infographics about the energy transition. Download PNG images and an MP4 video to share with credit.
 - [Articles](https://connecting-energy.com/articles): Long reads by Yorik Tisseau on how Britain's and Europe's energy system works, from electricity costs and Contracts for Difference to batteries and the grid.

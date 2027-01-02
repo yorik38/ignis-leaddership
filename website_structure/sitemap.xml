@@ -541,6 +541,12 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://connecting-energy.com/europe-2027</loc>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://connecting-energy.com/electricity-maps</loc>
     <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
